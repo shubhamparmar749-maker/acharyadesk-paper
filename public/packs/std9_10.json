@@ -1,7 +1,7 @@
 {
   "id": "std9_10",
-  "version": "2.0.0",
-  "updatedAt": "2026-12-27",
+  "version": "2.2.0",
+  "updatedAt": "2026-12-27T14:06:00Z",
   "title": "ધોરણ 9–10 (માધ્યમિક / SSC)",
   "shortTitle": "Std 9–10",
   "stdLabel": "ધોરણ 9–10",
@@ -31,6 +31,21 @@
       "size": "Portal",
       "source": "DICS / GCERT",
       "url": "https://dics.co/gcert.php"
+    },
+    {
+      "title": "GSEB Std 10 All Subject Textbooks (Gujarati Medium)",
+      "url": "https://gujarattextbooks.in/standard/std10",
+      "type": "portal"
+    },
+    {
+      "title": "ShalaMitra Std 10 Swadhyay & MCQ",
+      "url": "https://shalamitra.in/std/10",
+      "type": "portal"
+    },
+    {
+      "title": "ShalaMitra Std 9 Swadhyay & MCQ",
+      "url": "https://shalamitra.in/std/9",
+      "type": "portal"
     }
   ],
   "subjects": [
@@ -45,8 +60,28 @@
           "name": "રાસાયણિક પ્રક્રિયાઓ અને સમીકરણો"
         },
         {
+          "num": 2,
+          "name": "ઍસિડ, બેઇઝ અને ક્ષાર (ધો.10)"
+        },
+        {
+          "num": 6,
+          "name": "જૈવિક ક્રિયાઓ (ધો.10)"
+        },
+        {
+          "num": 8,
+          "name": "ગતિ (ધો.9)"
+        },
+        {
+          "num": 9,
+          "name": "બળ તથા ગતિના નિયમો (ધો.9)"
+        },
+        {
           "num": 10,
           "name": "પ્રકાશ : પરાવર્તન અને વક્રીભવન"
+        },
+        {
+          "num": 12,
+          "name": "વિદ્યુત (ધો.10)"
         }
       ]
     },
@@ -61,12 +96,28 @@
           "name": "વાસ્તવિક સંખ્યાઓ"
         },
         {
+          "num": 2,
+          "name": "બહુપદીઓ (ધો.9/10)"
+        },
+        {
           "num": 4,
           "name": "દ્વિઘાત સમીકરણ"
         },
         {
+          "num": 5,
+          "name": "સમાંતર શ્રેણી (ધો.10)"
+        },
+        {
           "num": 8,
           "name": "ત્રિકોણમિતિનો પરિચય"
+        },
+        {
+          "num": 14,
+          "name": "આંકડાશાસ્ત્ર (ધો.9/10)"
+        },
+        {
+          "num": 15,
+          "name": "સંભાવના (ધો.9/10)"
         }
       ]
     },
@@ -79,6 +130,18 @@
         {
           "num": 1,
           "name": "ભારતનો વારસો"
+        },
+        {
+          "num": 2,
+          "name": "પ્રથમ વિશ્વયુદ્ધ અને રશિયન ક્રાંતિ (ધો.9)"
+        },
+        {
+          "num": 8,
+          "name": "ભારતના બંધારણનું ઘડતર અને લક્ષણો (ધો.9)"
+        },
+        {
+          "num": 10,
+          "name": "ભારત : કૃષિ (ધો.10)"
         }
       ]
     },
@@ -91,6 +154,86 @@
         {
           "num": 1,
           "name": "Against the Odds"
+        },
+        {
+          "num": 2,
+          "name": "Grammar : Tenses & Voices"
+        }
+      ]
+    },
+    {
+      "id": "gujarati",
+      "name": "ગુજરાતી",
+      "shortName": "ગુજરાતી",
+      "driveFolderId": "",
+      "driveFolderUrl": "https://gujarattextbooks.in/standard/std10",
+      "impFolderUrl": "",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "વ્યાકરણ : સમાસ અને સંધિ"
+        },
+        {
+          "num": 2,
+          "name": "વ્યાકરણ : અલંકાર અને છંદ"
+        },
+        {
+          "num": 3,
+          "name": "કાવ્ય અને ગદ્ય સમીક્ષા"
+        }
+      ]
+    },
+    {
+      "id": "hindi",
+      "name": "હિન્દી",
+      "shortName": "हिन्दी",
+      "driveFolderId": "",
+      "driveFolderUrl": "https://gujarattextbooks.in/standard/std10",
+      "impFolderUrl": "",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "पद्य एवं गद्य परिचय"
+        },
+        {
+          "num": 2,
+          "name": "व्याकरण : संज्ञा, सर्वनाम एवं मुहावरे"
+        }
+      ]
+    },
+    {
+      "id": "sanskrit",
+      "name": "સંસ્કૃત",
+      "shortName": "संस्कृत",
+      "driveFolderId": "",
+      "driveFolderUrl": "https://gujarattextbooks.in/standard/std10",
+      "impFolderUrl": "",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "समर्चनम् / संवदध्वम्"
+        },
+        {
+          "num": 2,
+          "name": "व्याकरण : विभक्ति, सन्धि एवं समास"
+        }
+      ]
+    },
+    {
+      "id": "computer",
+      "name": "કમ્પ્યુટર અધ્યયન",
+      "shortName": "કમ્પ્યુટર",
+      "driveFolderId": "",
+      "driveFolderUrl": "https://shalamitra.in/std/10",
+      "impFolderUrl": "",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "કમ્પ્યુટરનો પરિચય અને ઇનપુટ-આઉટપુટ (ધો.9)"
+        },
+        {
+          "num": 2,
+          "name": "HTML અને ઇન્ટરનેટ પરિચય (ધો.10)"
         }
       ]
     }
@@ -226,6 +369,574 @@
       "q": "The residents of Taj Nagar pooled money to build their own railway station.",
       "ans": "ખરું",
       "exp": "True — Taj Nagar villagers collected ₹21 lakh to build the station."
+    },
+    {
+      "id": "s10_c1_m2",
+      "subject": "science",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "નીચેનામાંથી કઈ પ્રક્રિયા ઉષ્માક્ષેપક (Exothermic) છે?",
+      "opts": [
+        "(A) શ્વસન",
+        "(B) બરફનું પીગળવું",
+        "(C) પ્રકાશસંશ્લેષણ",
+        "(D) પાણીનું બાષ્પીભવન"
+      ],
+      "ans": "(A) શ્વસન",
+      "exp": "શ્વસન દરમિયાન ગ્લુકોઝનું વિઘટન થઈ ઊર્જા મુક્ત થાય છે."
+    },
+    {
+      "id": "s10_c10_m2",
+      "subject": "science",
+      "ch": 10,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "લેન્સના પાવર (P) નો SI એકમ કયો છે?",
+      "opts": [
+        "(A) મીટર",
+        "(B) ડાયોપ્ટર (D)",
+        "(C) વોટ",
+        "(D) ન્યૂટન"
+      ],
+      "ans": "(B) ડાયોપ્ટર (D)",
+      "exp": "P = 1/f (મીટરમાં)."
+    },
+    {
+      "id": "m10_c1_m2",
+      "subject": "maths",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "6 અને 20 નો ગુ.સા.અ. (HCF) કેટલો થાય?",
+      "opts": [
+        "(A) 2",
+        "(B) 4",
+        "(C) 6",
+        "(D) 12"
+      ],
+      "ans": "(A) 2",
+      "exp": "6 = 2×3, 20 = 2^2×5 ⇒ HCF = 2."
+    },
+    {
+      "id": "m10_c4_m2",
+      "subject": "maths",
+      "ch": 4,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "દ્વિઘાત સમીકરણ ax^2 + bx + c = 0 નો વિવેચક (D) કયો છે?",
+      "opts": [
+        "(A) b^2 - 4ac",
+        "(B) b^2 + 4ac",
+        "(C) 4ac - b^2",
+        "(D) b - 4ac"
+      ],
+      "ans": "(A) b^2 - 4ac",
+      "exp": "D > 0 હોય તો બે ભિન્ન વાસ્તવિક બીજ મળે."
+    },
+    {
+      "id": "m10_c8_m2",
+      "subject": "maths",
+      "ch": 8,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "tan 45° નું મૂલ્ય કેટલું થાય?",
+      "opts": [
+        "(A) 0",
+        "(B) 1",
+        "(C) √3",
+        "(D) 1/√3"
+      ],
+      "ans": "(B) 1",
+      "exp": "sin 45° = cos 45° ⇒ tan 45° = 1."
+    },
+    {
+      "id": "ss10_c1_m2",
+      "subject": "ss",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "'સત્યમેવ જયતે' સૂત્ર કયા ઉપનિષદમાંથી લેવામાં આવ્યું છે?",
+      "opts": [
+        "(A) મુંડકોપનિષદ",
+        "(B) કઠોપનિષદ",
+        "(C) છાંદોગ્ય",
+        "(D) બૃહદારણ્યક"
+      ],
+      "ans": "(A) મુંડકોપનિષદ",
+      "exp": "ભારતનું રાષ્ટ્રીય સૂત્ર."
+    },
+    {
+      "id": "s910_sci_2_m1",
+      "subject": "science",
+      "ch": 2,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "માનવ લોહીનું સામાન્ય pH મૂલ્ય આશરે કેટલું હોય છે?",
+      "opts": [
+        "(A) 6.4",
+        "(B) 7.4",
+        "(C) 8.4",
+        "(D) 5.5"
+      ],
+      "ans": "(B) 7.4",
+      "exp": "માનવ લોહી સહેજ બેઝિક (pH ≈ 7.4) હોય છે."
+    },
+    {
+      "id": "s910_sci_2_f1",
+      "subject": "science",
+      "ch": 2,
+      "cat": "fib",
+      "defaultMarks": 1,
+      "q": "ઍસિડ ભૂરા લિટમસ પેપરને ____ રંગનું બનાવે છે.",
+      "ans": "લાલ",
+      "exp": "બેઇઝ લાલ લિટમસને ભૂરું બનાવે છે."
+    },
+    {
+      "id": "s910_sci_6_m1",
+      "subject": "science",
+      "ch": 6,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "વનસ્પતિઓમાં પ્રકાશસંશ્લેષણની ક્રિયા માટે કયું રંજકદ્રવ્ય આવશ્યક છે?",
+      "opts": [
+        "(A) હિમોગ્લોબિન",
+        "(B) ક્લોરોફિલ",
+        "(C) મેલેનિન",
+        "(D) ઇન્સ્યુલિન"
+      ],
+      "ans": "(B) ક્લોરોફિલ",
+      "exp": "હરિતકણમાં રહેલું ક્લોરોફિલ સૂર્યપ્રકાશનું શોષણ કરે છે."
+    },
+    {
+      "id": "s910_sci_6_th1",
+      "subject": "science",
+      "ch": 6,
+      "cat": "theory",
+      "defaultMarks": 2,
+      "q": "ધમની અને શિરા વચ્ચેના બે મુખ્ય તફાવત લખો.",
+      "ans": "(1) ધમની હૃદયમાંથી શુદ્ધ (ઓક્સિજનયુક્ત) લોહી અંગો તરફ લઈ જાય છે, શિરા અંગોમાંથી અશુદ્ધ લોહી હૃદય તરફ લાવે છે. (2) ધમનીની દીવાલ જાડી અને સ્થિતિસ્થાપક હોય છે, શિરાની દીવાલ પાતળી હોય છે.",
+      "exp": "ફુપ્ફુસીય ધમની અને શિરા અપવાદ છે."
+    },
+    {
+      "id": "s910_sci_8_m1",
+      "subject": "science",
+      "ch": 8,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "(ધો.9) ઝડપનો SI એકમ કયો છે?",
+      "opts": [
+        "(A) m/s",
+        "(B) m/s^2",
+        "(C) km/h",
+        "(D) m·s"
+      ],
+      "ans": "(A) m/s",
+      "exp": "ઝડપ = અંતર / સમય."
+    },
+    {
+      "id": "s910_sci_9_m1",
+      "subject": "science",
+      "ch": 9,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "(ધો.9) ન્યુટનનો ગતિનો બીજો નિયમ કયું સૂત્ર આપે છે?",
+      "opts": [
+        "(A) F = ma",
+        "(B) F = m/a",
+        "(C) v = u + at",
+        "(D) P = mv^2"
+      ],
+      "ans": "(A) F = ma",
+      "exp": "વેગમાનના ફેરફારનો દર બાહ્ય બળના સમપ્રમાણમાં હોય છે."
+    },
+    {
+      "id": "s910_sci_12_m1",
+      "subject": "science",
+      "ch": 12,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "વિદ્યુતપ્રવાહ (I) નો SI એકમ કયો છે?",
+      "opts": [
+        "(A) વોલ્ટ (V)",
+        "(B) ઓહ્મ (Ω)",
+        "(C) એમ્પિયર (A)",
+        "(D) વોટ (W)"
+      ],
+      "ans": "(C) એમ્પિયર (A)",
+      "exp": "I = Q/t ⇒ 1 A = 1 C/s."
+    },
+    {
+      "id": "s910_sci_12_s1",
+      "subject": "science",
+      "ch": 12,
+      "cat": "sum",
+      "defaultMarks": 2,
+      "q": "જો 10 Ω અવરોધવાળા બલ્બને 220 V ના સ્ત્રોત સાથે જોડવામાં આવે તો તેમાંથી કેટલો પ્રવાહ વહેશે?",
+      "ans": "ઓહ્મના નિયમ મુજબ I = V/R = 220/10 = 22 A.",
+      "exp": "I = V/R."
+    },
+    {
+      "id": "s910_mat_2_m1",
+      "subject": "maths",
+      "ch": 2,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "દ્વિઘાત બહુપદી p(x) = x^2 - 9 ના શૂન્યો કયા છે?",
+      "opts": [
+        "(A) 3, -3",
+        "(B) 9, -9",
+        "(C) 3, 3",
+        "(D) 0, 9"
+      ],
+      "ans": "(A) 3, -3",
+      "exp": "x^2 = 9 ⇒ x = ±3."
+    },
+    {
+      "id": "s910_mat_5_m1",
+      "subject": "maths",
+      "ch": 5,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "સમાંતર શ્રેણી 2, 5, 8, 11, ... નો સામાન્ય તફાવત (d) કેટલો છે?",
+      "opts": [
+        "(A) 2",
+        "(B) 3",
+        "(C) 4",
+        "(D) 5"
+      ],
+      "ans": "(B) 3",
+      "exp": "d = a_2 - a_1 = 5 - 2 = 3."
+    },
+    {
+      "id": "s910_mat_5_s1",
+      "subject": "maths",
+      "ch": 5,
+      "cat": "sum",
+      "defaultMarks": 2,
+      "q": "સમાંતર શ્રેણી 3, 7, 11, ... નું 10મું પદ શોધો.",
+      "ans": "a = 3, d = 4, n = 10 ⇒ a_10 = a + (n-1)d = 3 + 9(4) = 39.",
+      "exp": "nમા પદનું સૂત્ર: a_n = a + (n-1)d."
+    },
+    {
+      "id": "s910_mat_14_m1",
+      "subject": "maths",
+      "ch": 14,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "મધ્યક, મધ્યસ્થ અને બહુલક વચ્ચેનો આનુભાવિક સંબંધ કયો છે?",
+      "opts": [
+        "(A) Z = 3M - 2x̄",
+        "(B) Z = 2M - 3x̄",
+        "(C) M = 3Z - 2x̄",
+        "(D) x̄ = 3M - 2Z"
+      ],
+      "ans": "(A) Z = 3M - 2x̄",
+      "exp": "બહુલક = 3(મધ્યસ્થ) - 2(મધ્યક)."
+    },
+    {
+      "id": "s910_mat_15_m1",
+      "subject": "maths",
+      "ch": 15,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "અશક્ય ઘટનાની સંભાવના હંમેશા કેટલી હોય છે?",
+      "opts": [
+        "(A) 0",
+        "(B) 1",
+        "(C) 0.5",
+        "(D) -1"
+      ],
+      "ans": "(A) 0",
+      "exp": "ચોક્કસ ઘટનાની સંભાવના 1 અને અશક્ય ઘટનાની 0 હોય છે."
+    },
+    {
+      "id": "s910_mat_15_tf1",
+      "subject": "maths",
+      "ch": 15,
+      "cat": "tf",
+      "defaultMarks": 1,
+      "q": "કોઈપણ ઘટનાની સંભાવના 0 અને 1 ની વચ્ચે (0 ≤ P(E) ≤ 1) હોય છે.",
+      "ans": "ખરું",
+      "exp": "સંભાવના ક્યારેય ઋણ કે 1 થી મોટી ન હોઈ શકે."
+    },
+    {
+      "id": "s910_ss_2_m1",
+      "subject": "ss",
+      "ch": 2,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "(ધો.9) પ્રથમ વિશ્વયુદ્ધ કયા સમયગાળા દરમિયાન લડાયું હતું?",
+      "opts": [
+        "(A) 1914 થી 1918",
+        "(B) 1939 થી 1945",
+        "(C) 1905 થી 1910",
+        "(D) 1919 થી 1925"
+      ],
+      "ans": "(A) 1914 થી 1918",
+      "exp": "ઓસ્ટ્રિયાના રાજકુમારની હત્યાથી પ્રથમ વિશ્વયુદ્ધ શરૂ થયું હતું."
+    },
+    {
+      "id": "s910_ss_8_f1",
+      "subject": "ss",
+      "ch": 8,
+      "cat": "fib",
+      "defaultMarks": 1,
+      "q": "(ધો.9) ભારતનું બંધારણ ____ ના રોજ અમલમાં આવ્યું હતું.",
+      "ans": "26 જાન્યુઆરી 1950",
+      "exp": "તેથી દર વર્ષે 26 જાન્યુઆરી પ્રજાસત્તાક દિન તરીકે ઉજવાય છે."
+    },
+    {
+      "id": "s910_ss_10_m1",
+      "subject": "ss",
+      "ch": 10,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "નીચેનામાંથી કયો પાક 'સફેદ સોના' તરીકે ઓળખાય છે?",
+      "opts": [
+        "(A) ઘઉં",
+        "(B) કપાસ",
+        "(C) ડાંગર",
+        "(D) મગફળી"
+      ],
+      "ans": "(B) કપાસ",
+      "exp": "ગુજરાત કપાસના ઉત્પાદનમાં ભારતમાં અગ્રણી છે."
+    },
+    {
+      "id": "s910_ss_10_th1",
+      "subject": "ss",
+      "ch": 10,
+      "cat": "theory",
+      "defaultMarks": 2,
+      "q": "ખરીફ પાક અને રવિ પાક વચ્ચેનો તફાવત ઉદાહરણ સહિત જણાવો.",
+      "ans": "ખરીફ પાક ચોમાસામાં લેવાય છે (દા.ત., ડાંગર, મકાઈ, કપાસ). રવિ પાક શિયાળામાં લેવાય છે (દા.ત., ઘઉં, જવ, ચણા, રાયડો).",
+      "exp": "ભારતની મુખ્ય કૃષિ ઋતુઓ."
+    },
+    {
+      "id": "s910_guj_1_m1",
+      "subject": "gujarati",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "'માતા-પિતા' શબ્દ કયો સમાસ દર્શાવે છે?",
+      "opts": [
+        "(A) દ્વન્દ્વ સમાસ",
+        "(B) તત્પુરુષ સમાસ",
+        "(C) કર્મધારય સમાસ",
+        "(D) દ્વિગુ સમાસ"
+      ],
+      "ans": "(A) દ્વન્દ્વ સમાસ",
+      "exp": "વિગ્રહ 'માતા અને પિતા' — બંને પદ સમાન મહત્ત્વનાં."
+    },
+    {
+      "id": "s910_guj_1_m2",
+      "subject": "gujarati",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "'વિદ્યાલય' શબ્દની સાચી સંધિ છોડો.",
+      "opts": [
+        "(A) વિદ્યા + આલય",
+        "(B) વિદ્ય + આલય",
+        "(C) વિદ્યા + લય",
+        "(D) વિધ + આલય"
+      ],
+      "ans": "(A) વિદ્યા + આલય",
+      "exp": "આ + આ = આ (દીર્ઘ સ્વર સંધિ)."
+    },
+    {
+      "id": "s910_guj_2_m1",
+      "subject": "gujarati",
+      "ch": 2,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "'દમયંતીનું મુખ તો જાણે ચંદ્ર!' — આ પંક્તિમાં કયો અલંકાર છે?",
+      "opts": [
+        "(A) ઉપમા",
+        "(B) રૂપક",
+        "(C) ઉત્પ્રેક્ષા",
+        "(D) યમક"
+      ],
+      "ans": "(C) ઉત્પ્રેક્ષા",
+      "exp": "'જાણે' શબ્દ સંભાવના દર્શાવે છે તેથી ઉત્પ્રેક્ષા અલંકાર."
+    },
+    {
+      "id": "s910_guj_3_f1",
+      "subject": "gujarati",
+      "ch": 3,
+      "cat": "fib",
+      "defaultMarks": 1,
+      "q": "'ગુજરાતી ગદ્યના પિતા' તરીકે ____ ઓળખાય છે.",
+      "ans": "નર્મદ",
+      "exp": "વીર નર્મદે અર્વાચીન ગુજરાતી ગદ્યનો પાયો નાખ્યો."
+    },
+    {
+      "id": "s910_eng_1_m1",
+      "subject": "english",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "Where was the railway station built by the villagers in 'Tracks to Taj Nagar'?",
+      "opts": [
+        "(A) Taj Nagar",
+        "(B) Sitapur",
+        "(C) Palakkad",
+        "(D) Anand"
+      ],
+      "ans": "(A) Taj Nagar",
+      "exp": "Villagers pooled money to build their own railway station at Taj Nagar."
+    },
+    {
+      "id": "s910_eng_2_m1",
+      "subject": "english",
+      "ch": 2,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "Choose the correct passive voice: 'She writes a letter.'",
+      "opts": [
+        "(A) A letter is written by her.",
+        "(B) A letter was written by her.",
+        "(C) A letter is wrote by her.",
+        "(D) A letter has written by her."
+      ],
+      "ans": "(A) A letter is written by her.",
+      "exp": "Simple Present Passive: is/am/are + V3."
+    },
+    {
+      "id": "s910_eng_2_f1",
+      "subject": "english",
+      "ch": 2,
+      "cat": "fib",
+      "defaultMarks": 1,
+      "q": "The sun ____ in the east. (rise)",
+      "ans": "rises",
+      "exp": "Universal truth uses Simple Present Tense."
+    },
+    {
+      "id": "s910_hin_1_m1",
+      "subject": "hindi",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "'नमक का दरोगा' कहानी के प्रसिद्ध लेखक कौन हैं?",
+      "opts": [
+        "(A) मुंशी प्रेमचंद",
+        "(B) महादेवी वर्मा",
+        "(C) जयशंकर प्रसाद",
+        "(D) कबीर"
+      ],
+      "ans": "(A) मुंशी प्रेमचंद",
+      "exp": "प्रेमचंद को कथा-सम्राट कहा जाता है।"
+    },
+    {
+      "id": "s910_hin_2_m1",
+      "subject": "hindi",
+      "ch": 2,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "'आँख का तारा होना' मुहावरे का सही अर्थ क्या है?",
+      "opts": [
+        "(A) बहुत प्यारा होना",
+        "(B) गुस्सा होना",
+        "(C) भाग जाना",
+        "(D) डर जाना"
+      ],
+      "ans": "(A) बहुत प्यारा होना",
+      "exp": "यह अत्यंत प्रिय व्यक्ति के लिए प्रयुक्त होता है।"
+    },
+    {
+      "id": "s910_hin_2_f1",
+      "subject": "hindi",
+      "ch": 2,
+      "cat": "fib",
+      "defaultMarks": 1,
+      "q": "किसी व्यक्ति, वस्तु या स्थान के नाम को ____ कहते हैं।",
+      "ans": "संज्ञा",
+      "exp": "जैसे: राम, पुस्तक, गुजरात।"
+    },
+    {
+      "id": "s910_san_1_m1",
+      "subject": "sanskrit",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "'सत्यं वद, धर्मं चर।' — अस्य वाक्यस्य अर्थः कः?",
+      "opts": [
+        "(A) સાચું બોલ, ધર્મનું આચરણ કર.",
+        "(B) જૂઠું બોલ.",
+        "(C) વિદ્યા પ્રાપ્ત કર.",
+        "(D) જ્ઞાન મેળવ."
+      ],
+      "ans": "(A) સાચું બોલ, ધર્મનું આચરણ કર.",
+      "exp": "તૈત્તિરીય ઉપનિષદનો પ્રસિદ્ધ ઉપદેશ."
+    },
+    {
+      "id": "s910_san_2_m1",
+      "subject": "sanskrit",
+      "ch": 2,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "'सूर्य + उदयः' अस्य सन्धिः कः भवति?",
+      "opts": [
+        "(A) सूर्योदयः",
+        "(B) सूर्यादयः",
+        "(C) सूर्यदयः",
+        "(D) सूर्योदयम्"
+      ],
+      "ans": "(A) सूर्योदयः",
+      "exp": "અ + ઉ = ઓ (ગુણ સ્વર સંધિ)."
+    },
+    {
+      "id": "s910_san_2_tf1",
+      "subject": "sanskrit",
+      "ch": 2,
+      "cat": "tf",
+      "defaultMarks": 1,
+      "q": "'पठति' इति पदं वर्तमानकालस्य (लट् लकारस्य) रूपम् अस्ति।",
+      "ans": "ખરું",
+      "exp": "पठ् ધાતુ લટ્ લકાર અન્યપુરુષ એકવચન = पठति."
+    },
+    {
+      "id": "s910_cmp_1_m1",
+      "subject": "computer",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "નીચેનામાંથી કયું સાધન ઇનપુટ ડિવાઇસ છે?",
+      "opts": [
+        "(A) મોનિટર",
+        "(B) પ્રિન્ટર",
+        "(C) કીબોર્ડ",
+        "(D) સ્પીકર"
+      ],
+      "ans": "(C) કીબોર્ડ",
+      "exp": "કીબોર્ડ અને માઉસ ઇનપુટ સાધનો છે."
+    },
+    {
+      "id": "s910_cmp_2_m1",
+      "subject": "computer",
+      "ch": 2,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "HTML નું પૂરું નામ શું છે?",
+      "opts": [
+        "(A) Hyper Text Markup Language",
+        "(B) High Text Machine Language",
+        "(C) Hyper Transfer Mail Link",
+        "(D) Home Tool Markup Language"
+      ],
+      "ans": "(A) Hyper Text Markup Language",
+      "exp": "વેબપેજ બનાવવા માટે HTML વપરાય છે."
+    },
+    {
+      "id": "s910_cmp_2_f1",
+      "subject": "computer",
+      "ch": 2,
+      "cat": "fib",
+      "defaultMarks": 1,
+      "q": "HTML માં સૌથી મોટા હેડિંગ માટે ____ ટેગ વપરાય છે.",
+      "ans": "<h1>",
+      "exp": "<h1> સૌથી મોટું અને <h6> સૌથી નાનું હેડિંગ છે."
     }
   ]
 }

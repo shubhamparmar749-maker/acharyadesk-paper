@@ -738,7 +738,7 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
           <button id="themeBtnMob" type="button" aria-label="લાઇટ / ડાર્ક મોડ" class="ui-icon-btn"></button>
-          <button id="printBtnMob" type="button" class="ui-btn ui-btn-success" style="min-height:42px;padding:0 12px;font-size:13px;">PDF</button>
+          <button id="printBtnMob" type="button" class="ui-btn ui-btn-success" title="ટેપ: PDF બનાવો • દબાવી રાખો: હિસ્ટ્રી" aria-label="PDF બનાવો અથવા દબાવી રાખીને હિસ્ટ્રી જુઓ" style="min-height:42px;padding:0 12px;font-size:13px;touch-action:manipulation;user-select:none;-webkit-user-select:none;">PDF</button>
         </div>
       </div>
 
@@ -750,9 +750,9 @@
             <span>PDF સ્કેન</span>
           </button>
           <button id="themeBtn" type="button" aria-label="લાઇટ / ડાર્ક મોડ" title="લાઇટ / ડાર્ક મોડ" class="ui-icon-btn"></button>
-          <button id="printBtn" type="button" class="ui-btn ui-btn-success" style="min-height:44px;padding:0 14px;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
-            <span>PDF / પ્રિન્ટ</span>
+          <button id="printBtn" type="button" class="ui-btn ui-btn-success" title="ટેપ: ડાયરેક્ટ PDF • દબાવી રાખો: હિસ્ટ્રી" aria-label="PDF બનાવો અથવા દબાવી રાખીને હિસ્ટ્રી જુઓ" style="min-height:44px;padding:0 14px;touch-action:manipulation;user-select:none;-webkit-user-select:none;">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
+            <span>PDF બનાવો</span>
           </button>
         </div>
       </div>
@@ -1163,6 +1163,35 @@
         <button id="ocrImportBtn" type="button" class="ui-btn ui-btn-primary" style="min-height:42px;" disabled>પ્રકરણમાં ઉમેરો (0)</button>
       </div>
     </div>
+  </div>
+
+  <!-- PAPER HISTORY MODAL (Opened by Long-Press on PDF button) -->
+  <div id="historyModal" class="no-print ocr-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="histModalTitle">
+    <div class="ocr-modal-card">
+      <div class="ocr-modal-head">
+        <div>
+          <h3 id="histModalTitle" class="text-base font-extrabold" style="color: var(--ui-ink);">જનરેટ કરેલા પેપર હિસ્ટ્રી</h3>
+          <p class="text-[11px] font-semibold" style="color: var(--ui-muted);">કુલ પેપર: <span id="histCountLbl">0</span> • PDF બટન દબાવી રાખવાથી આ હિસ્ટ્રી ખુલે છે</p>
+        </div>
+        <button id="closeHistModalBtn" type="button" aria-label="બંધ કરો" class="ui-icon-btn" style="min-width:38px;min-height:38px;">✕</button>
+      </div>
+      <div class="ocr-modal-body">
+        <div id="histList" class="ocr-preview-list" style="max-height:55vh;"></div>
+        <div id="histEmpty" class="hidden text-center py-8 text-xs font-bold" style="color: var(--ui-muted);">હજી સુધી કોઈ પેપર PDF જનરેટ કરવામાં આવ્યું નથી.</div>
+      </div>
+      <div class="ocr-modal-foot">
+        <button id="clearHistBtn" type="button" class="ui-btn ui-btn-subtle" style="min-height:40px;color:#dc2626;">બધું સાફ કરો</button>
+        <button id="doneHistBtn" type="button" class="ui-btn ui-btn-primary" style="min-height:40px;">બંધ કરો</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- DIRECT PDF STATUS TOAST -->
+  <div id="pdfToast" class="no-print hidden flex flex-wrap items-center gap-2.5" style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:200;background:#0f172a;color:#ffffff;padding:10px 14px;border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.35);max-width:calc(100vw - 24px);font-size:12.5px;font-weight:700;">
+    <span id="pdfToastMsg">PDF તૈયાર થઈ રહી છે...</span>
+    <a id="pdfToastOpen" href="#" target="_blank" rel="noopener" class="hidden" style="background:#10b981;color:#fff;padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:800;text-decoration:none;white-space:nowrap;">PDF ઓપન કરો</a>
+    <button id="pdfToastHist" type="button" class="hidden" style="background:#334155;color:#fff;padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:800;border:none;cursor:pointer;white-space:nowrap;">હિસ્ટ્રી</button>
+    <button id="pdfToastClose" type="button" style="background:transparent;color:#94a3b8;border:none;cursor:pointer;font-weight:900;font-size:14px;padding:0 2px;">✕</button>
   </div>
 
   <script>
@@ -2045,9 +2074,262 @@
       $('zoomToggleBtn').textContent = st.zoom100 ? 'ફિટ કરો' : '100% ઝૂમ';
       fitA4Sheets();
     });
-    const doPrint = () => window.print();
-    $('printBtn').addEventListener('click', doPrint);
-    $('printBtnMob').addEventListener('click', doPrint);
+    // ==================== DIRECT PDF EXPORT & LONG-PRESS HISTORY ====================
+    let lastPdfBlobUrl = null;
+    let pdfBusy = false;
+
+    function showPdfToast(msg, openUrl, showHistBtn, autoHideMs) {
+      const t = $('pdfToast');
+      $('pdfToastMsg').textContent = msg;
+      const openA = $('pdfToastOpen');
+      const histB = $('pdfToastHist');
+      if (openUrl) {
+        openA.href = openUrl;
+        openA.classList.remove('hidden');
+      } else {
+        openA.classList.add('hidden');
+      }
+      if (showHistBtn) histB.classList.remove('hidden');
+      else histB.classList.add('hidden');
+      t.classList.remove('hidden');
+      if (window.__pdfToastTimer) clearTimeout(window.__pdfToastTimer);
+      if (autoHideMs) {
+        window.__pdfToastTimer = setTimeout(() => t.classList.add('hidden'), autoHideMs);
+      }
+    }
+    $('pdfToastClose').addEventListener('click', () => $('pdfToast').classList.add('hidden'));
+    $('pdfToastHist').addEventListener('click', () => {
+      $('pdfToast').classList.add('hidden');
+      openHistoryModal();
+    });
+
+    async function getPaperHistory() {
+      try {
+        const rec = await idbGet(STORE_META, 'paperHistory');
+        return Array.isArray(rec?.value) ? rec.value : [];
+      } catch (_) {
+        return [];
+      }
+    }
+    async function savePaperHistoryList(list) {
+      try {
+        await idbPut(STORE_META, { key: 'paperHistory', value: list.slice(0, 30) });
+      } catch (_) {}
+    }
+
+    async function recordPaperHistory(meta) {
+      const list = await getPaperHistory();
+      list.unshift(meta);
+      await savePaperHistoryList(list);
+    }
+
+    async function renderHistoryList() {
+      const list = await getPaperHistory();
+      $('histCountLbl').textContent = String(list.length);
+      const box = $('histList');
+      const empty = $('histEmpty');
+      box.innerHTML = '';
+      if (!list.length) {
+        box.classList.add('hidden');
+        empty.classList.remove('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      empty.classList.add('hidden');
+      list.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'ocr-item';
+        const dStr = item.createdAt ? new Date(item.createdAt).toLocaleString('gu-IN', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }) : '';
+        row.innerHTML = `
+          <div style="flex:1;min-width:0;">
+            <div class="text-xs font-extrabold" style="color:var(--ui-ink);word-break:break-word;">${esc(item.fileName || item.title || 'પેપર')}</div>
+            <div class="text-[11px] font-semibold mt-0.5" style="color:var(--ui-muted);">
+              ${esc(item.packTitle || '')}${item.subjectName ? ' • ' + esc(item.subjectName) : ''} • પ્રકરણ: ${esc(item.chapters || '—')}
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 mt-1">
+              <span class="mini-pill">${item.qCount || 0} પ્રશ્નો</span>
+              <span class="mini-pill m-pill-2">${item.totalMarks || 0} ગુણ</span>
+              ${dStr ? `<span class="text-[10px] font-bold" style="color:var(--ui-muted);">${esc(dStr)}</span>` : ''}
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5" style="flex-shrink:0;">
+            <button type="button" data-hist-del="${idx}" class="ui-icon-btn" title="ડિલીટ કરો" style="min-width:34px;min-height:34px;font-size:13px;color:#dc2626;">🗑</button>
+          </div>
+        `;
+        row.querySelector('[data-hist-del]').addEventListener('click', async () => {
+          const cur = await getPaperHistory();
+          cur.splice(idx, 1);
+          await savePaperHistoryList(cur);
+          renderHistoryList();
+        });
+        box.appendChild(row);
+      });
+    }
+
+    function openHistoryModal() {
+      renderHistoryList();
+      $('historyModal').classList.remove('hidden');
+    }
+    $('closeHistModalBtn').addEventListener('click', () => $('historyModal').classList.add('hidden'));
+    $('doneHistBtn').addEventListener('click', () => $('historyModal').classList.add('hidden'));
+    $('clearHistBtn').addEventListener('click', async () => {
+      if (!confirm('બધી પેપર હિસ્ટ્રી સાફ કરવી છે?')) return;
+      await savePaperHistoryList([]);
+      renderHistoryList();
+    });
+
+    async function renderSheetToCanvas(sheetEl) {
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#ffffff;z-index:-1;';
+      const clone = sheetEl.cloneNode(true);
+      clone.style.transform = 'none';
+      clone.style.margin = '0';
+      clone.style.boxShadow = 'none';
+      clone.style.width = '794px';
+      clone.style.minHeight = '1123px';
+      clone.style.background = '#ffffff';
+      clone.style.color = '#000000';
+      wrap.appendChild(clone);
+      document.body.appendChild(wrap);
+      try {
+        await new Promise(r => setTimeout(r, 40));
+        const canvas = await window.html2canvas(clone, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          width: 794,
+          windowWidth: 794,
+          logging: false
+        });
+        return canvas;
+      } finally {
+        document.body.removeChild(wrap);
+      }
+    }
+
+    async function generateDirectPdf() {
+      if (pdfBusy) return;
+      const selQs = allSelectedInSubject();
+      if (!selQs.length) {
+        showPdfToast('પહેલા ઓછામાં ઓછો 1 પ્રશ્ન પસંદ કરો.', null, true, 3500);
+        return;
+      }
+      pdfBusy = true;
+      showPdfToast('PDF બની રહી છે... કૃપા કરીને થોભો', null, false, 0);
+      try {
+        if (typeof window.html2canvas === 'undefined') {
+          await loadExtScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+        }
+        if (typeof window.jspdf === 'undefined' || !window.jspdf.jsPDF) {
+          await loadExtScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+        }
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
+        const s1 = $('sheet1');
+        const s2 = $('sheet2');
+
+        const c1 = await renderSheetToCanvas(s1);
+        const img1 = c1.toDataURL('image/jpeg', 0.92);
+        pdf.addImage(img1, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+
+        if (s2) {
+          pdf.addPage('a4', 'p');
+          const c2 = await renderSheetToCanvas(s2);
+          const img2 = c2.toDataURL('image/jpeg', 0.92);
+          pdf.addImage(img2, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+        }
+
+        const pack = activePack();
+        const subj = activeSubject();
+        const chNums = selectedChapterNumbers();
+        const totalMarks = selQs.reduce((acc, q) => acc + qMarks(q), 0);
+        const safeSubj = (subj ? subj.shortName || subj.name : 'Paper').replace(/[^\w\u0A80-\u0AFF]+/g, '_');
+        const dateTag = new Date().toISOString().slice(0, 10);
+        const fileName = `AcharyaDesk_${safeSubj}_Ch${chNums.join('-') || 'All'}_${dateTag}.pdf`;
+
+        const pdfBlob = pdf.output('blob');
+        if (lastPdfBlobUrl) {
+          try { URL.revokeObjectURL(lastPdfBlobUrl); } catch (_) {}
+        }
+        lastPdfBlobUrl = URL.createObjectURL(pdfBlob);
+
+        await recordPaperHistory({
+          id: 'h_' + Date.now(),
+          fileName,
+          packTitle: pack ? pack.shortTitle || pack.title : '',
+          subjectName: subj ? subj.name : '',
+          chapters: chNums.join(', ') || '—',
+          qCount: selQs.length,
+          totalMarks,
+          createdAt: new Date().toISOString()
+        });
+
+        // On mobile: open native PDF app / share sheet directly (NOT print!)
+        const pdfFile = (typeof File !== 'undefined') ? new File([pdfBlob], fileName, { type: 'application/pdf' }) : null;
+        let shared = false;
+        if (pdfFile && navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          try {
+            await navigator.share({ files: [pdfFile], title: fileName });
+            shared = true;
+          } catch (err) {
+            if (err && err.name === 'AbortError') shared = true;
+          }
+        }
+        if (!shared) {
+          // Direct download as .pdf (never window.print)
+          const a = document.createElement('a');
+          a.href = lastPdfBlobUrl;
+          a.download = fileName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        }
+
+        showPdfToast(`PDF તૈયાર છે: ${selQs.length} પ્રશ્નો (${totalMarks} ગુણ)`, lastPdfBlobUrl, true, 12000);
+      } catch (err) {
+        console.error('Direct PDF error:', err);
+        showPdfToast('PDF બનાવવામાં ભૂલ આવી (ઇન્ટરનેટ ચકાસો).', null, true, 6000);
+      } finally {
+        pdfBusy = false;
+      }
+    }
+
+    function bindPdfButton(btn) {
+      if (!btn) return;
+      let timer = null;
+      let longPressed = false;
+      const clearT = () => { if (timer) { clearTimeout(timer); timer = null; } };
+      btn.addEventListener('pointerdown', () => {
+        longPressed = false;
+        clearT();
+        timer = setTimeout(() => {
+          longPressed = true;
+          try { if (navigator.vibrate) navigator.vibrate(25); } catch (_) {}
+          openHistoryModal();
+        }, 550);
+      });
+      btn.addEventListener('pointerup', clearT);
+      btn.addEventListener('pointerleave', clearT);
+      btn.addEventListener('pointercancel', clearT);
+      btn.addEventListener('contextmenu', e => {
+        e.preventDefault();
+        clearT();
+        longPressed = true;
+        openHistoryModal();
+      });
+      btn.addEventListener('click', e => {
+        if (longPressed) {
+          e.preventDefault();
+          e.stopPropagation();
+          longPressed = false;
+          return;
+        }
+        generateDirectPdf();
+      });
+    }
+    bindPdfButton($('printBtn'));
+    bindPdfButton($('printBtnMob'));
     const toggleTheme = () => { st.dark = !st.dark; applyThemeUI(); switchTab(st.tab); renderPaper(); };
     $('themeBtn').addEventListener('click', toggleTheme);
     $('themeBtnMob').addEventListener('click', toggleTheme);
