@@ -1,0 +1,98 @@
+{
+  "app": "AcharyaDesk Paper App",
+  "manifestVersion": "1.0.0",
+  "updatedAt": "2026-12-27",
+  "rootDriveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
+  "rootDriveFolderUrl": "https://drive.google.com/drive/folders/1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
+  "extraDriveResources": [
+    {
+      "name": "COMPUTERISED MATERIALS",
+      "url": "https://drive.google.com/drive/folders/17-l7QsCNHX6rZSgyNYVpZsRWUTyalsZY"
+    },
+    {
+      "name": "DARPAN",
+      "url": "https://drive.google.com/drive/folders/1urprRWw7wGnzQepXYZo9ZaahjNrrqODZ"
+    },
+    {
+      "name": "MODULES AND MCQs",
+      "url": "https://drive.google.com/drive/folders/1EgCGiagye_9l0loIkId4Fz9rbCmUKRob"
+    },
+    {
+      "name": "PRACTICALS",
+      "url": "https://drive.google.com/drive/folders/19xKNCCkaivD4ZjzpwR303dCswKHzt7-N"
+    },
+    {
+      "name": "Std-11 Board IMP",
+      "url": "https://drive.google.com/drive/folders/1aBirGu-H54_cuYNQIviGUJ8pK2hUclZw"
+    },
+    {
+      "name": "Std-12 Board IMP",
+      "url": "https://drive.google.com/drive/folders/1Qi9CnWBtILdmVlkoOWwUYYtzRQuBVY_5"
+    }
+  ],
+  "packs": [
+    {
+      "id": "std11_science",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-27",
+      "title": "ધોરણ 11 સાયન્સ",
+      "shortTitle": "Std 11 Science",
+      "stdLabel": "ધોરણ 11",
+      "subjectsCount": 4,
+      "subjectNames": [
+        "ભૌતિક વિજ્ઞાન",
+        "રસાયણ વિજ્ઞાન",
+        "ગણિત",
+        "જીવ વિજ્ઞાન"
+      ],
+      "chaptersCount": 21,
+      "questionsCount": 63,
+      "sizeKB": 36,
+      "dataUrl": "./packs/std11_science.json",
+      "driveFolderId": "1B72HA3uYVBb1OPyiFyoWVdtaILxwxft_",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1B72HA3uYVBb1OPyiFyoWVdtaILxwxft_"
+    },
+    {
+      "id": "std12_science",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-27",
+      "title": "ધોરણ 12 સાયન્સ",
+      "shortTitle": "Std 12 Science",
+      "stdLabel": "ધોરણ 12",
+      "subjectsCount": 6,
+      "subjectNames": [
+        "ભૌતિક વિજ્ઞાન",
+        "રસાયણ વિજ્ઞાન",
+        "ગણિત",
+        "જીવ વિજ્ઞાન",
+        "અંગ્રેજી",
+        "સંસ્કૃત"
+      ],
+      "chaptersCount": 12,
+      "questionsCount": 20,
+      "sizeKB": 14,
+      "dataUrl": "./packs/std12_science.json",
+      "driveFolderId": "1Uvg5ZYSi7GLZl4c2wbJ3Qr28rApzw_VZ",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1Uvg5ZYSi7GLZl4c2wbJ3Qr28rApzw_VZ"
+    },
+    {
+      "id": "gujcet_neet",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-27",
+      "title": "GUJCET / NEET પ્રેક્ટિસ",
+      "shortTitle": "GUJCET / NEET",
+      "stdLabel": "GUJCET / NEET",
+      "subjectsCount": 2,
+      "subjectNames": [
+        "GUJCET MCQ બેંક",
+        "NEET પ્રેક્ટિસ બેંક"
+      ],
+      "chaptersCount": 3,
+      "questionsCount": 5,
+      "sizeKB": 4,
+      "dataUrl": "./packs/gujcet_neet.json",
+      "driveFolderId": "1olCbrvmk53QwNbm65sna_iLPC2crT1w4",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1olCbrvmk53QwNbm65sna_iLPC2crT1w4"
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "id": "gujcet_neet",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-27",
+  "title": "GUJCET / NEET પ્રેક્ટિસ",
+  "shortTitle": "GUJCET / NEET",
+  "stdLabel": "GUJCET / NEET",
+  "driveFolderId": "1olCbrvmk53QwNbm65sna_iLPC2crT1w4",
+  "driveFolderUrl": "https://drive.google.com/drive/folders/1olCbrvmk53QwNbm65sna_iLPC2crT1w4",
+  "subjects": [
+    {
+      "id": "gujcet",
+      "name": "GUJCET MCQ બેંક",
+      "shortName": "GUJCET",
+      "driveFolderId": "1olCbrvmk53QwNbm65sna_iLPC2crT1w4",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1olCbrvmk53QwNbm65sna_iLPC2crT1w4",
+      "impFolderUrl": "https://drive.google.com/drive/folders/1EgCGiagye_9l0loIkId4Fz9rbCmUKRob",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "ભૌતિક વિજ્ઞાન — Mix IMP"
+        },
+        {
+          "num": 2,
+          "name": "રસાયણ વિજ્ઞાન — Mix IMP"
+        }
+      ]
+    },
+    {
+      "id": "neet",
+      "name": "NEET પ્રેક્ટિસ બેંક",
+      "shortName": "NEET",
+      "driveFolderId": "1Do6HkTuU7xnDzGt8yVXDRv2irBFhW-NL",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1Do6HkTuU7xnDzGt8yVXDRv2irBFhW-NL",
+      "impFolderUrl": "https://drive.google.com/drive/folders/1urprRWw7wGnzQepXYZo9ZaahjNrrqODZ",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "NEET Physics & Bio — PYQ"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "gj1_m1",
+      "subject": "gujcet",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "1 eV = __________ જૂલ (J).",
+      "opts": [
+        "(A) 1.6×10[[sup|-19]]",
+        "(B) 9.1×10[[sup|-31]]",
+        "(C) 6.625×10[[sup|-34]]",
+        "(D) 1.38×10[[sup|-23]]"
+      ],
+      "ans": "(A) 1.6×10[[sup|-19]]",
+      "exp": "1 ઇલેક્ટ્રોન-વોલ્ટ = 1.6×10[[sup|-19]] J."
+    },
+    {
+      "id": "gj1_m2",
+      "subject": "gujcet",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "જો બે અવરોધો R[[sub|1]] અને R[[sub|2]] સમાંતરમાં જોડાય તો સમતુલ્ય અવરોધ?",
+      "opts": [
+        "(A) R[[sub|1]]+R[[sub|2]]",
+        "(B) [[f|R[[sub|1]]R[[sub|2]]|R[[sub|1]]+R[[sub|2]]]]",
+        "(C) [[f|R[[sub|1]]+R[[sub|2]]|R[[sub|1]]R[[sub|2]]]]",
+        "(D) [[rt|R[[sub|1]]R[[sub|2]]]]"
+      ],
+      "ans": "(B) [[f|R[[sub|1]]R[[sub|2]]|R[[sub|1]]+R[[sub|2]]]]",
+      "exp": "[[f|1|R]] = [[f|1|R[[sub|1]]]] + [[f|1|R[[sub|2]]]] ⇒ R = [[f|R[[sub|1]]R[[sub|2]]|R[[sub|1]]+R[[sub|2]]]]."
+    },
+    {
+      "id": "gj2_m1",
+      "subject": "gujcet",
+      "ch": 2,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "શુદ્ધ પાણીની 25°C તાપમાને pH કેટલી હોય છે?",
+      "opts": [
+        "(A) 5",
+        "(B) 6",
+        "(C) 7",
+        "(D) 14"
+      ],
+      "ans": "(C) 7",
+      "exp": "શુદ્ધ પાણી તટસ્થ હોવાથી pH = 7."
+    },
+    {
+      "id": "nt1_m1",
+      "subject": "neet",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "પાવર (શક્તિ) નું પારિમાણિક સૂત્ર કયું છે?",
+      "opts": [
+        "(A) [ML[[sup|2]]T[[sup|-2]]]",
+        "(B) [ML[[sup|2]]T[[sup|-3]]]",
+        "(C) [MLT[[sup|-2]]]",
+        "(D) [ML[[sup|2]]T[[sup|-1]]]"
+      ],
+      "ans": "(B) [ML[[sup|2]]T[[sup|-3]]]",
+      "exp": "P = [[f|W|t]] = [[f|ML[[sup|2]]T[[sup|-2]]|T]] = [ML[[sup|2]]T[[sup|-3]]]."
+    },
+    {
+      "id": "nt1_m2",
+      "subject": "neet",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "DNA નું દ્વિ-કુંતલાકાર મોડેલ કોણે રજૂ કર્યું?",
+      "opts": [
+        "(A) વોટ્સન અને ક્રિક",
+        "(B) મેન્ડલ",
+        "(C) ડાર્વિન",
+        "(D) લિનિયસ"
+      ],
+      "ans": "(A) વોટ્સન અને ક્રિક",
+      "exp": "1953 માં વોટ્સન અને ક્રિકે DNA નું Double Helix મોડેલ આપ્યું."
+    }
+  ]
+}

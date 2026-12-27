@@ -1,0 +1,383 @@
+{
+  "id": "std12_science",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-27",
+  "title": "ધોરણ 12 સાયન્સ",
+  "shortTitle": "Std 12 Science",
+  "stdLabel": "ધોરણ 12",
+  "driveFolderId": "1Uvg5ZYSi7GLZl4c2wbJ3Qr28rApzw_VZ",
+  "driveFolderUrl": "https://drive.google.com/drive/folders/1Uvg5ZYSi7GLZl4c2wbJ3Qr28rApzw_VZ",
+  "subjects": [
+    {
+      "id": "physics",
+      "name": "ભૌતિક વિજ્ઞાન",
+      "shortName": "Physics",
+      "driveFolderId": "19N2umVFPU7_1rVexJWxja4P2oDd76hGF",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/19N2umVFPU7_1rVexJWxja4P2oDd76hGF",
+      "impFolderUrl": "https://drive.google.com/drive/folders/1Qi9CnWBtILdmVlkoOWwUYYtzRQuBVY_5",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "વિદ્યુતભારો અને ક્ષેત્રો"
+        },
+        {
+          "num": 2,
+          "name": "સ્થિતવિદ્યુત સ્થિતિમાન અને કેપેસિટન્સ"
+        },
+        {
+          "num": 3,
+          "name": "પ્રવાહ વિદ્યુત"
+        },
+        {
+          "num": 8,
+          "name": "વિદ્યુતચુંબકીય તરંગો"
+        }
+      ]
+    },
+    {
+      "id": "chemistry",
+      "name": "રસાયણ વિજ્ઞાન",
+      "shortName": "Chemistry",
+      "driveFolderId": "1wbWFNhHDTrRnl2zUDD--glvBPhZ5ya4M",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1wbWFNhHDTrRnl2zUDD--glvBPhZ5ya4M",
+      "impFolderUrl": "https://drive.google.com/drive/folders/1Qi9CnWBtILdmVlkoOWwUYYtzRQuBVY_5",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "દ્રાવણો"
+        },
+        {
+          "num": 2,
+          "name": "વિદ્યુતરસાયણવિજ્ઞાન"
+        }
+      ]
+    },
+    {
+      "id": "maths",
+      "name": "ગણિત",
+      "shortName": "Maths",
+      "driveFolderId": "1SOxXc7z60zjd0GFvBK_LuwA7lCKoXB0e",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1SOxXc7z60zjd0GFvBK_LuwA7lCKoXB0e",
+      "impFolderUrl": "https://drive.google.com/drive/folders/1Qi9CnWBtILdmVlkoOWwUYYtzRQuBVY_5",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "સંબંધ અને વિધેયો"
+        },
+        {
+          "num": 2,
+          "name": "ત્રિકોણમિતીય પ્રતિવિધેયો"
+        }
+      ]
+    },
+    {
+      "id": "biology",
+      "name": "જીવ વિજ્ઞાન",
+      "shortName": "Biology",
+      "driveFolderId": "1WMEvfOWE9queEFMDFFbq-wHb9HY2CPI1",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1WMEvfOWE9queEFMDFFbq-wHb9HY2CPI1",
+      "impFolderUrl": "https://drive.google.com/drive/folders/1Qi9CnWBtILdmVlkoOWwUYYtzRQuBVY_5",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "સપુષ્પી વનસ્પતિઓમાં લિંગી પ્રજનન"
+        },
+        {
+          "num": 2,
+          "name": "માનવ પ્રજનન"
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": "અંગ્રેજી",
+      "shortName": "English",
+      "driveFolderId": "1LRKHEEtDhfp_r1O-oW0K2fa_MA2Ri37k",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1LRKHEEtDhfp_r1O-oW0K2fa_MA2Ri37k",
+      "impFolderUrl": "https://drive.google.com/drive/folders/1LRKHEEtDhfp_r1O-oW0K2fa_MA2Ri37k",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "Can You Install Love?"
+        }
+      ]
+    },
+    {
+      "id": "sanskrit",
+      "name": "સંસ્કૃત",
+      "shortName": "Sanskrit",
+      "driveFolderId": "1l6NIz8gdkOg7D3LBCGTGWIrHsqkY5rcK",
+      "driveFolderUrl": "https://drive.google.com/drive/folders/1l6NIz8gdkOg7D3LBCGTGWIrHsqkY5rcK",
+      "impFolderUrl": "https://drive.google.com/drive/folders/1l6NIz8gdkOg7D3LBCGTGWIrHsqkY5rcK",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "વેદામૃતમ્"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "12ph1_m1",
+      "subject": "physics",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "વિદ્યુતભારના ક્વોન્ટમીકરણનું મૂળભૂત સૂત્ર કયું છે?",
+      "opts": [
+        "(A) q = ne",
+        "(B) q = [[f|n|e]]",
+        "(C) q = n[[sup|2]]e",
+        "(D) q = [[f|e|n]]"
+      ],
+      "ans": "(A) q = ne",
+      "exp": "કોઈ પણ પદાર્થ પરનો વિદ્યુતભાર મૂળભૂત વિદ્યુતભાર e = 1.6×10[[sup|-19]] C નો પૂર્ણાંક ગુણાંક હોય છે (q = ±ne)."
+    },
+    {
+      "id": "12ph1_m2",
+      "subject": "physics",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "કુલંબનો નિયમ મુજબ બે બિંદુવત્ વિદ્યુતભારો વચ્ચેનું બળ કઈ રાશિના વ્યસ્ત પ્રમાણમાં હોય છે?",
+      "opts": [
+        "(A) r",
+        "(B) r[[sup|2]]",
+        "(C) r[[sup|3]]",
+        "(D) √r"
+      ],
+      "ans": "(B) r[[sup|2]]",
+      "exp": "F = [[f|kq[[sub|1]]q[[sub|2]]|r[[sup|2]]]]."
+    },
+    {
+      "id": "12ph1_m3",
+      "subject": "physics",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "શૂન્યાવકાશની પરમિટિવિટી ε[[sub|0]] નો SI એકમ કયો છે?",
+      "opts": [
+        "(A) C[[sup|2]]N[[sup|-1]]m[[sup|-2]]",
+        "(B) Nm[[sup|2]]C[[sup|-2]]",
+        "(C) N/C",
+        "(D) V·m"
+      ],
+      "ans": "(A) C[[sup|2]]N[[sup|-1]]m[[sup|-2]]",
+      "exp": "ε[[sub|0]] = 8.854×10[[sup|-12]] C[[sup|2]]N[[sup|-1]]m[[sup|-2]]."
+    },
+    {
+      "id": "12ph1_m4",
+      "subject": "physics",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "વિદ્યુતક્ષેત્રની તીવ્રતા (E) નો SI એકમ કયો છે?",
+      "opts": [
+        "(A) N·C",
+        "(B) [[f|N|C]]",
+        "(C) [[f|C|N]]",
+        "(D) J·C"
+      ],
+      "ans": "(B) [[f|N|C]]",
+      "exp": "E = [[f|F|q]] ⇒ એકમ N/C અથવા V/m."
+    },
+    {
+      "id": "12ph1_f1",
+      "subject": "physics",
+      "ch": 1,
+      "cat": "fib",
+      "defaultMarks": 1,
+      "q": "વિદ્યુત ફ્લક્સ (Φ) નો SI એકમ __________ છે.",
+      "ans": "N·m[[sup|2]]/C (અથવા V·m)",
+      "exp": "Φ = E · A = [[f|N|C]] × m[[sup|2]]."
+    },
+    {
+      "id": "12ph1_t1",
+      "subject": "physics",
+      "ch": 1,
+      "cat": "tf",
+      "defaultMarks": 1,
+      "q": "બે વિદ્યુતક્ષેત્ર રેખાઓ ક્યારેય એકબીજાને છેદતી નથી.",
+      "ans": "ખરું",
+      "exp": "જો છેદે તો છેદબિંદુએ વિદ્યુતક્ષેત્રની બે દિશાઓ મળે જે અશક્ય છે."
+    },
+    {
+      "id": "12ph1_th1",
+      "subject": "physics",
+      "ch": 1,
+      "cat": "theory",
+      "defaultMarks": 2,
+      "q": "વિદ્યુતક્ષેત્ર રેખાઓની કોઈ પણ ચાર લાક્ષણિકતાઓ લખો.",
+      "ans": "(1) ધન વિદ્યુતભારથી શરૂ થઈ ઋણ પર પૂર્ણ થાય છે. (2) બંધ ગાળા રચતી નથી. (3) બે રેખાઓ ક્યારેય છેદતી નથી. (4) રેખાઓની ગીચતા ક્ષેત્રની પ્રબળતા દર્શાવે છે."
+    },
+    {
+      "id": "12ph1_th2",
+      "subject": "physics",
+      "ch": 1,
+      "cat": "theory",
+      "defaultMarks": 3,
+      "q": "કુલંબનો નિયમ લખી તેનું અદિશ અને સદિશ સ્વરૂપ સમજાવો.",
+      "ans": "બે સ્થિર બિંદુવત્ વિદ્યુતભારો વચ્ચેનું બળ F = [[f|1|4πε[[sub|0]]]] · [[f||q[[sub|1]]q[[sub|2]]||r[[sup|2]]]]. સદિશ સ્વરૂપમાં બળ બંનેને જોડતી રેખા પર હોય છે."
+    },
+    {
+      "id": "12ph1_s1",
+      "subject": "physics",
+      "ch": 1,
+      "cat": "sum",
+      "defaultMarks": 2,
+      "q": "એક પદાર્થમાંથી 10[[sup|9]] ઇલેક્ટ્રોન દર સેકન્ડે બીજા પદાર્થમાં જાય છે, તો 1 C વિદ્યુતભાર જમા થવા કેટલો સમય લાગશે?",
+      "ans": "1 s માં વિદ્યુતભાર q = ne = 10[[sup|9]] × 1.6×10[[sup|-19]] = 1.6×10[[sup|-10]] C. સમય t = [[f|1|1.6×10[[sup|-10]]]] = 6.25×10[[sup|9]] s ≈ 198 વર્ષ."
+    },
+    {
+      "id": "12ph2_m1",
+      "subject": "physics",
+      "ch": 2,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "સમાંતર પ્લેટ કેપેસિટરનું કેપેસિટન્સ C = __________.",
+      "opts": [
+        "(A) [[f|ε[[sub|0]]A|d]]",
+        "(B) [[f|ε[[sub|0]]d|A]]",
+        "(C) [[f|A|ε[[sub|0]]d]]",
+        "(D) ε[[sub|0]]Ad"
+      ],
+      "ans": "(A) [[f|ε[[sub|0]]A|d]]",
+      "exp": "કેપેસિટન્સ ક્ષેત્રફળ A ના સમપ્રમાણમાં અને અંતર d ના વ્યસ્ત પ્રમાણમાં છે."
+    },
+    {
+      "id": "12ph3_m1",
+      "subject": "physics",
+      "ch": 3,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "ઓહ્મના નિયમનું સૂત્ર કયું છે?",
+      "opts": [
+        "(A) V = IR",
+        "(B) V = [[f|I|R]]",
+        "(C) I = VR",
+        "(D) R = VI"
+      ],
+      "ans": "(A) V = IR",
+      "exp": "અચળ તાપમાને વાહકમાંથી વહેતો પ્રવાહ વિદ્યુતસ્થિતિમાનના તફાવતના સમપ્રમાણમાં હોય છે."
+    },
+    {
+      "id": "12ph8_t1",
+      "subject": "physics",
+      "ch": 8,
+      "cat": "tf",
+      "defaultMarks": 1,
+      "q": "વિદ્યુતચુંબકીય તરંગો શૂન્યાવકાશમાં પ્રકાશની ઝડપે (c = 3×10[[sup|8]] m/s) પ્રસરે છે.",
+      "ans": "ખરું",
+      "exp": "c = [[f|1|[[rt|μ[[sub|0]]ε[[sub|0]]]]]] = 3×10[[sup|8]] m/s."
+    },
+    {
+      "id": "12ch1_m1",
+      "subject": "chemistry",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "રાઉલ્ટનો નિયમ કયા ગુણધર્મ સાથે સંબંધિત છે?",
+      "opts": [
+        "(A) બાષ્પદબાણ",
+        "(B) સ્નિગ્ધતા",
+        "(C) પૃષ્ઠતાણ",
+        "(D) ઘનતા"
+      ],
+      "ans": "(A) બાષ્પદબાણ",
+      "exp": "P[[sub|1]] = x[[sub|1]]P[[sub|1]]°."
+    },
+    {
+      "id": "12ch2_f1",
+      "subject": "chemistry",
+      "ch": 2,
+      "cat": "fib",
+      "defaultMarks": 1,
+      "q": "વિદ્યુતવાહકતાનો SI એકમ __________ છે.",
+      "ans": "S·m[[sup|-1]]",
+      "exp": "સીમેન્સ પ્રતિ મીટર."
+    },
+    {
+      "id": "12ma1_m1",
+      "subject": "maths",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "જો f(x) = 2x + 3 હોય, તો f(5) નું મૂલ્ય કેટલું?",
+      "opts": [
+        "(A) 10",
+        "(B) 11",
+        "(C) 13",
+        "(D) 15"
+      ],
+      "ans": "(C) 13",
+      "exp": "f(5) = 2(5) + 3 = 13."
+    },
+    {
+      "id": "12ma2_s1",
+      "subject": "maths",
+      "ch": 2,
+      "cat": "sum",
+      "defaultMarks": 2,
+      "q": "sin[[sup|-1]]([[f|1|2]]) નું મુખ્ય મૂલ્ય શોધો.",
+      "ans": "ધારો કે y = sin[[sup|-1]]([[f|1|2]]) ⇒ sin y = [[f|1|2]] = sin([[f|π|6]]) ⇒ મુખ્ય મૂલ્ય y = [[f|π|6]]."
+    },
+    {
+      "id": "12bi1_m1",
+      "subject": "biology",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "પરાગરજનું પરાગાસન પર સ્થાપન થવાની ક્રિયાને શું કહે છે?",
+      "opts": [
+        "(A) ફલન",
+        "(B) પરાગનયન",
+        "(C) અંકુરણ",
+        "(D) પ્રજનન"
+      ],
+      "ans": "(B) પરાગનયન",
+      "exp": "Pollination."
+    },
+    {
+      "id": "12bi2_th1",
+      "subject": "biology",
+      "ch": 2,
+      "cat": "theory",
+      "defaultMarks": 2,
+      "q": "શુક્રકોષજનન અને અંડકોષજનન વચ્ચેનો મુખ્ય તફાવત જણાવો.",
+      "ans": "શુક્રકોષજનનથી 4 સક્રિય શુક્રકોષો બને છે; અંડકોષજનનથી 1 સક્રિય અંડકોષ અને ધ્રુવકાયો બને છે."
+    },
+    {
+      "id": "12en1_m1",
+      "subject": "english",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "In the lesson 'Can You Install Love?', which file stops LOVE from installing properly?",
+      "opts": [
+        "(A) PASTHURT.EXE",
+        "(B) GRUDGE.EXE",
+        "(C) Both A and B",
+        "(D) PEACE.EXE"
+      ],
+      "ans": "(C) Both A and B",
+      "exp": "The customer had to erase PASTHURT.EXE and GRUDGE.EXE first."
+    },
+    {
+      "id": "12sk1_m1",
+      "subject": "sanskrit",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "‘अग्निमीळे पुरोहितम्’ એ કયા વેદનો મંત્ર છે?",
+      "opts": [
+        "(A) ઋગ્વેદ",
+        "(B) યજુર્વેદ",
+        "(C) સામવેદ",
+        "(D) અથર્વવેદ"
+      ],
+      "ans": "(A) ઋગ્વેદ",
+      "exp": "ઋગ્વેદના પ્રથમ મંડળનું પ્રથમ સૂક્ત."
+    }
+  ]
+}
