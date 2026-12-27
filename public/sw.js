@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'acharyadesk-paper-shell-v1';
+const SHELL_CACHE = 'acharyadesk-paper-shell-v3.2';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -32,10 +32,10 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Network-first for manifest.json so online updates are always discovered
-  if (url.pathname.endsWith('manifest.json')) {
+  // Network-first for same-origin app shell & manifest so online updates ALWAYS apply immediately
+  if (url.origin === self.location.origin) {
     event.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-store' })
         .then(res => {
           if (res.ok) {
             const copy = res.clone();
@@ -43,19 +43,13 @@ self.addEventListener('fetch', event => {
           }
           return res;
         })
-        .catch(() => caches.match(req))
+        .catch(() => caches.match(req).then(m => m || caches.match('./index.html')))
     );
     return;
   }
 
-  // App shell: cache-first with network fallback
+  // External CDN assets: cache-first with network fallback
   event.respondWith(
-    caches.match(req).then(cached => cached || fetch(req).then(res => {
-      if (res.ok && url.origin === self.location.origin) {
-        const copy = res.clone();
-        caches.open(SHELL_CACHE).then(c => c.put(req, copy)).catch(() => {});
-      }
-      return res;
-    }))
+    caches.match(req).then(cached => cached || fetch(req))
   );
 });

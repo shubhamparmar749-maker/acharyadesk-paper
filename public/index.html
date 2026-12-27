@@ -76,20 +76,28 @@
       min-height: 100dvh;
       margin: 0;
       padding: 0;
-      overflow-x: hidden;
+      overflow-x: clip;
       background: var(--ui-bg);
       color: var(--ui-ink);
       font-family: "Noto Sans Gujarati", "Kohinoor Gujarati", "Nirmala UI", "Shruti", system-ui, sans-serif;
       -webkit-font-smoothing: antialiased;
     }
+    body {
+      padding-top: calc(var(--hdr-h, 108px) + var(--tabs-h, 49px));
+    }
+    @media (min-width: 1080px) {
+      body { padding-top: var(--hdr-h, 66px); }
+    }
 
     button, select, input, label, a { touch-action: manipulation; }
 
-    /* ===== STICKY HEADER ===== */
+    /* ===== FIXED HEADER (NEVER SCROLLS) ===== */
     .app-header {
-      position: sticky;
+      position: fixed;
       top: 0;
-      z-index: 35;
+      left: 0;
+      right: 0;
+      z-index: 40;
       width: 100%;
       background: var(--ui-surface);
       border-bottom: 1px solid var(--ui-border);
@@ -158,13 +166,11 @@
       width: 100%; display: grid; grid-template-columns: 1fr; gap: 12px;
       padding: 10px max(8px, env(safe-area-inset-right, 0px)) 24px max(8px, env(safe-area-inset-left, 0px));
     }
-    body.has-bottom-dock .app-shell { padding-bottom: 92px; }
-    body.has-bottom-dock.has-mark-row .app-shell { padding-bottom: 162px; }
 
     .control-pane {
       width: 100%; display: flex; flex-direction: column;
       background: var(--ui-surface); border: 1px solid var(--ui-border);
-      border-radius: 14px; overflow: clip;
+      border-radius: 14px; overflow: visible;
     }
     .preview-pane { width: 100%; min-width: 0; }
     .sheets-grid { width: 100%; display: grid; grid-template-columns: 1fr; gap: 18px; }
@@ -188,6 +194,7 @@
         height: calc(100dvh - var(--hdr-h, 66px));
         border-radius: 0; border-top: none; border-left: none; border-bottom: none;
         border-right: 1px solid var(--ui-border);
+        overflow: hidden;
         min-width: 0;
       }
       .control-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 18px; min-width: 0; }
@@ -233,9 +240,11 @@
     }
 
     .step-tabs {
-      position: sticky;
+      position: fixed;
       top: var(--hdr-h, 108px);
-      z-index: 28;
+      left: 0;
+      right: 0;
+      z-index: 38;
       background: var(--ui-surface);
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
       border-bottom: 1px solid var(--ui-border); flex-shrink: 0;
@@ -294,21 +303,25 @@
     .sticky-subnav {
       position: sticky;
       top: calc(var(--hdr-h, 108px) + var(--tabs-h, 49px));
-      z-index: 24;
+      z-index: 26;
       background: var(--ui-surface);
       margin: -12px -12px 0;
       padding: 10px 12px 8px;
+      border-radius: 14px 14px 0 0;
       border-bottom: 1px solid var(--ui-border);
       display: flex;
       flex-direction: column;
       gap: 7px;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+      min-width: 0;
+      width: auto;
+      max-width: calc(100% + 24px);
     }
     @media (min-width: 640px) {
-      .sticky-subnav { margin: -16px -16px 0; padding: 12px 16px 9px; }
+      .sticky-subnav { margin: -16px -16px 0; padding: 12px 16px 9px; border-radius: 16px 16px 0 0; }
     }
     @media (min-width: 1080px) {
-      .sticky-subnav { top: 0; }
+      .sticky-subnav { top: 0; border-radius: 0; }
     }
 
     /* Smooth Horizontally Scrollable Subject Strip */
@@ -465,55 +478,51 @@
     .qa-mark-select.sel-m5 { background: var(--m5-pill) !important; color: var(--m5-ink) !important; border-color: var(--m5-solid) !important; }
     .qa-mark-select option { background: var(--ui-input-bg); color: var(--ui-input-ink); }
 
-    /* ===== ANIMATED 5-TAB BOTTOM DOCK (NO "જાતે" TAB!) ===== */
+    /* ===== INLINE 5-TAB ANIMATED QUESTION-TYPE DOCK (RIGHT BELOW CHAPTER TITLE, NO "જાતે" TAB!) ===== */
     .bottom-dock {
-      position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
-      background: var(--ui-surface); border-top: 1.5px solid var(--ui-border-strong);
-      box-shadow: 0 -6px 22px rgba(0, 0, 0, 0.14);
-      padding: 6px max(6px, env(safe-area-inset-right, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-left, 0px));
+      position: static;
+      width: 100%;
+      background: var(--ui-surface);
+      border-top: 1px solid var(--ui-border);
+      padding: 6px 0 0;
       display: flex; flex-direction: column;
-    }
-    @media (min-width: 1080px) {
-      .bottom-dock {
-        position: relative !important; left: auto !important; right: auto !important; bottom: auto !important;
-        flex-shrink: 0; box-shadow: 0 -3px 10px rgba(0,0,0,0.06) !important; padding: 6px 8px 8px !important;
-      }
+      gap: 4px;
     }
     .dock-cat-bar { display: flex; align-items: center; justify-content: space-between; gap: 4px; width: 100%; }
     .dock-cat-btn {
-      flex: 0.94 1 0; min-width: 0; min-height: 52px; padding: 4px 2px;
-      border-radius: 12px; border: 1.5px solid transparent;
+      flex: 0.94 1 0; min-width: 0; min-height: 44px; padding: 3px 2px;
+      border-radius: 11px; border: 1.5px solid transparent;
       background: transparent; color: var(--ui-muted);
       display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
       cursor: pointer; transform: scale(0.89); opacity: 0.74;
       transform-origin: center bottom;
       transition: transform 210ms cubic-bezier(0.22, 1, 0.36, 1), flex-grow 210ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, color 180ms ease, opacity 180ms ease;
     }
-    .dock-cat-btn svg { width: 20px; height: 20px; transition: width 200ms ease, height 200ms ease; flex-shrink: 0; }
+    .dock-cat-btn svg { width: 18px; height: 18px; transition: width 200ms ease, height 200ms ease; flex-shrink: 0; }
     .dock-cat-btn .dc-lbl { font-size: 10.5px; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
     .dock-cat-btn.active {
-      flex: 1.38 1 0; transform: scale(1.08) translateY(-2px); opacity: 1;
+      flex: 1.38 1 0; transform: scale(1.06) translateY(-1px); opacity: 1;
       background: var(--ui-primary); color: #FFFFFF; border-color: var(--ui-primary);
-      box-shadow: 0 4px 12px rgba(30,27,75,0.28); z-index: 2;
+      box-shadow: 0 3px 10px rgba(30,27,75,0.24); z-index: 2;
     }
-    .dock-cat-btn.active svg { width: 23px; height: 23px; }
+    .dock-cat-btn.active svg { width: 20px; height: 20px; }
 
     .dock-marks-collapse {
       display: grid; grid-template-rows: 0fr; opacity: 0; margin-top: 0;
       transition: grid-template-rows 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, margin-top 220ms ease;
     }
-    .dock-marks-collapse.open { grid-template-rows: 1fr; opacity: 1; margin-top: 7px; }
+    .dock-marks-collapse.open { grid-template-rows: 1fr; opacity: 1; margin-top: 5px; }
     .dock-marks-inner { overflow: hidden; }
-    .dock-marks-content { padding-top: 6px; border-top: 1px dashed var(--ui-border-strong); display: flex; flex-direction: column; gap: 5px; }
-    .dock-marks-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 800; color: var(--ui-muted); }
-    .dock-marks-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 5px; }
+    .dock-marks-content { padding-top: 5px; border-top: 1px dashed var(--ui-border-strong); display: flex; flex-direction: column; gap: 4px; }
+    .dock-marks-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 10.5px; font-weight: 800; color: var(--ui-muted); }
+    .dock-marks-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
 
     .mark-brush-btn {
-      min-height: 44px; border-radius: 10px; border: 2px solid transparent;
-      font-weight: 800; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      line-height: 1.08; cursor: pointer; transition: transform 140ms ease;
+      min-height: 36px; border-radius: 9px; border: 2px solid transparent;
+      font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 3px;
+      line-height: 1; cursor: pointer; transition: transform 140ms ease;
     }
-    .mark-brush-btn .mb-num { font-size: 16px; font-weight: 900; }
+    .mark-brush-btn .mb-num { font-size: 14px; font-weight: 900; }
     .mark-brush-btn .mb-lbl { font-size: 9.5px; opacity: 0.92; }
     .mb-1 { background: var(--m1-pill); color: var(--m1-ink); border-color: var(--m1-solid); }
     .mb-2 { background: var(--m2-pill); color: var(--m2-ink); border-color: var(--m2-solid); }
@@ -804,7 +813,7 @@
         </button>
       </div>
 
-      <div class="control-scroll">
+      <div class="control-scroll" style="min-width:0;max-width:100%;">
         <!-- STEP 1: PACKS -> SUBJECTS + CHAPTERS -> OPENED CHAPTER -->
         <div id="tab-qs" class="tab-panel p-3 sm:p-4 space-y-3">
 
@@ -826,7 +835,7 @@
           </div>
 
           <!-- VIEW 2: DOWNLOADED STANDARD -> SCROLLABLE SUBJECT CHIPS -> LINE-BY-LINE CHAPTERS -->
-          <div id="chListView" class="hidden space-y-3">
+          <div id="chListView" class="hidden space-y-3" style="min-width:0;max-width:100%;">
             <div class="sticky-subnav">
               <div class="ch-open-bar">
                 <button id="backToPacksBtn" type="button" class="ch-back-btn">
@@ -864,7 +873,7 @@
           </div>
 
           <!-- VIEW 3: OPENED CHAPTER (STICKY BACK & CHAPTER TAB + SCROLLABLE QUESTIONS) -->
-          <div id="chDetailView" class="hidden space-y-3">
+          <div id="chDetailView" class="hidden space-y-3" style="min-width:0;max-width:100%;">
             <div class="sticky-subnav">
               <div class="ch-open-bar">
                 <button id="backToChaptersBtn" type="button" class="ch-back-btn">
@@ -879,6 +888,50 @@
 
               <!-- Linked Selected Chapters Bar stays visible right under chapter tab! -->
               <div id="linkedChaptersBarDetail" class="hidden linked-ch-bar"></div>
+
+              <!-- 5-TAB QUESTION-TYPE BAR (MOVED RIGHT BELOW CHAPTER TITLE!) -->
+              <nav id="bottomDock" class="no-print bottom-dock hidden" aria-label="પ્રશ્ન પ્રકાર અને ગુણ પસંદગી">
+                <div class="dock-cat-bar" id="dockCatBar">
+                  <button type="button" data-qfilter="mcq" class="dock-cat-btn active">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
+                    <span class="dc-lbl">MCQ</span>
+                  </button>
+                  <button type="button" data-qfilter="fib" class="dock-cat-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 14h10"/><path d="M9 9h6"/></svg>
+                    <span class="dc-lbl">ખા.જ.</span>
+                  </button>
+                  <button type="button" data-qfilter="tf" class="dock-cat-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/><path d="M14 14l5 5"/><path d="M19 14l-5 5"/></svg>
+                    <span class="dc-lbl">ખરા-ખોટા</span>
+                  </button>
+                  <button type="button" data-qfilter="theory" class="dock-cat-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    <span class="dc-lbl">થીયરી</span>
+                  </button>
+                  <button type="button" data-qfilter="sum" class="dock-cat-btn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
+                    <span class="dc-lbl">દાખલા</span>
+                  </button>
+                </div>
+
+                <div id="dockMarksWrap" class="dock-marks-collapse">
+                  <div class="dock-marks-inner">
+                    <div class="dock-marks-content">
+                      <div class="dock-marks-head">
+                        <span>કેટલા ગુણમાં સેટ કરવા છે?</span>
+                        <span id="activeBrushText" class="mini-pill m-pill-2">2 ગુણ ચાલુ</span>
+                      </div>
+                      <div class="dock-marks-grid">
+                        <button type="button" data-brush="1" class="mark-brush-btn mb-1"><span class="mb-num">1</span><span class="mb-lbl">ગુણ</span></button>
+                        <button type="button" data-brush="2" class="mark-brush-btn mb-2 active"><span class="mb-num">2</span><span class="mb-lbl">ગુણ</span></button>
+                        <button type="button" data-brush="3" class="mark-brush-btn mb-3"><span class="mb-num">3</span><span class="mb-lbl">ગુણ</span></button>
+                        <button type="button" data-brush="4" class="mark-brush-btn mb-4"><span class="mb-num">4</span><span class="mb-lbl">ગુણ</span></button>
+                        <button type="button" data-brush="5" class="mark-brush-btn mb-5"><span class="mb-num">5</span><span class="mb-lbl">ગુણ</span></button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </nav>
             </div>
 
             <!-- Section Strip -->
@@ -997,49 +1050,6 @@
         </div>
       </div>
 
-      <!-- CLEAN 5-TAB ANIMATED BOTTOM DOCK (NO "જાતે" TAB!) -->
-      <nav id="bottomDock" class="no-print bottom-dock hidden" aria-label="પ્રશ્ન પ્રકાર અને ગુણ પસંદગી">
-        <div class="dock-cat-bar" id="dockCatBar">
-          <button type="button" data-qfilter="mcq" class="dock-cat-btn active">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></svg>
-            <span class="dc-lbl">MCQ</span>
-          </button>
-          <button type="button" data-qfilter="fib" class="dock-cat-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h16"/><path d="M7 14h10"/><path d="M9 9h6"/></svg>
-            <span class="dc-lbl">ખા.જ.</span>
-          </button>
-          <button type="button" data-qfilter="tf" class="dock-cat-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l4 4L19 6"/><path d="M14 14l5 5"/><path d="M19 14l-5 5"/></svg>
-            <span class="dc-lbl">ખરા-ખોટા</span>
-          </button>
-          <button type="button" data-qfilter="theory" class="dock-cat-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-            <span class="dc-lbl">થીયરી</span>
-          </button>
-          <button type="button" data-qfilter="sum" class="dock-cat-btn">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01M16 18h.01"/></svg>
-            <span class="dc-lbl">દાખલા</span>
-          </button>
-        </div>
-
-        <div id="dockMarksWrap" class="dock-marks-collapse">
-          <div class="dock-marks-inner">
-            <div class="dock-marks-content">
-              <div class="dock-marks-head">
-                <span>કેટલા ગુણમાં સેટ કરવા છે?</span>
-                <span id="activeBrushText" class="mini-pill m-pill-2">2 ગુણ ચાલુ</span>
-              </div>
-              <div class="dock-marks-grid">
-                <button type="button" data-brush="1" class="mark-brush-btn mb-1"><span class="mb-num">1</span><span class="mb-lbl">ગુણ</span></button>
-                <button type="button" data-brush="2" class="mark-brush-btn mb-2 active"><span class="mb-num">2</span><span class="mb-lbl">ગુણ</span></button>
-                <button type="button" data-brush="3" class="mark-brush-btn mb-3"><span class="mb-num">3</span><span class="mb-lbl">ગુણ</span></button>
-                <button type="button" data-brush="4" class="mark-brush-btn mb-4"><span class="mb-num">4</span><span class="mb-lbl">ગુણ</span></button>
-                <button type="button" data-brush="5" class="mark-brush-btn mb-5"><span class="mb-num">5</span><span class="mb-lbl">ગુણ</span></button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </nav>
     </aside>
 
     <!-- RIGHT PANE: A4 PRINT SHEETS -->
