@@ -1642,7 +1642,15 @@
       if (!p || !sub) return;
       $('activePackTitle').textContent = p.title;
       $('activePackSub').textContent = `ઓફલાઇન v${p.version} • ${p.subjects.length} વિષય`;
-      $('activeSubDriveLink').href = sub.driveFolderUrl || p.driveFolderUrl || '#';
+      const subDriveUrl = sub.driveFolderUrl || p.driveFolderUrl || '';
+      const dlEl = $('activeSubDriveLink');
+      if (subDriveUrl && subDriveUrl !== '#') {
+        dlEl.href = subDriveUrl;
+        dlEl.classList.remove('hidden');
+      } else {
+        dlEl.href = '#';
+        dlEl.classList.add('hidden');
+      }
 
       $('subjectChipStrip').innerHTML = p.subjects.map(s =>
         `<button type="button" data-pick-sub="${esc(s.id)}" class="subj-chip ${s.id === sub.id ? 'active' : ''}">${esc(s.name)}</button>`

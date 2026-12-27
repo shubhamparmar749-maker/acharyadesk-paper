@@ -1,9 +1,9 @@
 {
   "app": "AcharyaDesk Paper App",
-  "manifestVersion": "2.2.0",
-  "updatedAt": "2026-12-27T14:06:00Z",
-  "rootDriveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
-  "rootDriveFolderUrl": "https://drive.google.com/drive/folders/1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
+  "manifestVersion": "3.0.0",
+  "updatedAt": "2026-12-27T14:15:00Z",
+  "rootDriveFolderId": "",
+  "rootDriveFolderUrl": "",
   "officialPortals": [
     {
       "name": "GSSTB Official (Std 1–12)",
@@ -26,32 +26,7 @@
       "url": "https://gujarattextbooks.in/"
     }
   ],
-  "extraDriveResources": [
-    {
-      "name": "COMPUTERISED MATERIALS",
-      "url": "https://drive.google.com/drive/folders/17-l7QsCNHX6rZSgyNYVpZsRWUTyalsZY"
-    },
-    {
-      "name": "DARPAN",
-      "url": "https://drive.google.com/drive/folders/1urprRWw7wGnzQepXYZo9ZaahjNrrqODZ"
-    },
-    {
-      "name": "MODULES AND MCQs",
-      "url": "https://drive.google.com/drive/folders/1EgCGiagye_9l0loIkId4Fz9rbCmUKRob"
-    },
-    {
-      "name": "PRACTICALS",
-      "url": "https://drive.google.com/drive/folders/19xKNCCkaivD4ZjzpwR303dCswKHzt7-N"
-    },
-    {
-      "name": "Std-11 Board IMP",
-      "url": "https://drive.google.com/drive/folders/1aBirGu-H54_cuYNQIviGUJ8pK2hUclZw"
-    },
-    {
-      "name": "Std-12 Board IMP",
-      "url": "https://drive.google.com/drive/folders/1Qi9CnWBtILdmVlkoOWwUYYtzRQuBVY_5"
-    }
-  ],
+  "extraDriveResources": [],
   "packs": [
     {
       "id": "std1_4",
@@ -71,8 +46,8 @@
       "textbooksCount": 3,
       "sizeKB": 7,
       "dataUrl": "./packs/std1_4.json",
-      "driveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
-      "driveFolderUrl": "https://gsbstb.online/"
+      "driveFolderId": "",
+      "driveFolderUrl": ""
     },
     {
       "id": "std5_8",
@@ -93,8 +68,8 @@
       "textbooksCount": 3,
       "sizeKB": 9,
       "dataUrl": "./packs/std5_8.json",
-      "driveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
-      "driveFolderUrl": "https://gsbstb.online/"
+      "driveFolderId": "",
+      "driveFolderUrl": ""
     },
     {
       "id": "std9_10",
@@ -119,8 +94,8 @@
       "textbooksCount": 7,
       "sizeKB": 32,
       "dataUrl": "./packs/std9_10.json",
-      "driveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
-      "driveFolderUrl": "https://gujarattextbooks.in/standard/std9"
+      "driveFolderId": "",
+      "driveFolderUrl": ""
     },
     {
       "id": "std11_12_commerce",
@@ -141,30 +116,33 @@
       "textbooksCount": 3,
       "sizeKB": 7,
       "dataUrl": "./packs/std11_12_commerce.json",
-      "driveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
-      "driveFolderUrl": "https://gsbstb.online/"
+      "driveFolderId": "",
+      "driveFolderUrl": ""
     },
     {
       "id": "std11_science",
-      "version": "2.1.0",
+      "version": "3.0.0",
       "updatedAt": "2026-12-27",
       "title": "ધોરણ 11 સાયન્સ",
       "shortTitle": "Std 11 Science",
       "stdLabel": "ધોરણ 11",
-      "subjectsCount": 4,
+      "subjectsCount": 7,
       "subjectNames": [
         "ભૌતિક વિજ્ઞાન",
         "રસાયણ વિજ્ઞાન",
         "ગણિત",
-        "જીવ વિજ્ઞાન"
+        "જીવ વિજ્ઞાન",
+        "અંગ્રેજી (SL)",
+        "કમ્પ્યુટર અધ્યયન",
+        "સંસ્કૃત"
       ],
-      "chaptersCount": 21,
-      "questionsCount": 116,
-      "textbooksCount": 7,
-      "sizeKB": 65,
+      "chaptersCount": 77,
+      "questionsCount": 263,
+      "textbooksCount": 6,
+      "sizeKB": 149,
       "dataUrl": "./packs/std11_science.json",
-      "driveFolderId": "1B72HA3uYVBb1OPyiFyoWVdtaILxwxft_",
-      "driveFolderUrl": "https://drive.google.com/drive/folders/1B72HA3uYVBb1OPyiFyoWVdtaILxwxft_"
+      "driveFolderId": "",
+      "driveFolderUrl": ""
     },
     {
       "id": "std12_science",
@@ -187,8 +165,8 @@
       "textbooksCount": 9,
       "sizeKB": 31,
       "dataUrl": "./packs/std12_science.json",
-      "driveFolderId": "1Uvg5ZYSi7GLZl4c2wbJ3Qr28rApzw_VZ",
-      "driveFolderUrl": "https://drive.google.com/drive/folders/1Uvg5ZYSi7GLZl4c2wbJ3Qr28rApzw_VZ"
+      "driveFolderId": "",
+      "driveFolderUrl": ""
     },
     {
       "id": "gujcet_neet",
@@ -207,8 +185,8 @@
       "textbooksCount": 4,
       "sizeKB": 7,
       "dataUrl": "./packs/gujcet_neet.json",
-      "driveFolderId": "1olCbrvmk53QwNbm65sna_iLPC2crT1w4",
-      "driveFolderUrl": "https://drive.google.com/drive/folders/1olCbrvmk53QwNbm65sna_iLPC2crT1w4"
+      "driveFolderId": "",
+      "driveFolderUrl": ""
     }
   ]
 }
