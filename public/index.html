@@ -164,20 +164,21 @@
     /* ===== RESPONSIVE APP SHELL ===== */
     .app-shell {
       width: 100%; display: grid; grid-template-columns: 1fr; gap: 12px;
-      padding: 10px max(8px, env(safe-area-inset-right, 0px)) 24px max(8px, env(safe-area-inset-left, 0px));
+      padding: 0 max(6px, env(safe-area-inset-right, 0px)) 24px max(6px, env(safe-area-inset-left, 0px));
     }
 
     .control-pane {
       width: 100%; display: flex; flex-direction: column;
       background: var(--ui-surface); border: 1px solid var(--ui-border);
-      border-radius: 14px; overflow: visible;
+      border-top: none;
+      border-radius: 0 0 14px 14px; overflow: visible;
     }
     .preview-pane { width: 100%; min-width: 0; }
     .sheets-grid { width: 100%; display: grid; grid-template-columns: 1fr; gap: 18px; }
 
     @media (min-width: 640px) {
-      .app-shell { padding: 14px 16px 28px; gap: 16px; }
-      .control-pane { border-radius: 16px; }
+      .app-shell { padding: 0 12px 28px; gap: 16px; }
+      .control-pane { border-radius: 0 0 16px 16px; }
     }
     @media (min-width: 1080px) {
       .app-shell {
@@ -307,7 +308,7 @@
       background: var(--ui-surface);
       margin: -12px -12px 0;
       padding: 10px 12px 8px;
-      border-radius: 14px 14px 0 0;
+      border-radius: 0;
       border-bottom: 1px solid var(--ui-border);
       display: flex;
       flex-direction: column;
@@ -318,7 +319,7 @@
       max-width: calc(100% + 24px);
     }
     @media (min-width: 640px) {
-      .sticky-subnav { margin: -16px -16px 0; padding: 12px 16px 9px; border-radius: 16px 16px 0 0; }
+      .sticky-subnav { margin: -16px -16px 0; padding: 12px 16px 9px; border-radius: 0; }
     }
     @media (min-width: 1080px) {
       .sticky-subnav { top: 0; border-radius: 0; }
@@ -370,7 +371,16 @@
     .ch-list {
       display: flex; flex-direction: column;
       border: 1px solid var(--ui-border); border-radius: 13px;
-      overflow: hidden; background: var(--ui-surface);
+      overflow-x: hidden; overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      max-height: max(260px, calc(100vh - 340px));
+      max-height: max(260px, calc(100dvh - 340px));
+      background: var(--ui-surface);
+    }
+    .ch-list > .ch-row { flex-shrink: 0; }
+    @media (min-width: 1080px) {
+      .ch-list { max-height: none; overflow-y: visible; }
     }
     .ch-row {
       width: 100%; min-height: 54px; padding: 10px 12px;
@@ -432,8 +442,17 @@
     /* Question List */
     .q-list {
       border: 1px solid var(--ui-border); border-radius: 12px;
-      overflow: hidden; background: var(--ui-surface);
+      overflow-x: hidden; overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      max-height: max(260px, calc(100vh - 360px));
+      max-height: max(260px, calc(100dvh - 360px));
+      background: var(--ui-surface);
       display: grid; grid-template-columns: 1fr;
+      align-content: start;
+    }
+    @media (min-width: 1080px) {
+      .q-list { max-height: none; overflow-y: visible; }
     }
     @media (min-width: 640px) and (max-width: 1079px) {
       .q-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -1632,6 +1651,16 @@
       renderPaper();
     }
 
+    function resetTopScroll() {
+      try { window.scrollTo(0, 0); } catch (_) {}
+      const cs = document.querySelector('.control-scroll');
+      if (cs) cs.scrollTop = 0;
+      const cl = $('chapterListBody');
+      if (cl) cl.scrollTop = 0;
+      const ql = $('questionPickerBody');
+      if (ql) ql.scrollTop = 0;
+    }
+
     function openPack(packId) {
       const p = st.localPacks[packId];
       if (!p) return;
@@ -1643,6 +1672,7 @@
       renderSectionStrip();
       renderSecEditors();
       renderPaper();
+      resetTopScroll();
     }
 
     // ==================== UI RENDERERS ====================
@@ -1809,6 +1839,7 @@
           renderViewState();
           renderSectionStrip();
           renderQuestionArea();
+          resetTopScroll();
         });
       });
 
@@ -2147,8 +2178,8 @@
     // ==================== EVENT BINDINGS ====================
     document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
     $('checkUpdatesBtn').addEventListener('click', () => loadManifest(true));
-    $('backToPacksBtn').addEventListener('click', () => { st.view = 'packs'; renderViewState(); });
-    $('backToChaptersBtn').addEventListener('click', () => { st.view = 'chapters'; renderViewState(); });
+    $('backToPacksBtn').addEventListener('click', () => { st.view = 'packs'; renderViewState(); resetTopScroll(); });
+    $('backToChaptersBtn').addEventListener('click', () => { st.view = 'chapters'; renderViewState(); resetTopScroll(); });
 
     document.querySelectorAll('[data-qfilter]').forEach(btn => btn.addEventListener('click', () => {
       st.qFilter = btn.dataset.qfilter;
