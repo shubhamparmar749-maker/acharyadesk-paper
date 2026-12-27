@@ -164,7 +164,7 @@
     .control-pane {
       width: 100%; display: flex; flex-direction: column;
       background: var(--ui-surface); border: 1px solid var(--ui-border);
-      border-radius: 14px; overflow: hidden;
+      border-radius: 14px; overflow: clip;
     }
     .preview-pane { width: 100%; min-width: 0; }
     .sheets-grid { width: 100%; display: grid; grid-template-columns: 1fr; gap: 18px; }
@@ -262,14 +262,62 @@
       background: var(--ui-primary); transition: width 180ms ease;
     }
 
-    /* Subject Chip Strip */
-    .subj-strip { display: flex; flex-wrap: wrap; gap: 6px; }
+    /* Scrollable Standards List */
+    .pack-scroll-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 58vh;
+      max-height: 58dvh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior: contain;
+      padding: 2px 2px 6px;
+    }
+    .pack-scroll-list > .pack-card { flex-shrink: 0; }
+    @media (min-width: 1080px) {
+      .pack-scroll-list { max-height: none; overflow-y: visible; }
+    }
+
+    /* Sticky Pinned Navigation Bar (Back + Chapter Tab stays ALWAYS visible while scrolling MCQs!) */
+    .sticky-subnav {
+      position: sticky;
+      top: var(--hdr-h, 108px);
+      z-index: 22;
+      background: var(--ui-surface);
+      margin: -12px -12px 0;
+      padding: 10px 12px 8px;
+      border-bottom: 1px solid var(--ui-border);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+    }
+    @media (min-width: 640px) {
+      .sticky-subnav { margin: -16px -16px 0; padding: 12px 16px 9px; }
+    }
+    @media (min-width: 1080px) {
+      .sticky-subnav { top: 0; }
+    }
+
+    /* Smooth Horizontally Scrollable Subject Strip */
+    .subj-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 7px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scroll-snap-type: x proximity;
+      padding: 2px 2px 4px;
+      scrollbar-width: thin;
+    }
     .subj-chip {
-      min-height: 40px; padding: 0 12px; border-radius: 999px;
+      min-height: 40px; padding: 0 14px; border-radius: 999px;
       border: 1.5px solid var(--ui-border-strong);
       background: var(--ui-subtle); color: var(--ui-ink);
       font-size: 12.5px; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px;
+      flex-shrink: 0; white-space: nowrap; scroll-snap-align: start;
     }
     .subj-chip.active { background: var(--ui-primary); border-color: var(--ui-primary); color: #FFFFFF; }
 
@@ -565,6 +613,111 @@
       }
       .a4-sheet:last-child { page-break-after: auto; }
     }
+    /* ===== TOP "+" PDF OCR SCANNER MODAL ===== */
+    .hdr-plus-btn {
+      background: var(--ui-primary) !important;
+      color: #FFFFFF !important;
+      border-color: var(--ui-primary) !important;
+      min-width: 42px;
+      min-height: 42px;
+      padding: 0 11px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .ocr-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(15, 23, 42, 0.62);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    .ocr-modal-backdrop.hidden { display: none !important; }
+    @media (min-width: 640px) {
+      .ocr-modal-backdrop { align-items: center; padding: 16px; }
+    }
+    .ocr-modal-card {
+      width: 100%;
+      max-width: 600px;
+      max-height: 92dvh;
+      background: var(--ui-surface);
+      color: var(--ui-ink);
+      border: 1px solid var(--ui-border-strong);
+      border-radius: 20px 20px 0 0;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.28);
+    }
+    @media (min-width: 640px) {
+      .ocr-modal-card { border-radius: 18px; max-height: 88vh; }
+    }
+    .ocr-modal-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--ui-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .ocr-modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+    .ocr-dropzone {
+      border: 2px dashed var(--ui-primary);
+      border-radius: 14px;
+      background: var(--ui-primary-soft);
+      color: var(--ui-primary-soft-ink);
+      padding: 16px 12px;
+      text-align: center;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .ocr-preview-list {
+      border: 1px solid var(--ui-border);
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--ui-surface);
+      max-height: 280px;
+      overflow-y: auto;
+    }
+    .ocr-q-item {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--ui-border);
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 12.5px;
+    }
+    .ocr-q-item:last-child { border-bottom: none; }
+    .ocr-modal-foot {
+      padding: 10px 16px calc(12px + env(safe-area-inset-bottom, 0px));
+      border-top: 1px solid var(--ui-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-shrink: 0;
+      background: var(--ui-surface);
+    }
   </style>
 </head>
 <body class="antialiased">
@@ -581,6 +734,9 @@
           </div>
         </div>
         <div class="hdr-actions hdr-actions-mob">
+          <button id="openPdfScanBtnMob" type="button" aria-label="PDF OCR સ્કેન" title="PDF ઉમેરો (OCR)" class="hdr-plus-btn">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
           <button id="themeBtnMob" type="button" aria-label="લાઇટ / ડાર્ક મોડ" class="ui-icon-btn"></button>
           <button id="printBtnMob" type="button" class="ui-btn ui-btn-success" style="min-height:42px;padding:0 12px;font-size:13px;">PDF</button>
         </div>
@@ -589,6 +745,10 @@
       <div class="hdr-right-group">
         <div id="topScoreboard" class="scoreboard-wrap" aria-label="પસંદ કરેલા પ્રશ્નો અને ગુણનો હિસાબ"></div>
         <div class="hdr-actions-desk">
+          <button id="openPdfScanBtn" type="button" aria-label="PDF OCR સ્કેન" title="PDF અપલોડ & OCR સ્કેન" class="hdr-plus-btn">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span>PDF સ્કેન</span>
+          </button>
           <button id="themeBtn" type="button" aria-label="લાઇટ / ડાર્ક મોડ" title="લાઇટ / ડાર્ક મોડ" class="ui-icon-btn"></button>
           <button id="printBtn" type="button" class="ui-btn ui-btn-success" style="min-height:44px;padding:0 14px;">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
@@ -634,28 +794,30 @@
               </button>
             </div>
             <div id="syncStatusMsg" class="hidden text-xs font-bold rounded-xl px-3 py-2 border" style="background: var(--ui-primary-soft); color: var(--ui-primary-soft-ink); border-color: var(--ui-primary);"></div>
-            <div id="packCardsBody" class="space-y-2.5"></div>
+            <div id="packCardsBody" class="pack-scroll-list"></div>
             <div id="extraDriveLinks" class="pt-2 border-t space-y-1.5" style="border-color: var(--ui-border);"></div>
           </div>
 
-          <!-- VIEW 2: DOWNLOADED STANDARD -> SUBJECT CHIPS -> LINE-BY-LINE CHAPTERS -->
+          <!-- VIEW 2: DOWNLOADED STANDARD -> SCROLLABLE SUBJECT CHIPS -> LINE-BY-LINE CHAPTERS -->
           <div id="chListView" class="hidden space-y-3">
-            <div class="ch-open-bar">
-              <button id="backToPacksBtn" type="button" class="ch-back-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-                <span>ધોરણો</span>
-              </button>
-              <div class="min-w-0 flex-1">
-                <div id="activePackTitle" class="text-sm font-extrabold truncate" style="color: var(--ui-primary-soft-ink);"></div>
-                <div id="activePackSub" class="text-[11px] font-semibold" style="color: var(--ui-muted);"></div>
+            <div class="sticky-subnav">
+              <div class="ch-open-bar">
+                <button id="backToPacksBtn" type="button" class="ch-back-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  <span>ધોરણો</span>
+                </button>
+                <div class="min-w-0 flex-1">
+                  <div id="activePackTitle" class="text-sm font-extrabold truncate" style="color: var(--ui-primary-soft-ink);"></div>
+                  <div id="activePackSub" class="text-[11px] font-semibold" style="color: var(--ui-muted);"></div>
+                </div>
+                <a id="activeSubDriveLink" href="#" target="_blank" rel="noopener" class="ch-back-btn" style="text-decoration:none;">Drive ↗</a>
               </div>
-              <a id="activeSubDriveLink" href="#" target="_blank" rel="noopener" class="ch-back-btn" style="text-decoration:none;">Drive ↗</a>
-            </div>
 
-            <!-- Subject Chips -->
-            <div class="space-y-1">
-              <div class="text-[11px] font-extrabold" style="color: var(--ui-muted);">વિષય પસંદ કરો</div>
-              <div id="subjectChipStrip" class="subj-strip"></div>
+              <!-- Horizontally Scrollable Subject Chips -->
+              <div class="space-y-1">
+                <div class="text-[11px] font-extrabold" style="color: var(--ui-muted);">વિષય પસંદ કરો (ડાબે-જમણે સ્ક્રોલ કરો)</div>
+                <div id="subjectChipStrip" class="subj-strip"></div>
+              </div>
             </div>
 
             <!-- Linked Selected Chapters Bar (shows e.g. 1, 2 together!) -->
@@ -674,21 +836,23 @@
             <div id="packTextbooksBox" class="pt-2 border-t space-y-1.5" style="border-color: var(--ui-border);"></div>
           </div>
 
-          <!-- VIEW 3: OPENED CHAPTER (DIRECT SECTION -> QUESTIONS + 5-TAB BOTTOM DOCK) -->
+          <!-- VIEW 3: OPENED CHAPTER (STICKY BACK & CHAPTER TAB + SCROLLABLE QUESTIONS) -->
           <div id="chDetailView" class="hidden space-y-3">
-            <div class="ch-open-bar">
-              <button id="backToChaptersBtn" type="button" class="ch-back-btn">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-                <span>પ્રકરણો</span>
-              </button>
-              <div class="min-w-0 flex-1">
-                <div id="openChTitle" class="text-sm font-extrabold truncate" style="color: var(--ui-primary-soft-ink);"></div>
-                <div id="openChMeta" class="text-[11px] font-semibold" style="color: var(--ui-muted);"></div>
+            <div class="sticky-subnav">
+              <div class="ch-open-bar">
+                <button id="backToChaptersBtn" type="button" class="ch-back-btn">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                  <span>પ્રકરણો</span>
+                </button>
+                <div class="min-w-0 flex-1">
+                  <div id="openChTitle" class="text-sm font-extrabold truncate" style="color: var(--ui-primary-soft-ink);"></div>
+                  <div id="openChMeta" class="text-[11px] font-semibold" style="color: var(--ui-muted);"></div>
+                </div>
               </div>
-            </div>
 
-            <!-- Linked Selected Chapters Bar inside opened chapter too! -->
-            <div id="linkedChaptersBarDetail" class="hidden linked-ch-bar"></div>
+              <!-- Linked Selected Chapters Bar stays visible right under chapter tab! -->
+              <div id="linkedChaptersBarDetail" class="hidden linked-ch-bar"></div>
+            </div>
 
             <!-- Section Strip -->
             <div class="space-y-1.5">
@@ -931,6 +1095,74 @@
         </div>
       </div>
     </main>
+  </div>
+
+  <!-- TOP "+" PDF UPLOAD & OCR SCANNER MODAL -->
+  <div id="pdfImportModal" class="no-print ocr-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="ocrModalTitle">
+    <div class="ocr-modal-card">
+      <div class="ocr-modal-head">
+        <div>
+          <div id="ocrModalTitle" class="text-sm font-extrabold">PDF અપલોડ &amp; OCR સ્કેન</div>
+          <div class="text-[11px] font-semibold" style="color: var(--ui-muted);">પ્રશ્નો આપમેળે ઓળખાઈને લાગુ પડતા પ્રકરણમાં ઉમેરાઈ જશે.</div>
+        </div>
+        <button id="closeOcrModalBtn" type="button" class="ui-icon-btn" aria-label="બંધ કરો">✕</button>
+      </div>
+
+      <div class="ocr-modal-body">
+        <!-- Target Standard / Subject / Chapter (auto-filled when available!) -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+          <label class="block space-y-1">
+            <span class="text-[11px] font-extrabold" style="color: var(--ui-muted);">ધોરણ</span>
+            <select id="ocrPackSelect" class="ui-field" style="min-height:42px;font-size:13px;"></select>
+          </label>
+          <label class="block space-y-1">
+            <span class="text-[11px] font-extrabold" style="color: var(--ui-muted);">વિષય</span>
+            <select id="ocrSubjSelect" class="ui-field" style="min-height:42px;font-size:13px;"></select>
+          </label>
+          <label class="block space-y-1 col-span-2 sm:col-span-1">
+            <span class="text-[11px] font-extrabold" style="color: var(--ui-muted);">પ્રકરણ ક્રમ</span>
+            <select id="ocrChSelect" class="ui-field" style="min-height:42px;font-size:13px;"></select>
+          </label>
+        </div>
+
+        <!-- Upload PDF Dropzone -->
+        <label for="ocrPdfInput" class="ocr-dropzone">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 12 15 15"/></svg>
+          <span class="text-sm font-extrabold">તમારી PDF ફાઈલ પસંદ કરો</span>
+          <span class="text-[11px] font-semibold">ટેક્સ્ટ PDF અને સ્કેન કરેલી PDF (OCR) બંને ચાલશે</span>
+          <input id="ocrPdfInput" type="file" accept=".pdf,application/pdf" class="hidden" />
+        </label>
+
+        <!-- Progress Status -->
+        <div id="ocrProgressWrap" class="hidden space-y-1.5">
+          <div class="pack-progress-track"><div id="ocrProgressBar" class="pack-progress-fill" style="width:0%;"></div></div>
+          <div id="ocrStatusText" class="text-xs font-bold" style="color: var(--ui-primary-soft-ink);">તૈયારી થઈ રહી છે...</div>
+        </div>
+
+        <!-- Optional OCR Mode note -->
+        <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-bold" style="color: var(--ui-muted);">
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input id="ocrForceImage" type="checkbox" class="ui-check" style="width:18px;height:18px;" />
+            <span>સ્કેન PDF માટે Deep OCR (guj+eng) વાપરો</span>
+          </label>
+          <span id="ocrDetectedCount"></span>
+        </div>
+
+        <!-- Extracted Questions Preview -->
+        <div id="ocrPreviewWrap" class="hidden space-y-1.5">
+          <div class="flex items-center justify-between text-xs font-extrabold">
+            <span>ઓળખાયેલા પ્રશ્નો (લાગુ પડતા પ્રકરણ સાથે)</span>
+            <button id="ocrToggleAllBtn" type="button" style="color: var(--ui-primary); cursor: pointer;">બધા પસંદ / હટાવો</button>
+          </div>
+          <div id="ocrPreviewList" class="ocr-preview-list"></div>
+        </div>
+      </div>
+
+      <div class="ocr-modal-foot">
+        <button id="ocrCancelBtn" type="button" class="ui-btn ui-btn-subtle" style="min-height:42px;">રદ કરો</button>
+        <button id="ocrImportBtn" type="button" class="ui-btn ui-btn-primary" style="min-height:42px;" disabled>પ્રકરણમાં ઉમેરો (0)</button>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -1829,6 +2061,356 @@
       if ($('vp1')) ro.observe($('vp1'));
       if ($('vp2')) ro.observe($('vp2'));
     }
+
+    // ==================== TOP "+" PDF UPLOAD & OCR SCANNER ====================
+    const ocrState = { items: [], lastFile: null };
+
+    function setOcrProgress(pct, msg) {
+      $('ocrProgressWrap').classList.remove('hidden');
+      $('ocrProgressBar').style.width = Math.max(0, Math.min(100, pct)) + '%';
+      $('ocrStatusText').textContent = msg;
+    }
+
+    function loadExtScript(src) {
+      return new Promise((resolve, reject) => {
+        if (document.querySelector(`script[src="${src}"]`)) return resolve();
+        const s = document.createElement('script');
+        s.src = src;
+        s.crossOrigin = 'anonymous';
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error('Script load failed: ' + src));
+        document.head.appendChild(s);
+      });
+    }
+
+    function syncOcrSelectors() {
+      const mPacks = (st.manifest && st.manifest.packs) || [];
+      const ids = Array.from(new Set([...Object.keys(st.localPacks), ...mPacks.map(p => p.id)]));
+      $('ocrPackSelect').innerHTML = ids.map(id => {
+        const lp = st.localPacks[id], mp = mPacks.find(x => x.id === id);
+        const label = (lp && lp.title) || (mp && mp.title) || id;
+        const ready = lp ? ' ✓' : '';
+        return `<option value="${esc(id)}" ${id === (st.activePackId || ids[0]) ? 'selected' : ''}>${esc(label)}${ready}</option>`;
+      }).join('');
+      syncOcrSubjectAndCh();
+    }
+
+    function syncOcrSubjectAndCh() {
+      const pid = $('ocrPackSelect').value;
+      const lp = st.localPacks[pid];
+      const subjects = lp ? lp.subjects : [{ id: 'physics', name: 'ભૌતિક વિજ્ઞાન', chapters: [{ num: 1, name: 'પ્રકરણ 1' }] }];
+      const activeSubId = (st.activePackId === pid && st.activeSubjectId) ? st.activeSubjectId : subjects[0].id;
+      $('ocrSubjSelect').innerHTML = subjects.map(s =>
+        `<option value="${esc(s.id)}" ${s.id === activeSubId ? 'selected' : ''}>${esc(s.name)}</option>`
+      ).join('');
+      syncOcrChapters();
+    }
+
+    function syncOcrChapters() {
+      const pid = $('ocrPackSelect').value;
+      const sid = $('ocrSubjSelect').value;
+      const lp = st.localPacks[pid];
+      const sub = lp ? lp.subjects.find(s => s.id === sid) : null;
+      const chs = (sub && sub.chapters) || [{ num: 1, name: 'પ્રકરણ 1' }];
+      $('ocrChSelect').innerHTML =
+        `<option value="auto" selected>ઓટો ડિટેક્ટ (PDF મુજબ)</option>` +
+        chs.map(c => `<option value="${c.num}">પ્રકરણ ${c.num} : ${esc(c.name)}</option>`).join('');
+    }
+
+    function detectChapterInLine(line) {
+      const m = line.match(/(?:પ્રકરણ|પ્ર\.|chapter|ch(?:ap)?\.?)\s*[-:.]?\s*(\d{1,2})/i);
+      return m ? Number(m[1]) : null;
+    }
+
+    function parseQuestionsFromText(rawText, defaultCh = 1) {
+      const lines = String(rawText || '')
+        .replace(/\r/g, '\n')
+        .split('\n')
+        .map(l => l.replace(/\s+/g, ' ').trim())
+        .filter(Boolean);
+
+      const items = [];
+      let curCh = defaultCh;
+      let i = 0;
+
+      while (i < lines.length) {
+        const line = lines[i];
+        const foundCh = detectChapterInLine(line);
+        if (foundCh && line.length <= 70 && !/^\(?[A-D]\)/i.test(line)) {
+          curCh = foundCh;
+          i++;
+          continue;
+        }
+
+        // Start of numbered question (e.g. "1.", "Q.2", "પ્ર.3)", "1)")
+        const qMatch = line.match(/^(?:Q(?:uestion)?\.?\s*|પ્ર\.?\s*)?(\d{1,3})\s*[.):\-]\s+(.+)/i);
+        if (!qMatch) { i++; continue; }
+
+        let qText = qMatch[2].trim();
+        let opts = null;
+        let ans = '—';
+        let exp = '';
+        let j = i + 1;
+
+        // Gather continuation lines, options (A)-(D), and Ans/જવાબ
+        while (j < lines.length) {
+          const nxt = lines[j];
+          if (/^(?:Q(?:uestion)?\.?\s*|પ્ર\.?\s*)?\d{1,3}\s*[.):\-]\s+/i.test(nxt)) break;
+          const nextCh = detectChapterInLine(nxt);
+          if (nextCh && nxt.length <= 70 && !/^\(?[A-D]\)/i.test(nxt)) break;
+
+          const ansM = nxt.match(/^(?:ans(?:wer)?|જવાબ|ઉત્તર)\s*[:.\-]?\s*(.+)/i);
+          if (ansM) {
+            ans = ansM[1].trim();
+            j++;
+            continue;
+          }
+
+          // Collect inline or separate (A) (B) (C) (D) options
+          const optInline = nxt.match(/\(?\s*([A-D])\s*[).]\s*([^()]+?)(?=\s*\(?[A-D]\s*[).]|$)/gi);
+          if (optInline && (optInline.length >= 2 || /^\(?[A-D]\s*[).]/i.test(nxt))) {
+            opts = opts || [];
+            optInline.forEach(tok => {
+              const mm = tok.match(/^\(?\s*([A-D])\s*[).]\s*(.+)/i);
+              if (mm) opts.push(`(${mm[1].toUpperCase()}) ${mm[2].trim()}`);
+            });
+            j++;
+            continue;
+          }
+
+          if (!opts && qText.length < 240) qText += ' ' + nxt;
+          j++;
+        }
+
+        // Clean inline options stuck at the end of qText
+        let cat = 'theory';
+        if (opts && opts.length >= 2) {
+          while (opts.length < 4) opts.push(`(${['A','B','C','D'][opts.length]}) —`);
+          opts = opts.slice(0, 4);
+          cat = 'mcq';
+        } else if (/_{2,}|\.{4,}|ખાલી\s*જગ્યા/i.test(qText)) {
+          cat = 'fib';
+        } else if (/ખરું|ખોટું|ખરાં|ખોટાં|true\s*\/?\s*false/i.test(qText)) {
+          cat = 'tf';
+          if (ans === '—') ans = 'ખરું / ખોટું';
+        } else if (/શોધો|ગણો|મૂલ્ય|દાખલો|cm|m\/s|kg|newton|joule|Ω|=/i.test(qText)) {
+          cat = 'sum';
+        }
+
+        if (qText.length >= 6) {
+          items.push({
+            id: `ocr_${Date.now()}_${items.length}`,
+            ch: curCh || defaultCh,
+            cat,
+            defaultMarks: (cat === 'theory' || cat === 'sum') ? 2 : 1,
+            q: qText,
+            opts: cat === 'mcq' ? opts : undefined,
+            ans,
+            exp,
+            selected: true,
+            source: 'pdf-ocr'
+          });
+        }
+        i = j;
+      }
+
+      // Fallback: if no numbered questions detected, extract meaningful sentences with blanks / question marks
+      if (!items.length) {
+        lines.forEach(line => {
+          if (line.length >= 16 && (line.includes('?') || /_{2,}|શોધો|વ્યાખ્યા|સમજાવો/.test(line))) {
+            const cat = /_{2,}/.test(line) ? 'fib' : (/શોધો/.test(line) ? 'sum' : 'theory');
+            items.push({
+              id: `ocr_${Date.now()}_${items.length}`,
+              ch: defaultCh,
+              cat,
+              defaultMarks: cat === 'fib' ? 1 : 2,
+              q: line,
+              ans: '—',
+              exp: '',
+              selected: true,
+              source: 'pdf-ocr'
+            });
+          }
+        });
+      }
+      return items;
+    }
+
+    function renderOcrPreview() {
+      const wrap = $('ocrPreviewWrap');
+      const list = ocrState.items;
+      const selCount = list.filter(x => x.selected).length;
+      $('ocrImportBtn').textContent = `પ્રકરણમાં ઉમેરો (${selCount})`;
+      $('ocrImportBtn').disabled = selCount === 0;
+      $('ocrDetectedCount').textContent = list.length ? `${list.length} પ્રશ્નો મળ્યા` : '';
+
+      if (!list.length) { wrap.classList.add('hidden'); return; }
+      wrap.classList.remove('hidden');
+      $('ocrPreviewList').innerHTML = list.map((it, idx) => `
+        <label class="ocr-q-item cursor-pointer">
+          <input type="checkbox" data-ocr-idx="${idx}" ${it.selected ? 'checked' : ''} class="ui-check" style="width:20px;height:20px;margin-top:2px;" />
+          <div class="min-w-0 flex-1 space-y-1">
+            <div class="font-semibold leading-snug"><strong>${idx + 1}.</strong> ${esc(it.q)}</div>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="mini-pill ok">પ્રકરણ ${it.ch}</span>
+              <span class="mini-pill">${CAT_LABELS[it.cat] || it.cat}</span>
+              ${it.ans && it.ans !== '—' ? `<span class="mini-pill">જવાબ: ${esc(it.ans.slice(0, 26))}</span>` : ''}
+            </div>
+          </div>
+        </label>`).join('');
+
+      $('ocrPreviewList').querySelectorAll('[data-ocr-idx]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          ocrState.items[Number(cb.dataset.ocrIdx)].selected = cb.checked;
+          const cnt = ocrState.items.filter(x => x.selected).length;
+          $('ocrImportBtn').textContent = `પ્રકરણમાં ઉમેરો (${cnt})`;
+          $('ocrImportBtn').disabled = cnt === 0;
+        });
+      });
+    }
+
+    async function handlePdfUpload(file) {
+      if (!file) return;
+      ocrState.lastFile = file;
+      ocrState.items = [];
+      renderOcrPreview();
+
+      const chSelVal = $('ocrChSelect').value;
+      const fileChGuess = detectChapterInLine(file.name);
+      const fallbackCh = chSelVal !== 'auto' ? Number(chSelVal) : (fileChGuess || 1);
+      const forceOcr = $('ocrForceImage').checked;
+
+      try {
+        setOcrProgress(12, 'PDF રીડર લોડ થઈ રહ્યું છે...');
+        await loadExtScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+        const pdfjsLib = window.pdfjsLib;
+        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+        const buf = await file.arrayBuffer();
+        const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
+        const maxPages = Math.min(pdf.numPages, 25);
+        let fullText = '';
+
+        for (let p = 1; p <= maxPages; p++) {
+          setOcrProgress(15 + Math.round((p / maxPages) * 40), `પેજ ${p} / ${maxPages} વાંચી રહ્યા છીએ...`);
+          const page = await pdf.getPage(p);
+          const tc = await page.getTextContent();
+          const pageTxt = tc.items.map(it => it.str + (it.hasEOL ? '\n' : ' ')).join('');
+          fullText += '\n' + pageTxt;
+        }
+
+        // If scanned PDF (almost no text) OR user enabled Deep OCR -> run Tesseract.js (guj+eng)
+        if (forceOcr || fullText.replace(/\s+/g, '').length < 60) {
+          setOcrProgress(58, 'સ્કેન PDF ઓળખાઈ — OCR (guj+eng) લોડ થઈ રહ્યું છે...');
+          await loadExtScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+          const ocrPages = Math.min(pdf.numPages, 8);
+          fullText = '';
+          for (let p = 1; p <= ocrPages; p++) {
+            setOcrProgress(60 + Math.round((p / ocrPages) * 35), `OCR સ્કેન: પેજ ${p} / ${ocrPages}...`);
+            const page = await pdf.getPage(p);
+            const vp = page.getViewport({ scale: 1.6 });
+            const canvas = document.createElement('canvas');
+            canvas.width = vp.width; canvas.height = vp.height;
+            await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
+            const res = await window.Tesseract.recognize(canvas, 'guj+eng');
+            fullText += '\n' + (res.data && res.data.text ? res.data.text : '');
+          }
+        }
+
+        ocrState.items = parseQuestionsFromText(fullText, fallbackCh);
+        if (chSelVal !== 'auto') {
+          ocrState.items.forEach(it => { it.ch = Number(chSelVal); });
+        }
+        setOcrProgress(100, ocrState.items.length
+          ? `✓ સ્કેન પૂર્ણ! ${ocrState.items.length} પ્રશ્નો ઓળખાયા.`
+          : 'કોઈ નંબરવાળા પ્રશ્નો ન મળ્યા. Deep OCR (guj+eng) ચાલુ કરી ફરી ટ્રાય કરો.');
+        renderOcrPreview();
+      } catch (err) {
+        setOcrProgress(0, 'PDF સ્કેન કરવામાં ભૂલ આવી. ઇન્ટરનેટ અથવા PDF ફાઈલ ચકાસો.');
+      }
+    }
+
+    async function commitOcrQuestions() {
+      const picked = ocrState.items.filter(x => x.selected);
+      if (!picked.length) return;
+      const pid = $('ocrPackSelect').value;
+      const sid = $('ocrSubjSelect').value;
+
+      // Ensure target pack is downloaded locally first (if not, download it or create minimal shell)
+      if (!st.localPacks[pid]) {
+        const mp = (st.manifest && st.manifest.packs || []).find(x => x.id === pid);
+        if (mp) await downloadPack(mp);
+      }
+      const pack = st.localPacks[pid];
+      if (!pack) { setOcrProgress(0, 'પહેલા આ ધોરણ ડાઉનલોડ કરો.'); return; }
+      const sub = pack.subjects.find(s => s.id === sid) || pack.subjects[0];
+
+      const chSet = new Set();
+      picked.forEach(item => {
+        const chNum = Math.max(1, Number(item.ch) || 1);
+        chSet.add(chNum);
+        if (!sub.chapters.some(c => Number(c.num) === chNum)) {
+          sub.chapters.push({ num: chNum, name: `પ્રકરણ ${chNum} (PDF)` });
+        }
+        pack.questions.push({
+          id: item.id,
+          subject: sub.id,
+          ch: chNum,
+          cat: item.cat,
+          defaultMarks: item.defaultMarks,
+          q: item.q,
+          opts: item.opts,
+          ans: item.ans || '—',
+          exp: item.exp || '',
+          assignedSec: null,
+          customMarks: null,
+          addedOrder: 0,
+          source: 'pdf-ocr'
+        });
+      });
+      sub.chapters.sort((a, b) => a.num - b.num);
+
+      try { await idbPut(STORE_PACKS, pack); } catch (_) {}
+
+      const firstCh = Array.from(chSet).sort((a, b) => a - b)[0];
+      st.activePackId = pack.id;
+      st.activeSubjectId = sub.id;
+      st.chNum = firstCh;
+      st.view = 'detail';
+      $('pdfImportModal').classList.add('hidden');
+      showSyncMsg(`✓ PDF માંથી ${picked.length} પ્રશ્નો પ્રકરણ ${Array.from(chSet).sort((a,b)=>a-b).join(', ')} માં ઓટોમેટિક ઉમેરાઈ ગયા!`);
+      switchTab('qs');
+      renderViewState();
+      renderSectionStrip();
+      renderQuestionArea();
+      renderPaper();
+    }
+
+    function openPdfModal() {
+      syncOcrSelectors();
+      ocrState.items = [];
+      $('ocrPdfInput').value = '';
+      $('ocrProgressWrap').classList.add('hidden');
+      $('ocrPreviewWrap').classList.add('hidden');
+      $('ocrDetectedCount').textContent = '';
+      $('ocrImportBtn').disabled = true;
+      $('ocrImportBtn').textContent = 'પ્રકરણમાં ઉમેરો (0)';
+      $('pdfImportModal').classList.remove('hidden');
+    }
+
+    $('openPdfScanBtn').addEventListener('click', openPdfModal);
+    $('openPdfScanBtnMob').addEventListener('click', openPdfModal);
+    $('closeOcrModalBtn').addEventListener('click', () => $('pdfImportModal').classList.add('hidden'));
+    $('ocrCancelBtn').addEventListener('click', () => $('pdfImportModal').classList.add('hidden'));
+    $('ocrPackSelect').addEventListener('change', syncOcrSubjectAndCh);
+    $('ocrSubjSelect').addEventListener('change', syncOcrChapters);
+    $('ocrPdfInput').addEventListener('change', e => handlePdfUpload(e.target.files[0]));
+    $('ocrToggleAllBtn').addEventListener('click', () => {
+      const anyOff = ocrState.items.some(x => !x.selected);
+      ocrState.items.forEach(x => { x.selected = anyOff; });
+      renderOcrPreview();
+    });
+    $('ocrImportBtn').addEventListener('click', commitOcrQuestions);
 
     // ==================== BOOT ====================
     async function boot() {
