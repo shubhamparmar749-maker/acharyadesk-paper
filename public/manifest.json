@@ -1,9 +1,31 @@
 {
   "app": "AcharyaDesk Paper App",
-  "manifestVersion": "1.0.0",
+  "manifestVersion": "2.0.0",
   "updatedAt": "2026-12-27",
   "rootDriveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
   "rootDriveFolderUrl": "https://drive.google.com/drive/folders/1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
+  "officialPortals": [
+    {
+      "name": "GSSTB Official (Std 1–12)",
+      "url": "https://gsbstb.online/"
+    },
+    {
+      "name": "GSEB Official Board",
+      "url": "https://www.gseb.org/"
+    },
+    {
+      "name": "NCERT Official Textbooks",
+      "url": "https://ncert.nic.in/textbook.php"
+    },
+    {
+      "name": "GCERT Textbooks PDF",
+      "url": "https://www.rijadeja.com/gcert-textbooks/"
+    },
+    {
+      "name": "GujaratTextbooks (Std 1–12)",
+      "url": "https://gujarattextbooks.in/"
+    }
+  ],
   "extraDriveResources": [
     {
       "name": "COMPUTERISED MATERIALS",
@@ -32,8 +54,95 @@
   ],
   "packs": [
     {
+      "id": "std1_4",
+      "version": "2.0.0",
+      "updatedAt": "2026-12-27",
+      "title": "ધોરણ 1 થી 4 (પ્રાથમિક)",
+      "shortTitle": "Std 1–4",
+      "stdLabel": "ધોરણ 1–4",
+      "subjectsCount": 3,
+      "subjectNames": [
+        "ગુજરાતી",
+        "ગણિત",
+        "પર્યાવરણ (આસપાસ)"
+      ],
+      "chaptersCount": 6,
+      "questionsCount": 11,
+      "textbooksCount": 3,
+      "sizeKB": 6,
+      "dataUrl": "./packs/std1_4.json",
+      "driveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
+      "driveFolderUrl": "https://gsbstb.online/"
+    },
+    {
+      "id": "std5_8",
+      "version": "2.0.0",
+      "updatedAt": "2026-12-27",
+      "title": "ધોરણ 5 થી 8 (ઉચ્ચ પ્રાથમિક)",
+      "shortTitle": "Std 5–8",
+      "stdLabel": "ધોરણ 5–8",
+      "subjectsCount": 4,
+      "subjectNames": [
+        "વિજ્ઞાન",
+        "ગણિત",
+        "સામાજિક વિજ્ઞાન",
+        "ગુજરાતી"
+      ],
+      "chaptersCount": 7,
+      "questionsCount": 11,
+      "textbooksCount": 3,
+      "sizeKB": 7,
+      "dataUrl": "./packs/std5_8.json",
+      "driveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
+      "driveFolderUrl": "https://gsbstb.online/"
+    },
+    {
+      "id": "std9_10",
+      "version": "2.0.0",
+      "updatedAt": "2026-12-27",
+      "title": "ધોરણ 9–10 (માધ્યમિક / SSC)",
+      "shortTitle": "Std 9–10",
+      "stdLabel": "ધોરણ 9–10",
+      "subjectsCount": 4,
+      "subjectNames": [
+        "વિજ્ઞાન",
+        "ગણિત",
+        "સામાજિક વિજ્ઞાન",
+        "અંગ્રેજી"
+      ],
+      "chaptersCount": 7,
+      "questionsCount": 11,
+      "textbooksCount": 4,
+      "sizeKB": 7,
+      "dataUrl": "./packs/std9_10.json",
+      "driveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
+      "driveFolderUrl": "https://gujarattextbooks.in/standard/std9"
+    },
+    {
+      "id": "std11_12_commerce",
+      "version": "2.0.0",
+      "updatedAt": "2026-12-27",
+      "title": "ધોરણ 11–12 કોમર્સ",
+      "shortTitle": "11–12 Commerce",
+      "stdLabel": "ધોરણ 11–12 કોમર્સ",
+      "subjectsCount": 4,
+      "subjectNames": [
+        "નામાના મૂળતત્ત્વો",
+        "આંકડાશાસ્ત્ર",
+        "અર્થશાસ્ત્ર",
+        "વાણિજ્ય વ્યવસ્થા (BA)"
+      ],
+      "chaptersCount": 6,
+      "questionsCount": 7,
+      "textbooksCount": 3,
+      "sizeKB": 6,
+      "dataUrl": "./packs/std11_12_commerce.json",
+      "driveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
+      "driveFolderUrl": "https://gsbstb.online/"
+    },
+    {
       "id": "std11_science",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "updatedAt": "2026-12-27",
       "title": "ધોરણ 11 સાયન્સ",
       "shortTitle": "Std 11 Science",
@@ -47,14 +156,15 @@
       ],
       "chaptersCount": 21,
       "questionsCount": 63,
-      "sizeKB": 36,
+      "textbooksCount": 7,
+      "sizeKB": 37,
       "dataUrl": "./packs/std11_science.json",
       "driveFolderId": "1B72HA3uYVBb1OPyiFyoWVdtaILxwxft_",
       "driveFolderUrl": "https://drive.google.com/drive/folders/1B72HA3uYVBb1OPyiFyoWVdtaILxwxft_"
     },
     {
       "id": "std12_science",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "updatedAt": "2026-12-27",
       "title": "ધોરણ 12 સાયન્સ",
       "shortTitle": "Std 12 Science",
@@ -70,14 +180,15 @@
       ],
       "chaptersCount": 12,
       "questionsCount": 20,
-      "sizeKB": 14,
+      "textbooksCount": 9,
+      "sizeKB": 16,
       "dataUrl": "./packs/std12_science.json",
       "driveFolderId": "1Uvg5ZYSi7GLZl4c2wbJ3Qr28rApzw_VZ",
       "driveFolderUrl": "https://drive.google.com/drive/folders/1Uvg5ZYSi7GLZl4c2wbJ3Qr28rApzw_VZ"
     },
     {
       "id": "gujcet_neet",
-      "version": "1.0.0",
+      "version": "2.0.0",
       "updatedAt": "2026-12-27",
       "title": "GUJCET / NEET પ્રેક્ટિસ",
       "shortTitle": "GUJCET / NEET",
@@ -89,7 +200,8 @@
       ],
       "chaptersCount": 3,
       "questionsCount": 5,
-      "sizeKB": 4,
+      "textbooksCount": 4,
+      "sizeKB": 5,
       "dataUrl": "./packs/gujcet_neet.json",
       "driveFolderId": "1olCbrvmk53QwNbm65sna_iLPC2crT1w4",
       "driveFolderUrl": "https://drive.google.com/drive/folders/1olCbrvmk53QwNbm65sna_iLPC2crT1w4"

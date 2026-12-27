@@ -1,0 +1,225 @@
+{
+  "id": "std5_8",
+  "version": "2.0.0",
+  "updatedAt": "2026-12-27",
+  "title": "ધોરણ 5 થી 8 (ઉચ્ચ પ્રાથમિક)",
+  "shortTitle": "Std 5–8",
+  "stdLabel": "ધોરણ 5–8",
+  "driveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
+  "driveFolderUrl": "https://gsbstb.online/",
+  "textbooks": [
+    {
+      "title": "GSSTB ધોરણ 5 થી 8 પાઠ્યપુસ્તકો",
+      "size": "Official",
+      "source": "GSSTB",
+      "url": "https://gsbstb.online/"
+    },
+    {
+      "title": "GCERT Std 6–8 Gujarati Books",
+      "size": "Portal",
+      "source": "DICS / GCERT",
+      "url": "https://dics.co/gcert.php"
+    },
+    {
+      "title": "All Std Gujarati Textbooks PDF",
+      "size": "Portal",
+      "source": "GujaratTextbooks",
+      "url": "https://gujarattextbooks.in/"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "science",
+      "name": "વિજ્ઞાન",
+      "shortName": "Science",
+      "driveFolderUrl": "https://dics.co/gcert.php",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "પાક ઉત્પાદન અને વ્યવસ્થાપન"
+        },
+        {
+          "num": 2,
+          "name": "પ્રકાશ, પડછાયો અને પરાવર્તન"
+        }
+      ]
+    },
+    {
+      "id": "maths",
+      "name": "ગણિત",
+      "shortName": "Maths",
+      "driveFolderUrl": "https://gsbstb.online/",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "અપૂર્ણાંક અને દશાંશ"
+        },
+        {
+          "num": 2,
+          "name": "પરિમિતિ અને ક્ષેત્રફળ"
+        }
+      ]
+    },
+    {
+      "id": "ss",
+      "name": "સામાજિક વિજ્ઞાન",
+      "shortName": "Social Sci",
+      "driveFolderUrl": "https://dics.co/gcert.php",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "આપણું ભારત અને બંધારણ"
+        },
+        {
+          "num": 2,
+          "name": "પૃથ્વીના આવરણો"
+        }
+      ]
+    },
+    {
+      "id": "gujarati",
+      "name": "ગુજરાતી",
+      "shortName": "Gujarati",
+      "driveFolderUrl": "https://gsbstb.online/",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "વ્યાકરણ : સંજ્ઞા અને વિશેષણ"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "p5s_m1",
+      "subject": "science",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "નીચેનામાંથી કયો ખરીફ પાક છે?",
+      "opts": [
+        "(A) ઘઉં",
+        "(B) ચણા",
+        "(C) ડાંગર",
+        "(D) રાયડો"
+      ],
+      "ans": "(C) ડાંગર",
+      "exp": "ચોમાસામાં લેવાતા પાકને ખરીફ પાક કહે છે (ડાંગર, મકાઈ, સોયાબીન)."
+    },
+    {
+      "id": "p5s_f1",
+      "subject": "science",
+      "ch": 1,
+      "cat": "fib",
+      "defaultMarks": 1,
+      "q": "પ્રકાશ હંમેશા __________ રેખામાં ગતિ કરે છે.",
+      "ans": "સીધી (સુરેખ)",
+      "exp": "પ્રકાશનું સુરેખ પ્રસરણ."
+    },
+    {
+      "id": "p5s_t1",
+      "subject": "science",
+      "ch": 2,
+      "cat": "tf",
+      "defaultMarks": 1,
+      "q": "લાકડાનો ટુકડો પારદર્શક પદાર્થ છે.",
+      "ans": "ખોટું",
+      "exp": "લાકડું અપારદર્શક પદાર્થ છે; તેમાંથી પ્રકાશ પસાર થઈ શકતો નથી."
+    },
+    {
+      "id": "p5s_th1",
+      "subject": "science",
+      "ch": 2,
+      "cat": "theory",
+      "defaultMarks": 2,
+      "q": "પારદર્શક અને અપારદર્શક પદાર્થ ઉદાહરણ સાથે સમજાવો.",
+      "ans": "જેમાંથી પ્રકાશ આરપાર જઈ શકે તે પારદર્શક (કાચ, પાણી). જેમાંથી પ્રકાશ ન જઈ શકે તે અપારદર્શક (લાકડું, દીવાલ)."
+    },
+    {
+      "id": "p5m_m1",
+      "subject": "maths",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "[[f|1|2]] + [[f|1|4]] = __________.",
+      "opts": [
+        "(A) [[f|2|6]]",
+        "(B) [[f|3|4]]",
+        "(C) [[f|1|8]]",
+        "(D) 1"
+      ],
+      "ans": "(B) [[f|3|4]]",
+      "exp": "[[f|2|4]] + [[f|1|4]] = [[f|3|4]]."
+    },
+    {
+      "id": "p5m_s1",
+      "subject": "maths",
+      "ch": 2,
+      "cat": "sum",
+      "defaultMarks": 2,
+      "q": "એક લંબચોરસની લંબાઈ 12 cm અને પહોળાઈ 8 cm છે, તો તેનું ક્ષેત્રફળ અને પરિમિતિ શોધો.",
+      "ans": "ક્ષેત્રફળ = l × b = 12 × 8 = 96 cm[[sup|2]]. પરિમિતિ = 2(l + b) = 2(12 + 8) = 40 cm."
+    },
+    {
+      "id": "p5m_s2",
+      "subject": "maths",
+      "ch": 2,
+      "cat": "sum",
+      "defaultMarks": 2,
+      "q": "એક ચોરસની બાજુ 9 cm હોય તો તેની પરિમિતિ શોધો.",
+      "ans": "પરિમિતિ = 4 × બાજુ = 4 × 9 = 36 cm."
+    },
+    {
+      "id": "p5ss_m1",
+      "subject": "ss",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "ભારતના બંધારણના ઘડવૈયા તરીકે કોણ ઓળખાય છે?",
+      "opts": [
+        "(A) મહાત્મા ગાંધી",
+        "(B) ડૉ. બી. આર. આંબેડકર",
+        "(C) સરદાર પટેલ",
+        "(D) જવાહરલાલ નેહરુ"
+      ],
+      "ans": "(B) ડૉ. બી. આર. આંબેડકર",
+      "exp": "પ્રારૂપ સમિતિના અધ્યક્ષ."
+    },
+    {
+      "id": "p5ss_f1",
+      "subject": "ss",
+      "ch": 2,
+      "cat": "fib",
+      "defaultMarks": 1,
+      "q": "પૃથ્વીના જમીનના આવરણને __________ કહે છે.",
+      "ans": "મૃદાવરણ",
+      "exp": "મૃદાવરણ, જલાવરણ, વાતાવરણ અને જીવાવરણ."
+    },
+    {
+      "id": "p5ss_t1",
+      "subject": "ss",
+      "ch": 2,
+      "cat": "tf",
+      "defaultMarks": 1,
+      "q": "પૃથ્વીની સપાટી પર આશરે 71% ભાગમાં પાણી આવેલું છે.",
+      "ans": "ખરું",
+      "exp": "આશરે 71% જલાવરણ અને 29% ભૂમિભાગ."
+    },
+    {
+      "id": "p5g_m1",
+      "subject": "gujarati",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "‘ગાય’ શબ્દ કઈ સંજ્ઞા છે?",
+      "opts": [
+        "(A) વ્યક્તિવાચક",
+        "(B) જાતિવાચક",
+        "(C) સમૂહવાચક",
+        "(D) ભાવવાચક"
+      ],
+      "ans": "(B) જાતિવાચક",
+      "exp": "સમગ્ર ગાય જાતિનો બોધ કરાવે છે."
+    }
+  ]
+}

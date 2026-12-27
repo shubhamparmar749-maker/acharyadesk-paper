@@ -1,0 +1,176 @@
+{
+  "id": "std11_12_commerce",
+  "version": "2.0.0",
+  "updatedAt": "2026-12-27",
+  "title": "ધોરણ 11–12 કોમર્સ",
+  "shortTitle": "11–12 Commerce",
+  "stdLabel": "ધોરણ 11–12 કોમર્સ",
+  "driveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
+  "driveFolderUrl": "https://gsbstb.online/",
+  "textbooks": [
+    {
+      "title": "GSSTB Commerce Textbooks",
+      "size": "Official",
+      "source": "GSSTB",
+      "url": "https://gsbstb.online/"
+    },
+    {
+      "title": "GCERT Economics & Commerce",
+      "size": "Portal",
+      "source": "DICS / GCERT",
+      "url": "https://dics.co/gcert.php"
+    },
+    {
+      "title": "GSEB Official Website",
+      "size": "Portal",
+      "source": "GSEB",
+      "url": "https://www.gseb.org/"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "account",
+      "name": "નામાના મૂળતત્ત્વો",
+      "shortName": "Account",
+      "driveFolderUrl": "https://gsbstb.online/",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "હિસાબી પદ્ધતિ અને તેના પારિભાષિક શબ્દો"
+        },
+        {
+          "num": 2,
+          "name": "આમનોંધ"
+        }
+      ]
+    },
+    {
+      "id": "stat",
+      "name": "આંકડાશાસ્ત્ર",
+      "shortName": "Statistics",
+      "driveFolderUrl": "https://gsbstb.online/",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "માહિતીનું એકત્રીકરણ"
+        },
+        {
+          "num": 3,
+          "name": "મધ્યવર્તી સ્થિતિના માપ"
+        }
+      ]
+    },
+    {
+      "id": "eco",
+      "name": "અર્થશાસ્ત્ર",
+      "shortName": "Economics",
+      "driveFolderUrl": "https://dics.co/gcert.php",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "અર્થશાસ્ત્ર : વિષય-પ્રવેશ"
+        }
+      ]
+    },
+    {
+      "id": "ba",
+      "name": "વાણિજ્ય વ્યવસ્થા (BA)",
+      "shortName": "BA",
+      "driveFolderUrl": "https://gsbstb.online/",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "ધંધાનું સ્વરૂપ, હેતુ અને કાર્યક્ષેત્ર"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cm_ac_m1",
+      "subject": "account",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "માલિક ધંધામાં રોકડ કે મિલકત લાવે તેને શું કહેવાય છે?",
+      "opts": [
+        "(A) ઉપાડ",
+        "(B) મૂડી",
+        "(C) દેવું",
+        "(D) ખર્ચ"
+      ],
+      "ans": "(B) મૂડી",
+      "exp": "ધંધાના માલિક દ્વારા ધંધામાં રોકવામાં આવેલી રકમ = મૂડી (Capital)."
+    },
+    {
+      "id": "cm_ac_f1",
+      "subject": "account",
+      "ch": 2,
+      "cat": "fib",
+      "defaultMarks": 1,
+      "q": "નામાની પ્રથમ નોંધ __________ માં કરવામાં આવે છે.",
+      "ans": "આમનોંધ (Journal)",
+      "exp": "આમનોંધને નામાનો મૂળ ચોપડો કહે છે."
+    },
+    {
+      "id": "cm_ac_t1",
+      "subject": "account",
+      "ch": 2,
+      "cat": "tf",
+      "defaultMarks": 1,
+      "q": "ઉધાર અને જમાનો સરવાળો હંમેશા સરખો થાય છે.",
+      "ans": "ખરું",
+      "exp": "દ્વિનોંધી નામા પદ્ધતિનો મૂળ નિયમ."
+    },
+    {
+      "id": "cm_st_m1",
+      "subject": "stat",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "પ્રથમ વખત એકત્ર કરવામાં આવેલી માહિતીને શું કહે છે?",
+      "opts": [
+        "(A) ગૌણ માહિતી",
+        "(B) પ્રાથમિક માહિતી",
+        "(C) વર્ગીકૃત",
+        "(D) સરેરાશ"
+      ],
+      "ans": "(B) પ્રાથમિક માહિતી",
+      "exp": "Primary Data."
+    },
+    {
+      "id": "cm_st_s1",
+      "subject": "stat",
+      "ch": 3,
+      "cat": "sum",
+      "defaultMarks": 2,
+      "q": "અવલોકનો 10, 15, 20, 25, 30 નો મધ્યક (x̄) શોધો.",
+      "ans": "x̄ = [[f|Σx|n]] = [[f|10+15+20+25+30|5]] = [[f|100|5]] = 20."
+    },
+    {
+      "id": "cm_ec_m1",
+      "subject": "eco",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "‘અર્થશાસ્ત્ર’ ના પિતા તરીકે કોણ ઓળખાય છે?",
+      "opts": [
+        "(A) માર્શલ",
+        "(B) રોબિન્સ",
+        "(C) એડમ સ્મિથ",
+        "(D) કેઈન્સ"
+      ],
+      "ans": "(C) એડમ સ્મિથ",
+      "exp": "1776 માં ‘વેલ્થ ઓફ નેશન્સ’ પુસ્તક લખ્યું."
+    },
+    {
+      "id": "cm_ba_th1",
+      "subject": "ba",
+      "ch": 1,
+      "cat": "theory",
+      "defaultMarks": 2,
+      "q": "આર્થિક પ્રવૃત્તિ અને બિન-આર્થિક પ્રવૃત્તિ વચ્ચેનો તફાવત જણાવો.",
+      "ans": "આર્થિક પ્રવૃત્તિનો હેતુ નાણાકીય વળતર/નફો મેળવવાનો હોય છે (દા.ત. વેપાર). બિન-આર્થિક પ્રવૃત્તિનો હેતુ સેવા કે લાગણી હોય છે (દા.ત. માતાની સેવા)."
+    }
+  ]
+}

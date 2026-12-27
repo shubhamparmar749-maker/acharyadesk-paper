@@ -1,6 +1,6 @@
 {
   "id": "gujcet_neet",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "updatedAt": "2026-12-27",
   "title": "GUJCET / NEET પ્રેક્ટિસ",
   "shortTitle": "GUJCET / NEET",
@@ -121,6 +121,32 @@
       ],
       "ans": "(A) વોટ્સન અને ક્રિક",
       "exp": "1953 માં વોટ્સન અને ક્રિકે DNA નું Double Helix મોડેલ આપ્યું."
+    }
+  ],
+  "textbooks": [
+    {
+      "title": "GUJCET Booklet (Gujarati)",
+      "size": "6.4 MB",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/file/d/1_KQeNqnaG8i94EwjeFmF7tEAhYybpMYv/view"
+    },
+    {
+      "title": "GUJCET Preparation Folder",
+      "size": "Folder",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/drive/folders/1olCbrvmk53QwNbm65sna_iLPC2crT1w4"
+    },
+    {
+      "title": "NEET Practice Folder",
+      "size": "Folder",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/drive/folders/1Do6HkTuU7xnDzGt8yVXDRv2irBFhW-NL"
+    },
+    {
+      "title": "NCERT Official Textbooks",
+      "size": "Portal",
+      "source": "NCERT",
+      "url": "https://ncert.nic.in/textbook.php"
     }
   ]
 }

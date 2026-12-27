@@ -1,6 +1,6 @@
 {
   "id": "std11_science",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "updatedAt": "2026-12-27",
   "title": "ધોરણ 11 સાયન્સ",
   "shortTitle": "Std 11 Science",
@@ -878,6 +878,50 @@
       "defaultMarks": 2,
       "q": "આદિકોષકેન્દ્રી અને સુકોષકેન્દ્રી કોષ વચ્ચેના બે મુખ્ય તફાવત લખો.",
       "ans": "(1) આદિકોષકેન્દ્રીમાં સુવિકસિત કોષકેન્દ્રપટલ હોતું નથી; સુકોષકેન્દ્રીમાં હોય છે. (2) આદિકોષકેન્દ્રીમાં પટલમય અંગિકાઓ હોતી નથી; સુકોષકેન્દ્રીમાં હોય છે."
+    }
+  ],
+  "textbooks": [
+    {
+      "title": "11-ભૌતિક વિજ્ઞાન (ભાગ 1)",
+      "size": "94.9 MB",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/file/d/1J55yHUlCHTw2AozAm8GrQq9pPEyPZnW3/view"
+    },
+    {
+      "title": "11-ભૌતિક વિજ્ઞાન (ભાગ 2)",
+      "size": "74.0 MB",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/file/d/1KjCV8w425lLxR2ceFqJS1H8D0XHeymGX/view"
+    },
+    {
+      "title": "11-રસાયણ વિજ્ઞાન (ભાગ 1)",
+      "size": "103.1 MB",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/file/d/1sED6V7YTqHOL_qnTysZt1GIIxZ-ULh_7/view"
+    },
+    {
+      "title": "11-રસાયણ વિજ્ઞાન (ભાગ 2)",
+      "size": "46.6 MB",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/file/d/13GFMwq816Iex817HRnLQHFL1n09AxGTF/view"
+    },
+    {
+      "title": "11-ગણિત",
+      "size": "151.4 MB",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/file/d/1fpalxixmGoH3HyanojG6rvqqsKhZxo3K/view"
+    },
+    {
+      "title": "11-જીવવિજ્ઞાન",
+      "size": "148.2 MB",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/file/d/1Wi6UFa0hBkAwP_yIllPpxlUSPP6zCSTD/view"
+    },
+    {
+      "title": "GCERT Std 11 Official Textbooks",
+      "size": "Portal",
+      "source": "GSSTB / GCERT",
+      "url": "https://gsbstb.online/"
     }
   ]
 }

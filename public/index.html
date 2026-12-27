@@ -669,6 +669,9 @@
               </div>
               <div id="chapterListBody" class="ch-list"></div>
             </div>
+
+            <!-- Per-Standard Textbooks & PDFs -->
+            <div id="packTextbooksBox" class="pt-2 border-t space-y-1.5" style="border-color: var(--ui-border);"></div>
           </div>
 
           <!-- VIEW 3: OPENED CHAPTER (DIRECT SECTION -> QUESTIONS + 5-TAB BOTTOM DOCK) -->
@@ -1328,13 +1331,18 @@
 
       $('packCardsBody').innerHTML = cards.join('') || `<div class="pack-card text-center text-xs font-bold" style="color:var(--ui-muted);">ડેટા પેક લોડ થઈ રહ્યા છે...</div>`;
 
-      // Extra Drive resource folders
+      // Official Textbook Portals + Extra Drive resource folders
+      const portals = (st.manifest && st.manifest.officialPortals) || [];
       const extras = (st.manifest && st.manifest.extraDriveResources) || [];
-      $('extraDriveLinks').innerHTML = extras.length ? `
+      $('extraDriveLinks').innerHTML = (portals.length ? `
+        <div class="text-[11px] font-extrabold" style="color: var(--ui-muted);">સત્તાવાર પાઠ્યપુસ્તક પોર્ટલ (Std 1–12)</div>
+        <div class="flex flex-wrap gap-1.5 mb-2">
+          ${portals.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener" class="mini-pill ok" style="text-decoration:none;padding:4px 9px;">${esc(r.name)} ↗</a>`).join('')}
+        </div>` : '') + (extras.length ? `
         <div class="text-[11px] font-extrabold" style="color: var(--ui-muted);">વધારાના Google Drive ફોલ્ડર્સ</div>
         <div class="flex flex-wrap gap-1.5">
           ${extras.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener" class="mini-pill" style="text-decoration:none;padding:4px 9px;">${esc(r.name)} ↗</a>`).join('')}
-        </div>` : '';
+        </div>` : '');
 
       $('packCardsBody').querySelectorAll('[data-dl-pack]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1422,6 +1430,20 @@
           renderQuestionArea();
         });
       });
+
+      const tbBox = $('packTextbooksBox');
+      if (tbBox) {
+        const tbs = p.textbooks || [];
+        tbBox.innerHTML = tbs.length ? `
+          <div class="text-[11px] font-extrabold" style="color: var(--ui-muted);">આ ધોરણની પાઠ્યપુસ્તકો (PDF / Portal)</div>
+          <div class="flex flex-col gap-1.5">
+            ${tbs.map(tb => `
+              <a href="${esc(tb.url)}" target="_blank" rel="noopener" class="rounded-xl px-3 py-2 border flex items-center justify-between gap-2 text-xs font-bold" style="background:var(--ui-surface);border-color:var(--ui-border);color:var(--ui-ink);text-decoration:none;">
+                <span class="truncate">📘 ${esc(tb.title)}</span>
+                <span class="mini-pill shrink-0">${esc(tb.size || tb.source)} ↗</span>
+              </a>`).join('')}
+          </div>` : '';
+      }
     }
 
     function renderViewState() {

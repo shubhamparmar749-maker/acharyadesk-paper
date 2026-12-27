@@ -1,0 +1,231 @@
+{
+  "id": "std9_10",
+  "version": "2.0.0",
+  "updatedAt": "2026-12-27",
+  "title": "ધોરણ 9–10 (માધ્યમિક / SSC)",
+  "shortTitle": "Std 9–10",
+  "stdLabel": "ધોરણ 9–10",
+  "driveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
+  "driveFolderUrl": "https://gujarattextbooks.in/standard/std9",
+  "textbooks": [
+    {
+      "title": "GSEB Std 9 Textbooks PDF",
+      "size": "PDF",
+      "source": "GujaratTextbooks",
+      "url": "https://gujarattextbooks.in/standard/std9"
+    },
+    {
+      "title": "GSEB Official Website",
+      "size": "Portal",
+      "source": "GSEB",
+      "url": "https://www.gseb.org/"
+    },
+    {
+      "title": "GSSTB Std 9–10 Books",
+      "size": "Official",
+      "source": "GSSTB",
+      "url": "https://gsbstb.online/"
+    },
+    {
+      "title": "GCERT Std 9–10 Gujarati",
+      "size": "Portal",
+      "source": "DICS / GCERT",
+      "url": "https://dics.co/gcert.php"
+    }
+  ],
+  "subjects": [
+    {
+      "id": "science",
+      "name": "વિજ્ઞાન",
+      "shortName": "Science",
+      "driveFolderUrl": "https://dics.co/gcert.php",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "રાસાયણિક પ્રક્રિયાઓ અને સમીકરણો"
+        },
+        {
+          "num": 10,
+          "name": "પ્રકાશ : પરાવર્તન અને વક્રીભવન"
+        }
+      ]
+    },
+    {
+      "id": "maths",
+      "name": "ગણિત",
+      "shortName": "Maths",
+      "driveFolderUrl": "https://gsbstb.online/",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "વાસ્તવિક સંખ્યાઓ"
+        },
+        {
+          "num": 4,
+          "name": "દ્વિઘાત સમીકરણ"
+        },
+        {
+          "num": 8,
+          "name": "ત્રિકોણમિતિનો પરિચય"
+        }
+      ]
+    },
+    {
+      "id": "ss",
+      "name": "સામાજિક વિજ્ઞાન",
+      "shortName": "Social Sci",
+      "driveFolderUrl": "https://dics.co/gcert.php",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "ભારતનો વારસો"
+        }
+      ]
+    },
+    {
+      "id": "english",
+      "name": "અંગ્રેજી",
+      "shortName": "English",
+      "driveFolderUrl": "https://gsbstb.online/",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "Against the Odds"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "p10s_m1",
+      "subject": "science",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "Fe[[sub|2]]O[[sub|3]] + 2Al → Al[[sub|2]]O[[sub|3]] + 2Fe એ કયા પ્રકારની પ્રક્રિયા છે?",
+      "opts": [
+        "(A) સંયોગીકરણ",
+        "(B) દ્વિવિસ્થાપન",
+        "(C) વિસ્થાપન",
+        "(D) વિઘટન"
+      ],
+      "ans": "(C) વિસ્થાપન",
+      "exp": "Al વધુ સક્રિય હોવાથી Fe નું વિસ્થાપન કરે છે."
+    },
+    {
+      "id": "p10s_f1",
+      "subject": "science",
+      "ch": 1,
+      "cat": "fib",
+      "defaultMarks": 1,
+      "q": "શ્વસન એ __________ પ્રક્રિયા છે.",
+      "ans": "ઉષ્માક્ષેપક",
+      "exp": "શ્વસન દરમિયાન ઊર્જા મુક્ત થાય છે."
+    },
+    {
+      "id": "p10s_t1",
+      "subject": "science",
+      "ch": 10,
+      "cat": "tf",
+      "defaultMarks": 1,
+      "q": "લેન્સના પાવરનો SI એકમ ડાયોપ્ટર (D) છે.",
+      "ans": "ખરું",
+      "exp": "P = [[f|1|f (m)]], એકમ D."
+    },
+    {
+      "id": "p10s_th1",
+      "subject": "science",
+      "ch": 10,
+      "cat": "theory",
+      "defaultMarks": 2,
+      "q": "પ્રકાશના પરાવર્તનના બંને નિયમો લખો.",
+      "ans": "(1) આપાતકોણ (i) અને પરાવર્તનકોણ (r) હંમેશા સમાન હોય છે (∠i = ∠r). (2) આપાતકિરણ, પરાવર્તિત કિરણ અને લંબ એક જ સમતલમાં હોય છે."
+    },
+    {
+      "id": "p10s_s1",
+      "subject": "science",
+      "ch": 10,
+      "cat": "sum",
+      "defaultMarks": 2,
+      "q": "એક ગોલીય અરીસાની વક્રતાત્રિજ્યા R = 20 cm હોય, તો તેની કેન્દ્રલંબાઈ (f) શોધો.",
+      "ans": "f = [[f|R|2]] = [[f|20|2]] = 10 cm."
+    },
+    {
+      "id": "p10m_m1",
+      "subject": "maths",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "√2 એ કેવી સંખ્યા છે?",
+      "opts": [
+        "(A) પ્રાકૃતિક",
+        "(B) પૂર્ણાંક",
+        "(C) સંમેય",
+        "(D) અસંમેય"
+      ],
+      "ans": "(D) અસંમેય",
+      "exp": "√2 ને [[f|p|q]] સ્વરૂપમાં લખી શકાતી નથી."
+    },
+    {
+      "id": "p10m_f1",
+      "subject": "maths",
+      "ch": 4,
+      "cat": "fib",
+      "defaultMarks": 1,
+      "q": "દ્વિઘાત સમીકરણ ax[[sup|2]] + bx + c = 0 નો વિવેચક D = __________ છે.",
+      "ans": "b[[sup|2]] − 4ac",
+      "exp": "D > 0 ⇒ બે ભિન્ન વાસ્તવિક બીજ."
+    },
+    {
+      "id": "p10m_s1",
+      "subject": "maths",
+      "ch": 4,
+      "cat": "sum",
+      "defaultMarks": 3,
+      "q": "x[[sup|2]] − 5x + 6 = 0 ના બીજ અવયવીકરણની રીતથી શોધો.",
+      "ans": "x[[sup|2]] − 3x − 2x + 6 = 0 ⇒ x(x − 3) − 2(x − 3) = 0 ⇒ (x − 3)(x − 2) = 0 ⇒ x = 3 અથવા x = 2."
+    },
+    {
+      "id": "p10m_m2",
+      "subject": "maths",
+      "ch": 8,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "sin 30° નું મૂલ્ય કેટલું થાય?",
+      "opts": [
+        "(A) [[f|1|2]]",
+        "(B) [[f|[[rt|3]]|2]]",
+        "(C) 1",
+        "(D) 0"
+      ],
+      "ans": "(A) [[f|1|2]]",
+      "exp": "sin 30° = [[f|1|2]], cos 60° = [[f|1|2]]."
+    },
+    {
+      "id": "p10ss_m1",
+      "subject": "ss",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "ભારતના પ્રાચીન ગ્રંથ વિષ્ણુ પુરાણમાં ભારત માટે કયો શબ્દ વપરાયો છે?",
+      "opts": [
+        "(A) ભારતવર્ષ",
+        "(B) હિન્દુસ્તાન",
+        "(C) ઇન્ડિયા",
+        "(D) આર્યાવર્ત"
+      ],
+      "ans": "(A) ભારતવર્ષ",
+      "exp": "ઉત્તરમ યત્ સમુદ્રસ્ય... ભારતવર્ષ."
+    },
+    {
+      "id": "p10en_t1",
+      "subject": "english",
+      "ch": 1,
+      "cat": "tf",
+      "defaultMarks": 1,
+      "q": "The residents of Taj Nagar pooled money to build their own railway station.",
+      "ans": "ખરું",
+      "exp": "True — Taj Nagar villagers collected ₹21 lakh to build the station."
+    }
+  ]
+}

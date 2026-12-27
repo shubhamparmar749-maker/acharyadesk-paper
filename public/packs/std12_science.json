@@ -1,6 +1,6 @@
 {
   "id": "std12_science",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "updatedAt": "2026-12-27",
   "title": "ધોરણ 12 સાયન્સ",
   "shortTitle": "Std 12 Science",
@@ -378,6 +378,62 @@
       ],
       "ans": "(A) ઋગ્વેદ",
       "exp": "ઋગ્વેદના પ્રથમ મંડળનું પ્રથમ સૂક્ત."
+    }
+  ],
+  "textbooks": [
+    {
+      "title": "12-ભૌતિક વિજ્ઞાન (ભાગ 1)",
+      "size": "54.2 MB",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/file/d/1gKQRNl-Ia9VlVxK4czvkgihkKRAE9Y6T/view"
+    },
+    {
+      "title": "12-ભૌતિક વિજ્ઞાન (ભાગ 2)",
+      "size": "38.6 MB",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/file/d/195xUe9z0anMET1GSPcIMcaoUKJ3jY5VM/view"
+    },
+    {
+      "title": "12-રસાયણ વિજ્ઞાન (ભાગ 1)",
+      "size": "35.1 MB",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/file/d/1VHrvlDg41N7rlzZck556EPApnJNPSgLy/view"
+    },
+    {
+      "title": "12-રસાયણ વિજ્ઞાન (ભાગ 2)",
+      "size": "31.6 MB",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/file/d/1VLYXC3zeljh9Izlf9GQKZTsqa4T9QZMo/view"
+    },
+    {
+      "title": "12-ગણિત (ભાગ 1)",
+      "size": "31.9 MB",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/file/d/10vRpy_VkAveJhdXvaTPCVcnbR17sWkJQ/view"
+    },
+    {
+      "title": "12-ગણિત (ભાગ 2)",
+      "size": "31.5 MB",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/file/d/1Wl7cJiKEZhGcAu-fY9hg_oQPmS8BfDFr/view"
+    },
+    {
+      "title": "12-જીવવિજ્ઞાન",
+      "size": "58.9 MB",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/file/d/1mfthSkVGzR6CXxN6o2zqDvYcbMJwFxsQ/view"
+    },
+    {
+      "title": "12-કમ્પ્યૂટર",
+      "size": "78.0 MB",
+      "source": "Google Drive",
+      "url": "https://drive.google.com/file/d/1lFT3H6DBl5dgJ9EFyQqvkSmUp4WpFnIL/view"
+    },
+    {
+      "title": "GCERT Std 12 Official Textbooks",
+      "size": "Portal",
+      "source": "GSSTB / GCERT",
+      "url": "https://gsbstb.online/"
     }
   ]
 }
