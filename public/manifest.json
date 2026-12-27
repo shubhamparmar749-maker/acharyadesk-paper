@@ -4,28 +4,7 @@
   "updatedAt": "2026-12-27T14:22:00Z",
   "rootDriveFolderId": "",
   "rootDriveFolderUrl": "",
-  "officialPortals": [
-    {
-      "name": "GSSTB Official (Std 1–12)",
-      "url": "https://gsbstb.online/"
-    },
-    {
-      "name": "GSEB Official Board",
-      "url": "https://www.gseb.org/"
-    },
-    {
-      "name": "NCERT Official Textbooks",
-      "url": "https://ncert.nic.in/textbook.php"
-    },
-    {
-      "name": "GCERT Textbooks PDF",
-      "url": "https://www.rijadeja.com/gcert-textbooks/"
-    },
-    {
-      "name": "GujaratTextbooks (Std 1–12)",
-      "url": "https://gujarattextbooks.in/"
-    }
-  ],
+  "officialPortals": [],
   "extraDriveResources": [],
   "packs": [
     {
@@ -43,7 +22,7 @@
       ],
       "chaptersCount": 6,
       "questionsCount": 13,
-      "textbooksCount": 3,
+      "textbooksCount": 0,
       "sizeKB": 7,
       "dataUrl": "./packs/std1_4.json",
       "driveFolderId": "",
@@ -65,7 +44,7 @@
       ],
       "chaptersCount": 7,
       "questionsCount": 14,
-      "textbooksCount": 3,
+      "textbooksCount": 0,
       "sizeKB": 9,
       "dataUrl": "./packs/std5_8.json",
       "driveFolderId": "",
@@ -91,7 +70,7 @@
       ],
       "chaptersCount": 29,
       "questionsCount": 51,
-      "textbooksCount": 7,
+      "textbooksCount": 0,
       "sizeKB": 32,
       "dataUrl": "./packs/std9_10.json",
       "driveFolderId": "",
@@ -113,7 +92,7 @@
       ],
       "chaptersCount": 6,
       "questionsCount": 10,
-      "textbooksCount": 3,
+      "textbooksCount": 0,
       "sizeKB": 7,
       "dataUrl": "./packs/std11_12_commerce.json",
       "driveFolderId": "",
@@ -138,7 +117,7 @@
       ],
       "chaptersCount": 77,
       "questionsCount": 325,
-      "textbooksCount": 6,
+      "textbooksCount": 0,
       "sizeKB": 187,
       "dataUrl": "./packs/std11_science.json",
       "driveFolderId": "",
@@ -162,7 +141,7 @@
       ],
       "chaptersCount": 12,
       "questionsCount": 47,
-      "textbooksCount": 9,
+      "textbooksCount": 0,
       "sizeKB": 31,
       "dataUrl": "./packs/std12_science.json",
       "driveFolderId": "",
@@ -182,7 +161,7 @@
       ],
       "chaptersCount": 3,
       "questionsCount": 8,
-      "textbooksCount": 4,
+      "textbooksCount": 0,
       "sizeKB": 7,
       "dataUrl": "./packs/gujcet_neet.json",
       "driveFolderId": "",

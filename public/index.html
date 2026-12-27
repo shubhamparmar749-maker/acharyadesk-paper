@@ -5,6 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>આચાર્ય ડેસ્ક પેપર — ઓફલાઇન A4 પેપર જનરેટર</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E1B4B'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet" crossorigin="anonymous" />
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
     :root {
@@ -556,34 +559,101 @@
 
     input[type="range"].ui-slider { height: 34px; accent-color: var(--ui-primary); cursor: pointer; }
 
-    /* ===== UNIVERSAL VECTOR MATH & SCIENCE FORMULAS ===== */
+    /* ===== UNIVERSAL VECTOR MATH & SCIENCE FORMULAS (OVERLAP-PROOF FOR PDF & MOBILE) ===== */
     .frac {
-      display: inline-flex; flex-direction: column; align-items: stretch; justify-content: center;
-      vertical-align: middle; line-height: 1.12; margin: 0.08em 0.16em; font-size: 0.88em;
-      text-align: center; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums;
+      display: inline-block;
+      vertical-align: middle;
+      line-height: 1.15;
+      margin: 2px 3px;
+      font-size: 0.88em;
+      text-align: center;
+      white-space: nowrap;
+      font-variant-numeric: lining-nums tabular-nums;
     }
-    .frac > .num { display: block; padding: 0 0.26em 0.1em; border-bottom: 1px solid currentColor; text-align: center; }
-    .frac > .den { display: block; padding: 0.1em 0.26em 0; text-align: center; }
-    .sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; white-space: nowrap; margin: 0.05em 0.1em; }
-    .sqrt > .rad-svg { width: 0.58em; min-height: 1.08em; align-self: stretch; display: block; flex-shrink: 0; overflow: visible; }
-    .sqrt > .rad-body { display: inline-flex; align-items: center; border-top: 1px solid currentColor; padding: 0.1em 0.18em 0.02em 0.1em; line-height: 1.14; }
-    sup.m-sup { font-size: 0.72em; line-height: 0; vertical-align: 0.44em; font-weight: inherit; }
-    sub.m-sub { font-size: 0.72em; line-height: 0; vertical-align: -0.22em; font-weight: inherit; }
+    .frac > .num {
+      display: block;
+      padding: 0 3px 2px;
+      border-bottom: 1.1px solid currentColor;
+      text-align: center;
+      line-height: 1.18;
+    }
+    .frac > .den {
+      display: block;
+      padding: 2px 3px 0;
+      text-align: center;
+      line-height: 1.18;
+    }
+    .sqrt {
+      display: inline-table;
+      vertical-align: middle;
+      border-collapse: collapse;
+      white-space: nowrap;
+      margin: 2px 3px;
+    }
+    .sqrt > .rad-svg {
+      display: table-cell;
+      width: 0.62em;
+      height: 1.15em;
+      vertical-align: middle;
+      overflow: visible;
+    }
+    .sqrt > .rad-body {
+      display: table-cell;
+      vertical-align: middle;
+      border-top: 1.1px solid currentColor;
+      padding: 2px 3px 0 2px;
+      line-height: 1.25;
+    }
+    sup.m-sup {
+      font-size: 0.72em;
+      line-height: 1;
+      vertical-align: super;
+      position: static;
+      font-weight: inherit;
+    }
+    sub.m-sub {
+      font-size: 0.72em;
+      line-height: 1;
+      vertical-align: sub;
+      position: static;
+      font-weight: inherit;
+    }
     .m-vec {
-      display: inline-flex; flex-direction: column; align-items: center; vertical-align: baseline;
-      line-height: 1; margin: 0 0.04em;
+      display: inline-block;
+      position: relative;
+      padding-top: 0.56em;
+      line-height: 1.08;
+      vertical-align: baseline;
+      text-align: center;
+      margin: 0 1px;
     }
-    .m-vec > .v-arr { font-size: 0.56em; line-height: 0.55; margin-bottom: 0.06em; font-weight: 700; }
+    .m-vec > .v-arr {
+      position: absolute;
+      top: -0.02em;
+      left: 0;
+      right: 0;
+      font-size: 0.6em;
+      line-height: 1;
+      font-weight: 700;
+      text-align: center;
+    }
     .m-bar {
-      display: inline-block; border-top: 1.1px solid currentColor; line-height: 1.02;
-      padding-top: 0.04em; margin: 0 0.04em;
+      display: inline-block;
+      border-top: 1.15px solid currentColor;
+      line-height: 1.08;
+      padding-top: 1px;
+      margin: 0 1px;
+      vertical-align: baseline;
     }
     .m-lim {
-      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
-      vertical-align: middle; line-height: 1.0; margin: 0 0.16em;
+      display: inline-block;
+      text-align: center;
+      vertical-align: middle;
+      line-height: 1.1;
+      margin: 0 3px;
     }
-    .m-lim > .lim-op { font-style: normal; font-weight: 700; font-size: 0.94em; }
-    .m-lim > .lim-sub { font-size: 0.66em; line-height: 1.05; white-space: nowrap; }
+    .m-lim > .lim-op { display: block; font-style: normal; font-weight: 700; font-size: 0.94em; line-height: 1.1; }
+    .m-lim > .lim-sub { display: block; font-size: 0.68em; line-height: 1.12; white-space: nowrap; }
     .m-sym { font-family: 'Noto Sans Gujarati', 'STIX Two Math', 'Cambria Math', 'DejaVu Sans', sans-serif; }
 
     /* ===== PHYSICAL A4 PRINT SHEETS ===== */
@@ -602,7 +672,7 @@
     .a4-scale-box { position: relative; flex-shrink: 0; }
     .a4-sheet {
       width: 210mm; min-height: 297mm; transform-origin: top left;
-      background: #FFFFFF !important; color: #000000 !important;
+      background: #FFFFFF !important; color: #000000 !important; font-family: 'Noto Sans Gujarati', 'Kohinoor Gujarati', 'Nirmala UI', 'Shruti', 'DejaVu Sans', sans-serif;
       padding: 10mm 12mm 10mm; box-shadow: 0 4px 18px rgba(0,0,0,0.18);
       position: relative; display: flex; flex-direction: column;
     }
@@ -614,9 +684,9 @@
     }
     .a4-content { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; }
 
-    .density-compact .print-body { font-size: 9pt; line-height: 1.56; }
-    .density-standard .print-body { font-size: 9.8pt; line-height: 1.62; }
-    .density-large .print-body { font-size: 10.8pt; line-height: 1.7; }
+    .density-compact .print-body { font-size: 9pt; line-height: 1.76; }
+    .density-standard .print-body { font-size: 9.8pt; line-height: 1.84; }
+    .density-large .print-body { font-size: 10.8pt; line-height: 1.92; }
 
     .exam-header { border-bottom: 1.5pt solid #000000; padding-bottom: 4pt; margin-bottom: 7pt; }
     .exam-school { text-align: center; font-size: 14pt; font-weight: 800; line-height: 1.25; color: #000000; }
@@ -634,23 +704,23 @@
     }
     .sub-instr { font-size: 0.94em; font-weight: 700; margin: 5pt 0 3pt; padding-bottom: 1.5pt; border-bottom: 0.5pt dashed #666666; color: #000000; }
     .sec-marks { white-space: nowrap; font-weight: 700; }
-    .mcq-item { break-inside: avoid; margin-bottom: 5pt; }
-    .mcq-qtext { display: flex; justify-content: space-between; align-items: flex-start; gap: 8pt; margin-bottom: 2.5pt; line-height: 1.6; }
-    .mcq-opts { display: grid; column-gap: 6pt; row-gap: 3pt; padding-left: 12pt; align-items: center; }
+    .mcq-item { break-inside: avoid; margin-bottom: 7pt; }
+    .mcq-qtext { display: flex; justify-content: space-between; align-items: flex-start; gap: 8pt; margin-bottom: 3.5pt; line-height: 1.85; }
+    .mcq-opts { display: grid; column-gap: 8pt; row-gap: 4.5pt; padding-left: 14pt; align-items: center; }
     .mcq-opts.opts-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 4pt; }
     .mcq-opts.opts-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .mcq-opt { display: inline-flex; align-items: center; gap: 2.5pt; line-height: 1.4; word-break: break-word; }
-    .qa-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 8pt; margin-bottom: 5.5pt; break-inside: avoid; line-height: 1.72; }
+    .mcq-opt { display: block; line-height: 1.8; padding: 1.5pt 0; word-break: break-word; overflow-wrap: anywhere; }
+    .qa-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 8pt; margin-bottom: 7.5pt; break-inside: avoid; line-height: 1.9; }
 
     .ak-table { width: 100%; border-collapse: collapse; margin-top: 3pt; margin-bottom: 7pt; color: #000000; }
-    .ak-table th, .ak-table td { border: 0.6pt solid #000000; padding: 4.5pt 6.5pt; text-align: left; vertical-align: top; line-height: 1.72; }
+    .ak-table th, .ak-table td { border: 0.6pt solid #000000; padding: 5pt 6.5pt; text-align: left; vertical-align: top; line-height: 1.88; }
     .ak-table th { font-weight: 800; background: #F2F2F2; font-size: 8.8pt; vertical-align: middle; }
     .ak-table td.ak-no { width: 26pt; text-align: center; font-weight: 800; white-space: nowrap; }
     .ak-table td.ak-marks { width: 34pt; text-align: center; font-weight: 700; white-space: nowrap; }
     .ak-table td.ak-ans { font-weight: 700; }
-    .ak-exp { font-weight: 400; font-size: 0.93em; margin-top: 2.5pt; color: #1F2937; line-height: 1.8; }
+    .ak-exp { font-weight: 400; font-size: 0.93em; margin-top: 3pt; color: #1F2937; line-height: 1.9; }
     .ak-compact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0.6pt solid #000000; border-left: 0.6pt solid #000000; margin-top: 3pt; margin-bottom: 6pt; }
-    .ak-compact-cell { border-right: 0.6pt solid #000000; border-bottom: 0.6pt solid #000000; padding: 4pt 6pt; display: flex; align-items: center; gap: 4pt; line-height: 1.5; color: #000000; }
+    .ak-compact-cell { border-right: 0.6pt solid #000000; border-bottom: 0.6pt solid #000000; padding: 5pt 6pt; display: block; line-height: 1.78; color: #000000; }
     .exam-footer { margin-top: auto; padding-top: 4pt; border-top: 0.6pt solid #000000; display: flex; justify-content: space-between; font-size: 8pt; color: #222222; }
 
     @page { size: A4 portrait; margin: 0; }
@@ -850,7 +920,6 @@
             </div>
             <div id="syncStatusMsg" class="hidden text-xs font-bold rounded-xl px-3 py-2 border" style="background: var(--ui-primary-soft); color: var(--ui-primary-soft-ink); border-color: var(--ui-primary);"></div>
             <div id="packCardsBody" class="pack-scroll-list"></div>
-            <div id="extraDriveLinks" class="pt-2 border-t space-y-1.5" style="border-color: var(--ui-border);"></div>
           </div>
 
           <!-- VIEW 2: DOWNLOADED STANDARD -> SCROLLABLE SUBJECT CHIPS -> LINE-BY-LINE CHAPTERS -->
@@ -865,7 +934,6 @@
                   <div id="activePackTitle" class="text-sm font-extrabold truncate" style="color: var(--ui-primary-soft-ink);"></div>
                   <div id="activePackSub" class="text-[11px] font-semibold" style="color: var(--ui-muted);"></div>
                 </div>
-                <a id="activeSubDriveLink" href="#" target="_blank" rel="noopener" class="ch-back-btn" style="text-decoration:none;">Drive ↗</a>
               </div>
 
               <!-- Horizontally Scrollable Subject Chips -->
@@ -886,9 +954,6 @@
               </div>
               <div id="chapterListBody" class="ch-list"></div>
             </div>
-
-            <!-- Per-Standard Textbooks & PDFs -->
-            <div id="packTextbooksBox" class="pt-2 border-t space-y-1.5" style="border-color: var(--ui-border);"></div>
           </div>
 
           <!-- VIEW 3: OPENED CHAPTER (STICKY BACK & CHAPTER TAB + SCROLLABLE QUESTIONS) -->
@@ -1058,12 +1123,12 @@
             </div>
           </div>
 
-          <!-- Online Content Update Source (Optional Admin Config) -->
-          <div class="rounded-xl p-2.5 space-y-2 border" style="background:var(--ui-subtle);border-color:var(--ui-border);">
-            <div class="text-xs font-extrabold">ઓનલાઇન અપડેટ લિંક (manifest.json)</div>
-            <input id="inManifestUrl" type="url" value="./manifest.json" placeholder="./manifest.json અથવા HTTPS URL" class="ui-field" style="font-size:13px;" />
+          <!-- Online Content Update Source (Hidden from teachers so zero links appear in app) -->
+          <div class="hidden rounded-xl p-2.5 space-y-2 border" style="background:var(--ui-subtle);border-color:var(--ui-border);">
+            <div class="text-xs font-extrabold">ઓનલાઇન અપડેટ</div>
+            <input id="inManifestUrl" type="url" value="./manifest.json" class="ui-field" style="font-size:13px;" />
             <div class="flex gap-2">
-              <button id="saveManifestBtn" type="button" class="ui-btn ui-btn-subtle flex-1" style="min-height:40px;font-size:12px;">લિંક સેવ કરી અપડેટ તપાસો</button>
+              <button id="saveManifestBtn" type="button" class="ui-btn ui-btn-subtle flex-1" style="min-height:40px;font-size:12px;">અપડેટ તપાસો</button>
             </div>
           </div>
         </div>
@@ -1668,6 +1733,8 @@
       st.activeSubjectId = p.subjects[0].id;
       st.chNum = p.subjects[0].chapters[0]?.num || 1;
       st.view = 'chapters';
+      p._lastUsed = Date.now();
+      try { idbPut(STORE_PACKS, p).catch(() => {}); } catch (_) {}
       renderViewState();
       renderSectionStrip();
       renderSecEditors();
@@ -1678,7 +1745,19 @@
     // ==================== UI RENDERERS ====================
     function renderPackCards() {
       const manifestPacks = (st.manifest && st.manifest.packs) ? st.manifest.packs : [];
-      const allIds = new Set([...manifestPacks.map(p => p.id), ...Object.keys(st.localPacks)]);
+      const allIds = [...new Set([...manifestPacks.map(p => p.id), ...Object.keys(st.localPacks)])];
+      // Downloaded standards ALWAYS appear FIRST (most recently opened/downloaded on very top!)
+      allIds.sort((a, b) => {
+        const da = !!st.localPacks[a];
+        const db = !!st.localPacks[b];
+        if (da !== db) return da ? -1 : 1;
+        if (da && db) {
+          const ta = st.localPacks[a]._lastUsed || 0;
+          const tb = st.localPacks[b]._lastUsed || 0;
+          if (ta !== tb) return tb - ta;
+        }
+        return 0;
+      });
       const cards = [];
 
       allIds.forEach(id => {
@@ -1693,7 +1772,6 @@
         const qCount = mp ? mp.questionsCount : lp.questions.length;
         const chCount = mp ? mp.chaptersCount : lp.subjects.reduce((a, s) => a + s.chapters.length, 0);
         const sizeKB = mp ? mp.sizeKB : 0;
-        const driveUrl = (mp && mp.driveFolderUrl) || (lp && lp.driveFolderUrl) || '#';
 
         let statusBadge = `<span class="mini-pill">ડાઉનલોડ બાકી</span>`;
         if (hasUpdate) statusBadge = `<span class="mini-pill warn">અપડેટ v${esc(mp.version)}</span>`;
@@ -1727,25 +1805,11 @@
                     <span>ડાઉનલોડ કરી ખોલો</span>
                   </button>
                 `}
-                <a href="${esc(driveUrl)}" target="_blank" rel="noopener" class="ui-btn ui-btn-subtle" style="min-height:42px;padding:0 10px;font-size:12px;text-decoration:none;">Drive ↗</a>
               </div>`}
           </div>`);
       });
 
       $('packCardsBody').innerHTML = cards.join('') || `<div class="pack-card text-center text-xs font-bold" style="color:var(--ui-muted);">ડેટા પેક લોડ થઈ રહ્યા છે...</div>`;
-
-      // Official Textbook Portals + Extra Drive resource folders
-      const portals = (st.manifest && st.manifest.officialPortals) || [];
-      const extras = (st.manifest && st.manifest.extraDriveResources) || [];
-      $('extraDriveLinks').innerHTML = (portals.length ? `
-        <div class="text-[11px] font-extrabold" style="color: var(--ui-muted);">સત્તાવાર પાઠ્યપુસ્તક પોર્ટલ (Std 1–12)</div>
-        <div class="flex flex-wrap gap-1.5 mb-2">
-          ${portals.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener" class="mini-pill ok" style="text-decoration:none;padding:4px 9px;">${esc(r.name)} ↗</a>`).join('')}
-        </div>` : '') + (extras.length ? `
-        <div class="text-[11px] font-extrabold" style="color: var(--ui-muted);">વધારાના Google Drive ફોલ્ડર્સ</div>
-        <div class="flex flex-wrap gap-1.5">
-          ${extras.map(r => `<a href="${esc(r.url)}" target="_blank" rel="noopener" class="mini-pill" style="text-decoration:none;padding:4px 9px;">${esc(r.name)} ↗</a>`).join('')}
-        </div>` : '');
 
       $('packCardsBody').querySelectorAll('[data-dl-pack]').forEach(btn => {
         btn.addEventListener('click', () => {
@@ -1784,16 +1848,6 @@
       if (!p || !sub) return;
       $('activePackTitle').textContent = p.title;
       $('activePackSub').textContent = `ઓફલાઇન v${p.version} • ${p.subjects.length} વિષય`;
-      const subDriveUrl = sub.driveFolderUrl || p.driveFolderUrl || '';
-      const dlEl = $('activeSubDriveLink');
-      if (subDriveUrl && subDriveUrl !== '#') {
-        dlEl.href = subDriveUrl;
-        dlEl.classList.remove('hidden');
-      } else {
-        dlEl.href = '#';
-        dlEl.classList.add('hidden');
-      }
-
       $('subjectChipStrip').innerHTML = p.subjects.map(s =>
         `<button type="button" data-pick-sub="${esc(s.id)}" class="subj-chip ${s.id === sub.id ? 'active' : ''}">${esc(s.name)}</button>`
       ).join('');
@@ -1843,19 +1897,6 @@
         });
       });
 
-      const tbBox = $('packTextbooksBox');
-      if (tbBox) {
-        const tbs = p.textbooks || [];
-        tbBox.innerHTML = tbs.length ? `
-          <div class="text-[11px] font-extrabold" style="color: var(--ui-muted);">આ ધોરણની પાઠ્યપુસ્તકો (PDF / Portal)</div>
-          <div class="flex flex-col gap-1.5">
-            ${tbs.map(tb => `
-              <a href="${esc(tb.url)}" target="_blank" rel="noopener" class="rounded-xl px-3 py-2 border flex items-center justify-between gap-2 text-xs font-bold" style="background:var(--ui-surface);border-color:var(--ui-border);color:var(--ui-ink);text-decoration:none;">
-                <span class="truncate">📘 ${esc(tb.title)}</span>
-                <span class="mini-pill shrink-0">${esc(tb.size || tb.source)} ↗</span>
-              </a>`).join('')}
-          </div>` : '';
-      }
     }
 
     function renderViewState() {
@@ -2330,32 +2371,102 @@
     });
 
     async function renderSheetToCanvas(sheetEl) {
+      // Preserve exact density class (compact / standard / large) so PDF matches A4 preview 1:1!
+      const densityClass = ['density-compact', 'density-standard', 'density-large'].find(c => $('printContainer').classList.contains(c)) || 'density-compact';
+
       const wrap = document.createElement('div');
-      wrap.style.cssText = 'position:fixed;left:-10000px;top:0;width:794px;background:#ffffff;z-index:-1;';
+      wrap.className = densityClass;
+      wrap.style.cssText = 'position:fixed;left:0;top:0;width:794px;background:#ffffff;color:#000000;z-index:-9999;pointer-events:none;overflow:visible;';
+
       const clone = sheetEl.cloneNode(true);
-      clone.style.transform = 'none';
-      clone.style.margin = '0';
-      clone.style.boxShadow = 'none';
-      clone.style.width = '794px';
-      clone.style.minHeight = '1123px';
-      clone.style.background = '#ffffff';
-      clone.style.color = '#000000';
+      clone.removeAttribute('id');
+      clone.style.cssText = 'transform:none !important;margin:0 !important;box-shadow:none !important;width:794px !important;min-height:1123px !important;background:#ffffff !important;color:#000000 !important;position:relative !important;overflow:visible !important;font-family:"Noto Sans Gujarati","Kohinoor Gujarati","Nirmala UI","Shruti","DejaVu Sans",sans-serif !important;';
       wrap.appendChild(clone);
       document.body.appendChild(wrap);
+
       try {
-        await new Promise(r => setTimeout(r, 40));
-        const canvas = await window.html2canvas(clone, {
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (_) {}
+        }
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+        const realW = 794;
+        const realH = Math.max(1123, Math.ceil(clone.scrollHeight));
+
+        // Primary: html-to-image (uses native browser HarfBuzz shaping => PERFECT Gujarati conjuncts & stacked fractions!)
+        if (window.htmlToImage && typeof window.htmlToImage.toCanvas === 'function') {
+          try {
+            const c = await window.htmlToImage.toCanvas(clone, {
+              width: realW,
+              height: realH,
+              pixelRatio: 2,
+              backgroundColor: '#ffffff',
+              skipFonts: true,
+              cacheBust: false,
+              style: {
+                transform: 'none',
+                margin: '0',
+                boxShadow: 'none',
+                width: realW + 'px',
+                minHeight: '1123px',
+                background: '#ffffff',
+                color: '#000000'
+              }
+            });
+            if (c && c.width > 0 && c.height > 0) return c;
+          } catch (htiErr) {
+            console.warn('html-to-image fallback to html2canvas:', htiErr);
+          }
+        }
+
+        // Fallback: html2canvas with scrollX/scrollY reset to 0 so pages NEVER shift or clip
+        if (typeof window.html2canvas === 'undefined') {
+          await loadExtScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+        }
+        return await window.html2canvas(clone, {
           scale: 2,
           useCORS: true,
           backgroundColor: '#ffffff',
-          width: 794,
-          windowWidth: 794,
+          width: realW,
+          height: realH,
+          windowWidth: realW,
+          windowHeight: realH,
+          scrollX: 0,
+          scrollY: 0,
+          x: 0,
+          y: 0,
           logging: false
         });
-        return canvas;
       } finally {
         document.body.removeChild(wrap);
       }
+    }
+
+    function addCanvasPagesToPdf(pdf, canvas, isFirstSheet) {
+      const pageWidthMm = 210;
+      const pageHeightMm = 297;
+      const pageHeightPx = Math.floor(canvas.width * (pageHeightMm / pageWidthMm));
+      let yOffset = 0;
+      let pageIndex = 0;
+
+      while (yOffset < canvas.height) {
+        if (!isFirstSheet || pageIndex > 0) {
+          pdf.addPage('a4', 'p');
+        }
+        const sliceH = Math.min(pageHeightPx, canvas.height - yOffset);
+        const sliceCanvas = document.createElement('canvas');
+        sliceCanvas.width = canvas.width;
+        sliceCanvas.height = pageHeightPx;
+        const ctx = sliceCanvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
+        ctx.drawImage(canvas, 0, yOffset, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
+        const imgData = sliceCanvas.toDataURL('image/png');
+        pdf.addImage(imgData, 'PNG', 0, 0, pageWidthMm, pageHeightMm, undefined, 'FAST');
+        yOffset += pageHeightPx;
+        pageIndex++;
+      }
+      return pageIndex;
     }
 
     async function generateDirectPdf() {
@@ -2368,8 +2479,10 @@
       pdfBusy = true;
       showPdfToast('PDF બની રહી છે... કૃપા કરીને થોભો', null, false, 0);
       try {
-        if (typeof window.html2canvas === 'undefined') {
-          await loadExtScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+        if (typeof window.htmlToImage === 'undefined') {
+          try {
+            await loadExtScript('https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js');
+          } catch (_) {}
         }
         if (typeof window.jspdf === 'undefined' || !window.jspdf.jsPDF) {
           await loadExtScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
@@ -2380,15 +2493,13 @@
         const s1 = $('sheet1');
         const s2 = $('sheet2');
 
+        let totalPages = 0;
         const c1 = await renderSheetToCanvas(s1);
-        const img1 = c1.toDataURL('image/jpeg', 0.92);
-        pdf.addImage(img1, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+        totalPages += addCanvasPagesToPdf(pdf, c1, true);
 
         if (s2) {
-          pdf.addPage('a4', 'p');
           const c2 = await renderSheetToCanvas(s2);
-          const img2 = c2.toDataURL('image/jpeg', 0.92);
-          pdf.addImage(img2, 'JPEG', 0, 0, 210, 297, undefined, 'FAST');
+          totalPages += addCanvasPagesToPdf(pdf, c2, false);
         }
 
         const pack = activePack();
@@ -2413,6 +2524,7 @@
           chapters: chNums.join(', ') || '—',
           qCount: selQs.length,
           totalMarks,
+          pages: totalPages,
           createdAt: new Date().toISOString()
         });
 
@@ -2428,7 +2540,6 @@
           }
         }
         if (!shared) {
-          // Direct download as .pdf (never window.print)
           const a = document.createElement('a');
           a.href = lastPdfBlobUrl;
           a.download = fileName;
@@ -2437,7 +2548,7 @@
           document.body.removeChild(a);
         }
 
-        showPdfToast(`PDF તૈયાર છે: ${selQs.length} પ્રશ્નો (${totalMarks} ગુણ)`, lastPdfBlobUrl, true, 12000);
+        showPdfToast(`PDF તૈયાર: ${totalPages} પેજ • ${selQs.length} પ્રશ્નો (${totalMarks} ગુણ)`, lastPdfBlobUrl, true, 12000);
       } catch (err) {
         console.error('Direct PDF error:', err);
         showPdfToast('PDF બનાવવામાં ભૂલ આવી (ઇન્ટરનેટ ચકાસો).', null, true, 6000);
