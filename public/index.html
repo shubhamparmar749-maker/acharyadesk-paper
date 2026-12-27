@@ -1399,7 +1399,7 @@
     const MOON_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
     const RAD_SVG = '<svg class="rad-svg" viewBox="0 0 12 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 18.5 L3.2 18.5 L6.2 30.5 L11.8 0.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-    const CHEM_RX = /\b(H2SO4|HNO3|CaCO3|KMnO4|Na2O2|CuSO4|Cr2O7|Fe2O3|Al2O3|H2O2|C6H6|C2H6|H2O|CO2|CH4|NH3|NO2|BF3|SO4|SO3|SO2|CO3|PO4|MnO4|OF2|O2|O3|N2|H2|Cl2|Br2|I2|F2)\b/g;
+    const CHEM_RX = /(?<![A-Za-z])(H2SO4|HNO3|CaCO3|KMnO4|Na2SO4|Na2O2|CuSO4|Cr2O7|Fe2O3|Al2O3|H2O2|C6H6|C2H6|H2O|CO2|CH4|NH3|NO2|BF3|SO4|SO3|SO2|CO3|PO4|MnO4|OF2|O2|O3|N2|H2|Cl2|Br2|I2|F2)(?![A-Za-z0-9])/g;
 
     function normalizeMathTokens(s) {
       // Normalize combining vector arrows (U+20D7) and combining macrons (U+0304) into safe tokens
@@ -1413,6 +1413,7 @@
       // Convert operator pairs (avoid breaking HTML entities like &lt;=)
       s = s.replace(/(^|[\s\dA-Za-z)\]])&lt;=(?=[\s\dA-Za-z(\-\[])/g, '$1≤')
            .replace(/(^|[\s\dA-Za-z)\]])&gt;=(?=[\s\dA-Za-z(\-\[])/g, '$1≥')
+           .replace(/-&gt;/g, '→')
            .replace(/!=/g, '≠')
            .replace(/\+\-/g, '±');
 
