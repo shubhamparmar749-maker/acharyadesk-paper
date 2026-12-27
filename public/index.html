@@ -175,8 +175,8 @@
     }
     @media (min-width: 1080px) {
       .app-shell {
-        grid-template-columns: minmax(400px, 455px) minmax(0, 1fr);
-        gap: 0; padding: 0;
+        grid-template-columns: minmax(380px, 430px) minmax(0, 1fr);
+        gap: 0; padding: 0; max-width: 100%;
         min-height: calc(100vh - var(--hdr-h, 66px));
         align-items: start;
       }
@@ -188,9 +188,10 @@
         height: calc(100dvh - var(--hdr-h, 66px));
         border-radius: 0; border-top: none; border-left: none; border-bottom: none;
         border-right: 1px solid var(--ui-border);
+        min-width: 0;
       }
-      .control-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 18px; }
-      .preview-pane { padding: 16px 20px 32px; min-height: calc(100vh - var(--hdr-h, 66px)); }
+      .control-scroll { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding-bottom: 18px; min-width: 0; }
+      .preview-pane { padding: 14px 16px 32px; min-height: calc(100vh - var(--hdr-h, 66px)); min-width: 0; overflow-x: hidden; }
     }
     @media (min-width: 1680px) {
       .sheets-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
