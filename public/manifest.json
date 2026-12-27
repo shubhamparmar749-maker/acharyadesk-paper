@@ -1,7 +1,7 @@
 {
   "app": "AcharyaDesk Paper App",
-  "manifestVersion": "3.0.0",
-  "updatedAt": "2026-12-27T14:15:00Z",
+  "manifestVersion": "3.1.0",
+  "updatedAt": "2026-12-27T14:22:00Z",
   "rootDriveFolderId": "",
   "rootDriveFolderUrl": "",
   "officialPortals": [
@@ -121,7 +121,7 @@
     },
     {
       "id": "std11_science",
-      "version": "3.0.0",
+      "version": "3.1.0",
       "updatedAt": "2026-12-27",
       "title": "ધોરણ 11 સાયન્સ",
       "shortTitle": "Std 11 Science",
@@ -137,9 +137,9 @@
         "સંસ્કૃત"
       ],
       "chaptersCount": 77,
-      "questionsCount": 263,
+      "questionsCount": 325,
       "textbooksCount": 6,
-      "sizeKB": 149,
+      "sizeKB": 187,
       "dataUrl": "./packs/std11_science.json",
       "driveFolderId": "",
       "driveFolderUrl": ""

@@ -89,7 +89,7 @@
     .app-header {
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 35;
       width: 100%;
       background: var(--ui-surface);
       border-bottom: 1px solid var(--ui-border);
@@ -232,7 +232,18 @@
       color: var(--ui-ink); cursor: pointer;
     }
 
-    .step-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 1px solid var(--ui-border); flex-shrink: 0; }
+    .step-tabs {
+      position: sticky;
+      top: var(--hdr-h, 108px);
+      z-index: 28;
+      background: var(--ui-surface);
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-bottom: 1px solid var(--ui-border); flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+    @media (min-width: 1080px) {
+      .step-tabs { position: static; box-shadow: none; }
+    }
     .tab-btn {
       min-height: 48px; padding: 4px 6px; border: none;
       display: flex; align-items: center; justify-content: center; gap: 5px;
@@ -279,11 +290,11 @@
       .pack-scroll-list { max-height: none; overflow-y: visible; }
     }
 
-    /* Sticky Pinned Navigation Bar (Back + Chapter Tab stays ALWAYS visible while scrolling MCQs!) */
+    /* Sticky Pinned Navigation Bar (Back + Subject / Chapter Tab stays ALWAYS visible while scrolling!) */
     .sticky-subnav {
       position: sticky;
-      top: var(--hdr-h, 108px);
-      z-index: 22;
+      top: calc(var(--hdr-h, 108px) + var(--tabs-h, 49px));
+      z-index: 24;
       background: var(--ui-surface);
       margin: -12px -12px 0;
       padding: 10px 12px 8px;
@@ -291,7 +302,7 @@
       display: flex;
       flex-direction: column;
       gap: 7px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
     }
     @media (min-width: 640px) {
       .sticky-subnav { margin: -16px -16px 0; padding: 12px 16px 9px; }
@@ -517,19 +528,35 @@
 
     input[type="range"].ui-slider { height: 34px; accent-color: var(--ui-primary); cursor: pointer; }
 
-    /* ===== VECTOR MATH FORMULAS ===== */
+    /* ===== UNIVERSAL VECTOR MATH & SCIENCE FORMULAS ===== */
     .frac {
       display: inline-flex; flex-direction: column; align-items: stretch; justify-content: center;
-      vertical-align: middle; line-height: 1.15; margin: 0.1em 0.18em; font-size: 0.88em;
-      text-align: center; white-space: nowrap;
+      vertical-align: middle; line-height: 1.12; margin: 0.08em 0.16em; font-size: 0.88em;
+      text-align: center; white-space: nowrap; font-variant-numeric: lining-nums tabular-nums;
     }
-    .frac > .num { display: block; padding: 0 0.28em 0.12em; border-bottom: 0.9pt solid currentColor; text-align: center; }
-    .frac > .den { display: block; padding: 0.12em 0.28em 0; text-align: center; }
-    .sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; white-space: nowrap; margin: 0.06em 0.12em; }
-    .sqrt > .rad-svg { width: 0.62em; min-height: 1.1em; align-self: stretch; display: block; flex-shrink: 0; overflow: visible; }
-    .sqrt > .rad-body { display: inline-flex; align-items: center; border-top: 0.9pt solid currentColor; padding: 0.12em 0.2em 0.04em 0.12em; line-height: 1.15; }
-    sup.m-sup { font-size: 0.72em; line-height: 0; vertical-align: 0.42em; font-weight: inherit; }
+    .frac > .num { display: block; padding: 0 0.26em 0.1em; border-bottom: 1px solid currentColor; text-align: center; }
+    .frac > .den { display: block; padding: 0.1em 0.26em 0; text-align: center; }
+    .sqrt { display: inline-flex; align-items: stretch; vertical-align: middle; white-space: nowrap; margin: 0.05em 0.1em; }
+    .sqrt > .rad-svg { width: 0.58em; min-height: 1.08em; align-self: stretch; display: block; flex-shrink: 0; overflow: visible; }
+    .sqrt > .rad-body { display: inline-flex; align-items: center; border-top: 1px solid currentColor; padding: 0.1em 0.18em 0.02em 0.1em; line-height: 1.14; }
+    sup.m-sup { font-size: 0.72em; line-height: 0; vertical-align: 0.44em; font-weight: inherit; }
     sub.m-sub { font-size: 0.72em; line-height: 0; vertical-align: -0.22em; font-weight: inherit; }
+    .m-vec {
+      display: inline-flex; flex-direction: column; align-items: center; vertical-align: baseline;
+      line-height: 1; margin: 0 0.04em;
+    }
+    .m-vec > .v-arr { font-size: 0.56em; line-height: 0.55; margin-bottom: 0.06em; font-weight: 700; }
+    .m-bar {
+      display: inline-block; border-top: 1.1px solid currentColor; line-height: 1.02;
+      padding-top: 0.04em; margin: 0 0.04em;
+    }
+    .m-lim {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      vertical-align: middle; line-height: 1.0; margin: 0 0.16em;
+    }
+    .m-lim > .lim-op { font-style: normal; font-weight: 700; font-size: 0.94em; }
+    .m-lim > .lim-sub { font-size: 0.66em; line-height: 1.05; white-space: nowrap; }
+    .m-sym { font-family: 'Noto Sans Gujarati', 'STIX Two Math', 'Cambria Math', 'DejaVu Sans', sans-serif; }
 
     /* ===== PHYSICAL A4 PRINT SHEETS ===== */
     .sheet-caption {
@@ -762,7 +789,7 @@
   <div class="app-shell">
     <!-- LEFT PANE / TOP PANEL -->
     <aside class="no-print control-pane shadow-sm">
-      <div class="step-tabs">
+      <div id="appStepTabs" class="step-tabs">
         <button data-tab="qs" type="button" class="tab-btn">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span>1. પ્રશ્નો</span>
@@ -1372,11 +1399,83 @@
     const MOON_SVG = '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>';
     const RAD_SVG = '<svg class="rad-svg" viewBox="0 0 12 32" preserveAspectRatio="none" aria-hidden="true"><path d="M0.5 18.5 L3.2 18.5 L6.2 30.5 L11.8 0.9" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
-    function fmtMath(raw) {
-      let s = esc(raw);
+    const CHEM_RX = /\b(H2SO4|HNO3|CaCO3|KMnO4|Na2O2|CuSO4|Cr2O7|Fe2O3|Al2O3|H2O2|C6H6|C2H6|H2O|CO2|CH4|NH3|NO2|BF3|SO4|SO3|SO2|CO3|PO4|MnO4|OF2|O2|O3|N2|H2|Cl2|Br2|I2|F2)\b/g;
+
+    function normalizeMathTokens(s) {
+      // Normalize combining vector arrows (U+20D7) and combining macrons (U+0304) into safe tokens
+      s = s.replace(/([A-Za-zτΔωαβ])\u20D7/g, '[[vec|$1]]');
+      s = s.replace(/([A-Za-zτ])\u0304/g, '[[bar|$1]]');
+
+      // Normalize lim[[sub|...]] and lim_{...} into stacked limit token
+      s = s.replace(/\blim\[\[sub\|([^\]]+)\]\]/g, '[[lim|$1]]');
+      s = s.replace(/\blim_\{([^}]+)\}/g, '[[lim|$1]]');
+
+      // Convert operator pairs (avoid breaking HTML entities like &lt;=)
+      s = s.replace(/(^|[\s\dA-Za-z)\]])&lt;=(?=[\s\dA-Za-z(\-\[])/g, '$1≤')
+           .replace(/(^|[\s\dA-Za-z)\]])&gt;=(?=[\s\dA-Za-z(\-\[])/g, '$1≥')
+           .replace(/!=/g, '≠')
+           .replace(/\+\-/g, '±');
+
+      // Convert numeric fractions like 1/2, 3/5 (not units like m/s)
       s = s.replace(/(^|[\s(=+\-×÷,;:])(\d+)\/(\d+)(?=[\s)=+\-×÷,.;:]|$)/g, '$1[[f|$2|$3]]');
-      for (let pass = 0; pass < 6; pass++) {
+
+      // Convert sqrt(...) and √(...) into [[rt|...]] (supports one level of nested parens or tokens)
+      for (let i = 0; i < 3; i++) {
         const next = s
+          .replace(/(?:sqrt|√)\(((?:[^()]*|\([^()]*\))*)\)/g, '[[rt|$1]]')
+          .replace(/√(\d+|[a-zA-Zθπαβω])/g, '[[rt|$1]]');
+        if (next === s) break;
+        s = next;
+      }
+
+      // Convert ^{...} and _{...} braced scripts
+      for (let i = 0; i < 4; i++) {
+        const next = s
+          .replace(/\^\{([^{}]+)\}/g, '[[sup|$1]]')
+          .replace(/_\{([^{}]+)\}/g, '[[sub|$1]]');
+        if (next === s) break;
+        s = next;
+      }
+
+      // Convert unbraced chemical formulas, powers, and subscripts ONLY outside [[...]] tokens (bracket-depth aware)
+      const out = [];
+      let buf = '', depth = 0;
+      const flushText = () => {
+        if (!buf) return;
+        let seg = buf;
+        seg = seg.replace(CHEM_RX, match => match.replace(/(\d+)/g, '[[sub|$1]]'));
+        seg = seg.replace(/\^([+\-]?\d+|[+\-]?[A-Za-zγ]+(?:\-1)?)/g, '[[sup|$1]]');
+        seg = seg.replace(/([A-Za-zεμρΦσ°])_([0-9]+|[A-Za-z]{1,4})\b/g, '$1[[sub|$2]]');
+        out.push(seg);
+        buf = '';
+      };
+      for (let i = 0; i < s.length; i++) {
+        if (s[i] === '[' && s[i + 1] === '[') {
+          flushText();
+          depth++;
+          out.push('[[');
+          i++;
+        } else if (s[i] === ']' && s[i + 1] === ']' && depth > 0) {
+          depth--;
+          out.push(']]');
+          i++;
+        } else if (depth > 0) {
+          out.push(s[i]);
+        } else {
+          buf += s[i];
+        }
+      }
+      flushText();
+      return out.join('');
+    }
+
+    function fmtMath(raw) {
+      let s = normalizeMathTokens(esc(raw));
+      for (let pass = 0; pass < 8; pass++) {
+        const next = s
+          .replace(/\[\[vec\|((?:(?!\[\[|\]\]).)*)\]\]/g, '<span class="m-vec"><span class="v-arr">→</span><span>$1</span></span>')
+          .replace(/\[\[bar\|((?:(?!\[\[|\]\]).)*)\]\]/g, '<span class="m-bar">$1</span>')
+          .replace(/\[\[lim\|((?:(?!\[\[|\]\]).)*)\]\]/g, '<span class="m-lim"><span class="lim-op">lim</span><span class="lim-sub">$1</span></span>')
           .replace(/\[\[sup\|((?:(?!\[\[|\]\]).)*)\]\]/g, '<sup class="m-sup">$1</sup>')
           .replace(/\[\[sub\|((?:(?!\[\[|\]\]).)*)\]\]/g, '<sub class="m-sub">$1</sub>')
           .replace(/\[\[f\|((?:(?!\[\[|\]\]).)*)\|((?:(?!\[\[|\]\]).)*)\]\]/g, '<span class="frac"><span class="num">$1</span><span class="den">$2</span></span>')
@@ -1387,11 +1486,11 @@
       return s;
     }
     function optVisualLen(raw) {
-      let s = String(raw);
-      for (let pass = 0; pass < 5; pass++) {
+      let s = normalizeMathTokens(String(raw));
+      for (let pass = 0; pass < 6; pass++) {
         const next = s
-          .replace(/\[\[sup\|((?:(?!\[\[|\]\]).)*)\]\]/g, '$1')
-          .replace(/\[\[sub\|((?:(?!\[\[|\]\]).)*)\]\]/g, '$1')
+          .replace(/\[\[(?:vec|bar|sup|sub)\|((?:(?!\[\[|\]\]).)*)\]\]/g, '$1')
+          .replace(/\[\[lim\|((?:(?!\[\[|\]\]).)*)\]\]/g, (_, e) => 'lim' + e)
           .replace(/\[\[f\|((?:(?!\[\[|\]\]).)*)\|((?:(?!\[\[|\]\]).)*)\]\]/g, (_, n, d) => 'x'.repeat(Math.max(n.length, d.length)))
           .replace(/\[\[rt\|((?:(?!\[\[|\]\]).)*)\]\]/g, (_, e) => 'x' + e);
         if (next === s) break;
@@ -1407,6 +1506,8 @@
     function fitA4Sheets() {
       const hdr = $('appHeader');
       if (hdr && hdr.offsetHeight) document.documentElement.style.setProperty('--hdr-h', hdr.offsetHeight + 'px');
+      const tabsEl = $('appStepTabs');
+      if (tabsEl && tabsEl.offsetHeight) document.documentElement.style.setProperty('--tabs-h', tabsEl.offsetHeight + 'px');
       [['vp1', 'sb1', 'sheet1'], ['vp2', 'sb2', 'sheet2']].forEach(([vpId, sbId, shId]) => {
         const vp = $(vpId), sb = $(sbId), sh = $(shId);
         if (!vp || !sb || !sh) return;
