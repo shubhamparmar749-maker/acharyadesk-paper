@@ -450,6 +450,107 @@
       font-size: 11.5px; font-weight: 700; color: var(--ui-ink); line-height: 1.45;
     }
 
+    /* 1-Tap Auto-Paper Generator Bar & Question Search */
+    .auto-paper-bar {
+      border: 1px solid var(--ui-border-strong);
+      background: var(--ui-subtle);
+      border-radius: 13px;
+      padding: 9px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .auto-preset-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 5px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .auto-preset-strip::-webkit-scrollbar { display: none; }
+    .auto-preset-pill {
+      min-height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ui-border-strong);
+      background: var(--ui-surface);
+      color: var(--ui-ink);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .auto-preset-pill.active {
+      background: var(--ui-primary);
+      border-color: var(--ui-primary);
+      color: #FFFFFF;
+    }
+    .auto-scope-btn {
+      min-height: 34px;
+      padding: 0 9px;
+      border-radius: 9px;
+      border: 1px solid var(--ui-border-strong);
+      background: var(--ui-surface);
+      color: var(--ui-muted);
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .auto-scope-btn.active {
+      background: var(--ui-primary-soft);
+      border-color: var(--ui-primary);
+      color: var(--ui-primary-soft-ink);
+    }
+    .q-search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .q-search-icon {
+      position: absolute;
+      left: 11px;
+      pointer-events: none;
+      color: var(--ui-muted);
+      display: flex;
+      align-items: center;
+    }
+    .q-search-input {
+      width: 100%;
+      min-height: 40px;
+      padding: 0 36px 0 34px;
+      border-radius: 10px;
+      border: 1.5px solid var(--ui-border-strong);
+      background: var(--ui-surface);
+      color: var(--ui-ink);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .q-search-input:focus {
+      outline: none;
+      border-color: var(--ui-primary);
+      box-shadow: 0 0 0 3px var(--ui-primary-soft);
+    }
+    .q-search-clear {
+      position: absolute;
+      right: 6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: var(--ui-subtle);
+      color: var(--ui-muted);
+      font-size: 15px;
+      font-weight: 900;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
     /* Question List */
     .q-list {
       border: 1px solid var(--ui-border); border-radius: 12px;
@@ -681,8 +782,20 @@
     .a4-sheet {
       width: 210mm; min-height: 297mm; transform-origin: top left;
       background: #FFFFFF !important; color: #000000 !important; font-family: 'Noto Sans Gujarati', 'Kohinoor Gujarati', 'Nirmala UI', 'Shruti', 'DejaVu Sans', sans-serif;
-      padding: 10mm 12mm 10mm; box-shadow: 0 4px 18px rgba(0,0,0,0.18);
-      position: relative; display: flex; flex-direction: column;
+      padding: 7.5mm; box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+      position: relative; display: flex; flex-direction: column; box-sizing: border-box;
+    }
+    .a4-border-frame {
+      position: relative;
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      border: 1.2pt solid #000000;
+      padding: 5.5mm 6.5mm 5mm;
+      background: #FFFFFF !important;
+      overflow: hidden;
+      box-sizing: border-box;
+      min-height: calc(297mm - 15mm);
     }
     .a4-watermark {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -692,11 +805,11 @@
     }
     .a4-content { position: relative; z-index: 1; display: flex; flex-direction: column; flex: 1; }
 
-    .density-compact .print-body { font-size: 9pt; line-height: 1.76; }
-    .density-standard .print-body { font-size: 9.8pt; line-height: 1.84; }
-    .density-large .print-body { font-size: 10.8pt; line-height: 1.92; }
+    .density-compact .print-body { font-size: 9pt; line-height: 1.72; }
+    .density-standard .print-body { font-size: 9.8pt; line-height: 1.8; }
+    .density-large .print-body { font-size: 10.8pt; line-height: 1.88; }
 
-    .exam-header { border-bottom: 1.5pt solid #000000; padding-bottom: 4pt; margin-bottom: 7pt; }
+    .exam-header { border-bottom: 1.5pt solid #000000; padding-bottom: 4pt; margin-bottom: 6pt; }
     .exam-school { text-align: center; font-size: 14pt; font-weight: 800; line-height: 1.25; color: #000000; }
     .exam-stdsub { text-align: center; font-size: 10.5pt; font-weight: 700; margin-top: 1pt; color: #000000; }
     .exam-meta {
@@ -708,27 +821,61 @@
     .sec-head {
       display: flex; justify-content: space-between; align-items: baseline; gap: 8pt;
       font-weight: 800; border-bottom: 1pt solid #000000;
-      padding-bottom: 2pt; margin-top: 10pt; margin-bottom: 5pt; color: #000000;
+      padding-bottom: 2pt; margin-top: 8pt; margin-bottom: 5pt; color: #000000;
     }
     .sub-instr { font-size: 0.94em; font-weight: 700; margin: 5pt 0 3pt; padding-bottom: 1.5pt; border-bottom: 0.5pt dashed #666666; color: #000000; }
     .sec-marks { white-space: nowrap; font-weight: 700; }
-    .mcq-item { break-inside: avoid; margin-bottom: 7pt; }
-    .mcq-qtext { display: flex; justify-content: space-between; align-items: flex-start; gap: 8pt; margin-bottom: 3.5pt; line-height: 1.85; }
-    .mcq-opts { display: grid; column-gap: 8pt; row-gap: 4.5pt; padding-left: 14pt; align-items: center; }
+    .mcq-two-col {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: 14pt;
+      row-gap: 4pt;
+      align-items: start;
+      margin-bottom: 4pt;
+      background-image: linear-gradient(#999999, #999999);
+      background-size: 0.6pt 100%;
+      background-position: 50% 0;
+      background-repeat: no-repeat;
+    }
+    .mcq-two-col.no-midline { background-image: none; }
+    .mcq-item { break-inside: avoid; margin-bottom: 5pt; min-width: 0; }
+    .mcq-two-col .mcq-item {
+      margin-bottom: 0;
+      padding: 2pt 0 4pt;
+      border-bottom: 0.45pt dotted #C0C0C0;
+    }
+    .mcq-two-col .mcq-item.mcq-no-sep { border-bottom: none; }
+    .mcq-qtext { display: flex; justify-content: space-between; align-items: flex-start; gap: 6pt; margin-bottom: 2.5pt; line-height: 1.72; word-break: break-word; overflow-wrap: anywhere; }
+    .mcq-opts { display: grid; column-gap: 8pt; row-gap: 2.5pt; padding-left: 12pt; align-items: start; }
+    .mcq-two-col .mcq-opts { padding-left: 9pt; column-gap: 5pt; row-gap: 2pt; }
     .mcq-opts.opts-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 4pt; }
     .mcq-opts.opts-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .mcq-opt { display: block; line-height: 1.8; padding: 1.5pt 0; word-break: break-word; overflow-wrap: anywhere; }
-    .qa-item { display: flex; justify-content: space-between; align-items: flex-start; gap: 8pt; margin-bottom: 7.5pt; break-inside: avoid; line-height: 1.9; }
+    .mcq-opts.opts-1 { grid-template-columns: minmax(0, 1fr); }
+    .mcq-opt { display: block; line-height: 1.65; padding: 0.5pt 0; word-break: break-word; overflow-wrap: anywhere; }
+    .qa-item {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8pt;
+      margin-bottom: 0; padding: 4.5pt 0;
+      border-bottom: 0.5pt solid #C8C8C8;
+      break-inside: avoid; line-height: 1.82;
+    }
+    .qa-item.qa-last { border-bottom: none; }
 
     .ak-table { width: 100%; border-collapse: collapse; margin-top: 3pt; margin-bottom: 7pt; color: #000000; }
-    .ak-table th, .ak-table td { border: 0.6pt solid #000000; padding: 5pt 6.5pt; text-align: left; vertical-align: top; line-height: 1.88; }
-    .ak-table th { font-weight: 800; background: #F2F2F2; font-size: 8.8pt; vertical-align: middle; }
-    .ak-table td.ak-no { width: 26pt; text-align: center; font-weight: 800; white-space: nowrap; }
-    .ak-table td.ak-marks { width: 34pt; text-align: center; font-weight: 700; white-space: nowrap; }
+    .ak-table th, .ak-table td { border: 0.6pt solid #000000; padding: 4.5pt 6pt; text-align: left; vertical-align: top; line-height: 1.78; }
+    .ak-table th { font-weight: 800; background: #F2F2F2; font-size: 8.6pt; vertical-align: middle; }
+    .ak-table td.ak-no { width: 24pt; text-align: center; font-weight: 800; white-space: nowrap; }
+    .ak-table td.ak-opt { width: 30pt; text-align: center; font-weight: 800; white-space: nowrap; }
+    .ak-table td.ak-marks { width: 32pt; text-align: center; font-weight: 700; white-space: nowrap; }
     .ak-table td.ak-ans { font-weight: 700; }
-    .ak-exp { font-weight: 400; font-size: 0.93em; margin-top: 3pt; color: #1F2937; line-height: 1.9; }
+    .ak-split-table { table-layout: fixed; }
+    .ak-split-table th.ak-mid-div, .ak-split-table td.ak-mid-div { border-left: 1.2pt solid #000000 !important; }
+    .ak-split-table td.ak-no { width: 24pt; padding: 3pt 3pt; }
+    .ak-split-table td.ak-opt { width: 34pt; padding: 3pt 3pt; }
+    .ak-split-table td.ak-val { padding: 3pt 5pt; word-break: break-word; overflow-wrap: anywhere; font-weight: 600; }
+    .ak-split-table th { text-align: center; padding: 3.5pt 4pt; font-size: 8.2pt; }
+    .ak-exp { font-weight: 400; font-size: 0.93em; margin-top: 3pt; color: #1F2937; line-height: 1.85; }
     .ak-compact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0.6pt solid #000000; border-left: 0.6pt solid #000000; margin-top: 3pt; margin-bottom: 6pt; }
-    .ak-compact-cell { border-right: 0.6pt solid #000000; border-bottom: 0.6pt solid #000000; padding: 5pt 6pt; display: block; line-height: 1.78; color: #000000; }
+    .ak-compact-cell { border-right: 0.6pt solid #000000; border-bottom: 0.6pt solid #000000; padding: 4.5pt 6pt; display: block; line-height: 1.72; color: #000000; }
     .exam-footer { margin-top: auto; padding-top: 4pt; border-top: 0.6pt solid #000000; display: flex; justify-content: space-between; font-size: 8pt; color: #222222; }
 
     @page { size: A4 portrait; margin: 0; }
@@ -742,8 +889,10 @@
       .a4-scale-box { width: auto !important; height: auto !important; }
       .a4-sheet {
         transform: none !important; box-shadow: none !important; margin: 0 !important;
+        padding: 7.5mm !important; box-sizing: border-box !important;
         width: 210mm !important; min-height: 297mm !important; page-break-after: always;
       }
+      .a4-border-frame { min-height: calc(297mm - 15mm) !important; border: 1.2pt solid #000000 !important; }
       .a4-sheet:last-child { page-break-after: auto; }
     }
     /* ===== TOP "+" PDF OCR SCANNER MODAL ===== */
@@ -962,6 +1111,28 @@
             <!-- Linked Selected Chapters Bar (shows e.g. 1, 2 together!) -->
             <div id="linkedChaptersBarList" class="hidden linked-ch-bar"></div>
 
+            <!-- 1-Tap Auto-Paper Generator Bar -->
+            <div id="autoPaperBar" class="auto-paper-bar">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11.5px] font-extrabold" style="color: var(--ui-ink);">⚡ 1-ટેપ ઓટો પેપર</span>
+                <div class="flex items-center gap-1">
+                  <button type="button" data-auto-scope="all" class="auto-scope-btn active">બધા પ્રકરણ</button>
+                  <button type="button" data-auto-scope="selected" class="auto-scope-btn">પસંદ કરેલા</button>
+                </div>
+              </div>
+              <div class="auto-preset-strip">
+                <button type="button" data-auto-preset="20" class="auto-preset-pill">20 ગુણ</button>
+                <button type="button" data-auto-preset="25" class="auto-preset-pill">25 ગુણ</button>
+                <button type="button" data-auto-preset="50" class="auto-preset-pill active">50 ગુણ</button>
+                <button type="button" data-auto-preset="80" class="auto-preset-pill">80 ગુણ</button>
+                <button type="button" data-auto-preset="100" class="auto-preset-pill">100 ગુણ</button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="autoBuildBtn" class="ui-btn ui-btn-primary flex-1" style="min-height:40px;font-size:12.5px;">ઓટો બનાવો</button>
+                <button type="button" id="shufflePaperBtn" class="ui-btn ui-btn-subtle" style="min-height:40px;font-size:12.5px;padding:0 12px;" title="દરેક Section માં પ્રશ્નોનો ક્રમ બદલો">શફલ</button>
+              </div>
+            </div>
+
             <!-- Line-by-Line Chapter List -->
             <div class="space-y-1.5">
               <div class="flex items-center justify-between gap-2">
@@ -1046,6 +1217,13 @@
 
             <!-- Question Picker List -->
             <div id="pickerListWrap" class="space-y-1.5">
+              <div class="q-search-wrap">
+                <span class="q-search-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                </span>
+                <input id="qSearchInput" type="search" placeholder="પ્રશ્ન શોધો (ગુજરાતી / English)..." class="q-search-input" autocomplete="off" />
+                <button type="button" id="qSearchClear" class="q-search-clear hidden" aria-label="શોધ સાફ કરો">×</button>
+              </div>
               <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <span id="pickerMeta" class="text-[11.5px] font-bold" style="color: var(--ui-muted);"></span>
                 <button id="clearSecBtn" type="button" class="text-[11.5px] font-extrabold cursor-pointer py-1" style="color: var(--ui-muted);">આ Section ખાલી કરો</button>
@@ -1083,7 +1261,7 @@
         <div id="tab-head" class="tab-panel hidden p-3 sm:p-4 space-y-3">
           <label class="block space-y-1">
             <span class="text-[11px] font-extrabold" style="color: var(--ui-muted);">સ્કૂલનું નામ</span>
-            <input id="inSchool" type="text" value="નક્ષત્ર સાયન્સ સ્કૂલ, રાજકોટ" class="ui-field" />
+            <input id="inSchool" type="text" value="શુભમ સ્કૂલ" class="ui-field" />
           </label>
           <div class="grid grid-cols-2 gap-2.5">
             <label class="block space-y-1">
@@ -1125,7 +1303,7 @@
             <div id="wmControlsBody" class="space-y-2">
               <label class="block space-y-1">
                 <span class="text-[11px] font-bold" style="color: var(--ui-muted);">વોટરમાર્ક લખાણ (ખાલી રાખો તો સ્કૂલનું નામ)</span>
-                <input id="inWmText" type="text" placeholder="દા.ત. નક્ષત્ર સાયન્સ સ્કૂલ / શુભમ સર" class="ui-field" />
+                <input id="inWmText" type="text" placeholder="દા.ત. શુભમ સ્કૂલ / તમારી સ્કૂલનું નામ" class="ui-field" />
               </label>
               <div class="grid grid-cols-3 gap-1.5">
                 <button data-wm-size="28" type="button" class="wm-size-btn ui-btn" style="min-height:38px;padding:0 6px;font-size:12px;">નાનો</button>
@@ -1157,28 +1335,30 @@
           <div class="a4-viewport" id="vp1">
             <div class="a4-scale-box" id="sb1">
               <article class="a4-sheet" id="sheet1">
-                <div class="a4-watermark" id="wm1" style="opacity: 0.04;">નક્ષત્ર સાયન્સ સ્કૂલ</div>
-                <div class="a4-content print-body">
-                  <header class="exam-header">
-                    <div class="exam-school" id="outSchool">નક્ષત્ર સાયન્સ સ્કૂલ, રાજકોટ</div>
-                    <div class="exam-stdsub" id="outStdSub">ધોરણ 11 • ભૌતિક વિજ્ઞાન</div>
-                    <div class="exam-meta">
-                      <div style="text-align:left;">
-                        <div>પ્રકરણ : <span id="outChNum">—</span></div>
-                        <div>વિષય : <span id="outSubMeta">ભૌતિક વિજ્ઞાન</span></div>
+                <div class="a4-border-frame">
+                  <div class="a4-watermark" id="wm1" style="opacity: 0.04;">શુભમ સ્કૂલ</div>
+                  <div class="a4-content print-body">
+                    <header class="exam-header">
+                      <div class="exam-school" id="outSchool">શુભમ સ્કૂલ</div>
+                      <div class="exam-stdsub" id="outStdSub">ધોરણ 11 • ભૌતિક વિજ્ઞાન</div>
+                      <div class="exam-meta">
+                        <div style="text-align:left;">
+                          <div>પ્રકરણ : <span id="outChNum">—</span></div>
+                          <div>વિષય : <span id="outSubMeta">ભૌતિક વિજ્ઞાન</span></div>
+                        </div>
+                        <div style="text-align:right;">
+                          <div>તારીખ : <span id="outDate">27/12/2026</span></div>
+                          <div>સમય : <span id="outTime">1 કલાક</span> &nbsp;|&nbsp; કુલ ગુણ : <strong id="outMarks">0</strong></div>
+                        </div>
                       </div>
-                      <div style="text-align:right;">
-                        <div>તારીખ : <span id="outDate">27/12/2026</span></div>
-                        <div>સમય : <span id="outTime">1 કલાક</span> &nbsp;|&nbsp; કુલ ગુણ : <strong id="outMarks">0</strong></div>
-                      </div>
+                      <div id="outNoteWrap" class="exam-note hidden">નોંધ : <span id="outNote"></span></div>
+                    </header>
+                    <div id="paperBody"></div>
+                    <div class="exam-footer">
+                      <span id="footLeft1">શુભમ સ્કૂલ</span>
+                      <span>— • —</span>
+                      <span>પેજ 1 / 2</span>
                     </div>
-                    <div id="outNoteWrap" class="exam-note hidden">નોંધ : <span id="outNote"></span></div>
-                  </header>
-                  <div id="paperBody"></div>
-                  <div class="exam-footer">
-                    <span id="footLeft1">નક્ષત્ર સાયન્સ સ્કૂલ, રાજકોટ</span>
-                    <span>— • —</span>
-                    <span>પેજ 1 / 2</span>
                   </div>
                 </div>
               </article>
@@ -1194,27 +1374,29 @@
           <div class="a4-viewport" id="vp2">
             <div class="a4-scale-box" id="sb2">
               <article class="a4-sheet" id="sheet2">
-                <div class="a4-watermark" id="wm2" style="opacity: 0.04;">નક્ષત્ર સાયન્સ સ્કૂલ</div>
-                <div class="a4-content print-body">
-                  <header class="exam-header">
-                    <div class="exam-school" id="outSchool2">નક્ષત્ર સાયન્સ સ્કૂલ, રાજકોટ</div>
-                    <div class="exam-stdsub" id="outStdSub2">ધોરણ 11 • ભૌતિક વિજ્ઞાન — સંપૂર્ણ આન્સર કી</div>
-                    <div class="exam-meta">
-                      <div style="text-align:left;">
-                        <div>પ્રકરણ : <span id="outChNum2">—</span></div>
-                        <div>વિષય : <span id="outSubMeta2">ભૌતિક વિજ્ઞાન</span></div>
+                <div class="a4-border-frame">
+                  <div class="a4-watermark" id="wm2" style="opacity: 0.04;">શુભમ સ્કૂલ</div>
+                  <div class="a4-content print-body">
+                    <header class="exam-header">
+                      <div class="exam-school" id="outSchool2">શુભમ સ્કૂલ</div>
+                      <div class="exam-stdsub" id="outStdSub2">ધોરણ 11 • ભૌતિક વિજ્ઞાન — સંપૂર્ણ આન્સર કી</div>
+                      <div class="exam-meta">
+                        <div style="text-align:left;">
+                          <div>પ્રકરણ : <span id="outChNum2">—</span></div>
+                          <div>વિષય : <span id="outSubMeta2">ભૌતિક વિજ્ઞાન</span></div>
+                        </div>
+                        <div style="text-align:right;">
+                          <div>તારીખ : <span id="outDate2">27/12/2026</span></div>
+                          <div>કુલ ગુણ : <strong id="outMarks2">0</strong></div>
+                        </div>
                       </div>
-                      <div style="text-align:right;">
-                        <div>તારીખ : <span id="outDate2">27/12/2026</span></div>
-                        <div>કુલ ગુણ : <strong id="outMarks2">0</strong></div>
-                      </div>
+                    </header>
+                    <div id="answerBody"></div>
+                    <div class="exam-footer">
+                      <span id="footLeft2">આન્સર કી • શુભમ સ્કૂલ</span>
+                      <span>— • —</span>
+                      <span>પેજ 2 / 2</span>
                     </div>
-                  </header>
-                  <div id="answerBody"></div>
-                  <div class="exam-footer">
-                    <span id="footLeft2">આન્સર કી • નક્ષત્ર સાયન્સ સ્કૂલ, રાજકોટ</span>
-                    <span>— • —</span>
-                    <span>પેજ 2 / 2</span>
                   </div>
                 </div>
               </article>
@@ -1354,12 +1536,26 @@
       english: 'std12_languages',
       sanskrit: 'std12_languages'
     };
+    const LEGACY_STD11_MAP = {
+      physics: 'std11_physics',
+      chemistry: 'std11_chemistry',
+      maths: 'std11_maths',
+      biology: 'std11_biology',
+      english: 'std11_languages_cs',
+      computer: 'std11_languages_cs',
+      sanskrit: 'std11_languages_cs'
+    };
     function resolvePackId(pid, sid) {
       if (pid === 'std12_science' && sid && LEGACY_STD12_MAP[sid]) return LEGACY_STD12_MAP[sid];
+      if (pid === 'std11_science' && sid && LEGACY_STD11_MAP[sid]) return LEGACY_STD11_MAP[sid];
       return pid;
     }
     function hasMigratedAllStd12Subjects() {
       const targets = new Set(Object.values(LEGACY_STD12_MAP));
+      return [...targets].every(id => !!st.localPacks[id]);
+    }
+    function hasMigratedAllStd11Subjects() {
+      const targets = new Set(Object.values(LEGACY_STD11_MAP));
       return [...targets].every(id => !!st.localPacks[id]);
     }
 
@@ -1432,7 +1628,7 @@
       activeSecId: 'sec_A',
       qFilter: 'mcq',
       brushMarks: 2,
-      school: 'નક્ષત્ર સાયન્સ સ્કૂલ, રાજકોટ',
+      school: 'શુભમ સ્કૂલ',
       date: '27/12/2026',
       time: '1 કલાક',
       extraNote: '',
@@ -1444,6 +1640,9 @@
       showExplain: true,
       dark: false,
       zoom100: false,
+      qSearch: '',
+      autoPreset: 50,
+      autoScope: 'all',
       orderCounter: 1
     };
 
@@ -1616,9 +1815,18 @@
       }
       return s.trim().length;
     }
-    function getMcqOptsClass(opts) {
+    function getMcqOptsClass(opts, inTwoCol = false) {
       const lens = opts.map(optVisualLen);
-      return (Math.max(...lens) <= 17 && lens.reduce((a, b) => a + b, 0) <= 62) ? 'opts-4' : 'opts-2';
+      const maxL = Math.max(...lens);
+      const sumL = lens.reduce((a, b) => a + b, 0);
+      if (inTwoCol) {
+        if (maxL <= 6 && sumL <= 20) return 'opts-4';
+        if (maxL <= 20) return 'opts-2';
+        return 'opts-1';
+      }
+      if (maxL <= 17 && sumL <= 62) return 'opts-4';
+      if (maxL <= 40) return 'opts-2';
+      return 'opts-1';
     }
 
     function fitA4Sheets() {
@@ -1734,14 +1942,14 @@
         }
         const newIds = new Set((data.questions || []).map(q => q.id));
         const seenOcrIds = new Set(ocrQs.map(q => q.id));
-        // Carry over matching-subject OCR questions from legacy combined std12_science pack
+        // Carry over matching-subject OCR questions from legacy combined std12_science & std11_science packs
         const targetSubIds = new Set((data.subjects || []).map(s => s.id));
-        const isStd12Target = Object.values(LEGACY_STD12_MAP).includes(data.id);
-        let migratedFromStash = false;
-        if (isStd12Target) {
-          const legacyRec = await idbGet(STORE_META, 'legacyStd12Ocr').catch(() => null);
+        const carryOverLegacyOcr = async (legacyMap, legacyPackId, stashKey) => {
+          if (!Object.values(legacyMap).includes(data.id)) return;
+          const legacyRec = await idbGet(STORE_META, stashKey).catch(() => null);
           const stash = (legacyRec && legacyRec.value) ? legacyRec.value : {};
-          const legacyLocal = st.localPacks['std12_science'];
+          const legacyLocal = st.localPacks[legacyPackId];
+          let migratedFromStash = false;
           const addOcr = (oq) => {
             if (!oq || oq.source !== 'pdf-ocr' || !targetSubIds.has(oq.subject)) return;
             if (!seenOcrIds.has(oq.id) && !newIds.has(oq.id)) {
@@ -1759,9 +1967,11 @@
             }
           });
           if (migratedFromStash) {
-            await idbPut(STORE_META, { key: 'legacyStd12Ocr', value: stash }).catch(() => {});
+            await idbPut(STORE_META, { key: stashKey, value: stash }).catch(() => {});
           }
-        }
+        };
+        await carryOverLegacyOcr(LEGACY_STD12_MAP, 'std12_science', 'legacyStd12Ocr');
+        await carryOverLegacyOcr(LEGACY_STD11_MAP, 'std11_science', 'legacyStd11Ocr');
         ocrQs.forEach(oq => {
           if (!newIds.has(oq.id)) data.questions.push(oq);
         });
@@ -1838,7 +2048,8 @@
     function renderPackCards() {
       const manifestPacks = (st.manifest && st.manifest.packs) ? st.manifest.packs : [];
       const allIds = [...new Set([...manifestPacks.map(p => p.id), ...Object.keys(st.localPacks)])]
-        .filter(id => !(id === 'std12_science' && !manifestPacks.some(p => p.id === 'std12_science') && hasMigratedAllStd12Subjects()));
+        .filter(id => !(id === 'std12_science' && !manifestPacks.some(p => p.id === 'std12_science') && hasMigratedAllStd12Subjects()))
+        .filter(id => !(id === 'std11_science' && !manifestPacks.some(p => p.id === 'std11_science') && hasMigratedAllStd11Subjects()));
       // Downloaded standards ALWAYS appear FIRST (most recently opened/downloaded on very top!)
       allIds.sort((a, b) => {
         const da = !!st.localPacks[a];
@@ -1857,7 +2068,7 @@
         const mp = manifestPacks.find(x => x.id === id);
         const lp = st.localPacks[id];
         const isDownloaded = !!lp;
-        const isLegacy = id === 'std12_science' && !mp;
+        const isLegacy = (id === 'std12_science' || id === 'std11_science') && !mp;
         const hasUpdate = isDownloaded && mp && lp.version !== mp.version;
         const isBusy = st.downloadingId === id;
         const title = (mp && mp.title) || (lp && lp.title) || id;
@@ -1931,6 +2142,8 @@
       el.querySelectorAll('[data-jump-ch]').forEach(b => {
         b.addEventListener('click', () => {
           st.chNum = Number(b.dataset.jumpCh);
+          st.qSearch = '';
+          if ($('qSearchInput')) $('qSearchInput').value = '';
           st.view = 'detail';
           renderViewState();
           renderQuestionArea();
@@ -1959,6 +2172,7 @@
       });
 
       renderLinkedChaptersBar('linkedChaptersBarList');
+      syncAutoPaperBar();
 
       const subQs = subjectQuestions();
       $('chapterListBody').innerHTML = sub.chapters.map(c => {
@@ -1984,6 +2198,8 @@
       $('chapterListBody').querySelectorAll('[data-open-ch]').forEach(btn => {
         btn.addEventListener('click', () => {
           st.chNum = Number(btn.dataset.openCh);
+          st.qSearch = '';
+          if ($('qSearchInput')) $('qSearchInput').value = '';
           st.view = 'detail';
           renderViewState();
           renderSectionStrip();
@@ -2101,15 +2317,24 @@
       renderLinkedChaptersBar('linkedChaptersBarDetail');
       $('autoInstrPreview').textContent = `ઓટો સૂચના → ${activeSec.title}`;
 
-      const list = chapterQs().filter(q => q.cat === st.qFilter);
+      const fullList = chapterQs().filter(q => q.cat === st.qFilter);
+      const qTerm = (st.qSearch || '').trim().toLowerCase();
+      if ($('qSearchClear')) $('qSearchClear').classList.toggle('hidden', !qTerm);
+      const list = qTerm
+        ? fullList.filter(q => {
+            const hay = `${q.q || ''} ${q.ans || ''} ${q.exp || ''} ${Array.isArray(q.opts) ? q.opts.join(' ') : ''}`.toLowerCase();
+            return hay.includes(qTerm);
+          })
+        : fullList;
       const variable = isVariableMark(st.qFilter);
+      const countLbl = qTerm ? `${list.length}/${fullList.length}` : `${list.length}`;
 
       $('pickerMeta').textContent = variable
-        ? `પ્રકરણ ${st.chNum} • ${CAT_LABELS[st.qFilter]} (${list.length}) → ${st.brushMarks} ગુણમાં ${activeSec.name}`
-        : `પ્રકરણ ${st.chNum} • ${CAT_LABELS[st.qFilter]} (${list.length}) • 1 ગુણ → ${activeSec.name}`;
+        ? `પ્રકરણ ${st.chNum} • ${CAT_LABELS[st.qFilter]} (${countLbl}) → ${st.brushMarks} ગુણમાં ${activeSec.name}`
+        : `પ્રકરણ ${st.chNum} • ${CAT_LABELS[st.qFilter]} (${countLbl}) • 1 ગુણ → ${activeSec.name}`;
 
       if (!list.length) {
-        $('questionPickerBody').innerHTML = `<div style="grid-column:1/-1;padding:24px;text-align:center;font-size:13px;font-weight:700;color:var(--ui-muted);">આ પ્રકરણમાં હજી ${CAT_LABELS[st.qFilter]} પ્રશ્નો નથી.</div>`;
+        $('questionPickerBody').innerHTML = `<div style="grid-column:1/-1;padding:24px;text-align:center;font-size:13px;font-weight:700;color:var(--ui-muted);">${qTerm ? `"${esc(st.qSearch.trim())}" માટે કોઈ પ્રશ્ન મળ્યો નથી.` : `આ પ્રકરણમાં હજી ${CAT_LABELS[st.qFilter]} પ્રશ્નો નથી.`}</div>`;
         return;
       }
 
@@ -2204,10 +2429,34 @@
       return ms.every(m => m === ms[0]) ? `[${list.length}×${ms[0]}=${total}]` : `[કુલ ${total} ગુણ]`;
     }
 
+    function extractMcqChoice(rawAns) {
+      const s = String(rawAns || '').trim();
+      const m = s.match(/^\s*(?:\(([A-Da-dઅબકડ])\)|([A-Da-dઅબકડ])[).:\-])\s*(.*)$/);
+      if (m) return { opt: (m[1] || m[2]).toUpperCase(), val: m[3].trim() || s };
+      return { opt: '—', val: s };
+    }
+
     function renderAnswerBlock(list, sec) {
       const allShort = list.every(it => !isVariableMark(it.cat));
+      const allMcq = list.every(it => it.cat === 'mcq');
       const total = list.reduce((a, q) => a + qMarks(q), 0);
       const html = `<div class="sec-head"><span>${esc(sec.name)} — સંપૂર્ણ આન્સર કી</span><span class="sec-marks">[કુલ ${total} ગુણ]</span></div>`;
+      if (allMcq && list.length >= 10 && !st.showExplain) {
+        const mid = Math.ceil(list.length / 2);
+        let rows = '';
+        for (let i = 0; i < mid; i++) {
+          const L = extractMcqChoice(list[i].ans);
+          const rIdx = i + mid;
+          const R = rIdx < list.length ? extractMcqChoice(list[rIdx].ans) : null;
+          rows += `<tr>` +
+            `<td class="ak-no">${i + 1}</td><td class="ak-opt">${esc(L.opt)}</td><td class="ak-val">${fmtMath(L.val)}</td>` +
+            (R
+              ? `<td class="ak-no ak-mid-div">${rIdx + 1}</td><td class="ak-opt">${esc(R.opt)}</td><td class="ak-val">${fmtMath(R.val)}</td>`
+              : `<td class="ak-no ak-mid-div"></td><td class="ak-opt"></td><td class="ak-val"></td>`) +
+            `</tr>`;
+        }
+        return html + `<table class="ak-table ak-split-table"><thead><tr><th style="width:24pt;">ક્રમ</th><th style="width:34pt;">વિકલ્પ</th><th>જવાબ</th><th class="ak-mid-div" style="width:24pt;">ક્રમ</th><th style="width:34pt;">વિકલ્પ</th><th>જવાબ</th></tr></thead><tbody>${rows}</tbody></table>`;
+      }
       if (allShort && !st.showExplain) {
         return html + `<div class="ak-compact-grid">` + list.map((it, i) => `<div class="ak-compact-cell"><strong>${i + 1}.</strong><span>${fmtMath(it.ans)}</span></div>`).join('') + `</div>`;
       }
@@ -2281,20 +2530,40 @@
         const uniform = list.every(it => qMarks(it) === qMarks(list[0]));
         const hasMixedCats = new Set(list.map(it => it.cat)).size > 1;
         pHtml += `<div class="sec-head"><span>${esc(sec.title)}</span><span class="sec-marks">${marksBadge}</span></div>`;
-        let prevCat = null;
-        pHtml += list.map((it, i) => {
-          const m = qMarks(it);
-          const showIndMark = !uniform || isVariableMark(it.cat);
-          const subHead = (hasMixedCats && it.cat !== prevCat) ? `<div class="sub-instr">▸ ${CAT_SUB_INSTR[it.cat] || ''}</div>` : '';
-          prevCat = it.cat;
-          if (it.cat === 'mcq' && it.opts) {
-            return subHead + `<div class="mcq-item"><div class="mcq-qtext"><span><strong>${i + 1}.</strong> ${fmtMath(it.q)}</span>${showIndMark ? `<span class="sec-marks">[${m}]</span>` : ''}</div><div class="mcq-opts ${getMcqOptsClass(it.opts)}">${it.opts.map(o => `<span class="mcq-opt">${fmtMath(o)}</span>`).join('')}</div></div>`;
+        // Group consecutive items by category so MCQs (>=2) flow cleanly in 2 vertical columns
+        const runs = [];
+        list.forEach((it, i) => {
+          const isMcqCard = it.cat === 'mcq' && Array.isArray(it.opts) && it.opts.length > 0;
+          const runKey = isMcqCard ? 'mcq-card' : it.cat;
+          if (!runs.length || runs[runs.length - 1].key !== runKey) {
+            runs.push({ key: runKey, cat: it.cat, items: [] });
           }
-          if (it.cat === 'tf') {
-            return subHead + `<div class="qa-item"><div><strong>${i + 1}.</strong> ${fmtMath(it.q)} &nbsp;[ &nbsp;&nbsp;&nbsp; ]</div>${showIndMark ? `<span class="sec-marks">[${m}]</span>` : ''}</div>`;
+          runs[runs.length - 1].items.push({ it, num: i + 1 });
+        });
+        runs.forEach(run => {
+          if (hasMixedCats) {
+            pHtml += `<div class="sub-instr">▸ ${CAT_SUB_INSTR[run.cat] || ''}</div>`;
           }
-          return subHead + `<div class="qa-item"><div><strong>${i + 1}.</strong> ${fmtMath(it.q)}</div>${showIndMark ? `<span class="sec-marks">[${m}]</span>` : ''}</div>`;
-        }).join('');
+          if (run.key === 'mcq-card') {
+            const useTwoCol = run.items.length >= 2;
+            const lastRowStart = useTwoCol ? (Math.ceil(run.items.length / 2) - 1) * 2 : run.items.length - 1;
+            const itemsHtml = run.items.map(({ it, num }, rIdx) => {
+              const m = qMarks(it);
+              const showIndMark = !uniform || isVariableMark(it.cat);
+              const noSep = useTwoCol && rIdx >= lastRowStart ? ' mcq-no-sep' : '';
+              return `<div class="mcq-item${noSep}"><div class="mcq-qtext"><span><strong>${num}.</strong> ${fmtMath(it.q)}</span>${showIndMark ? `<span class="sec-marks">[${m}]</span>` : ''}</div><div class="mcq-opts ${getMcqOptsClass(it.opts, useTwoCol)}">${it.opts.map(o => `<span class="mcq-opt">${fmtMath(o)}</span>`).join('')}</div></div>`;
+            }).join('');
+            pHtml += useTwoCol ? `<div class="mcq-two-col">${itemsHtml}</div>` : itemsHtml;
+          } else {
+            pHtml += run.items.map(({ it, num }, rIdx) => {
+              const m = qMarks(it);
+              const showIndMark = !uniform || isVariableMark(it.cat);
+              const lastCls = rIdx === run.items.length - 1 ? ' qa-last' : '';
+              const tfBox = it.cat === 'tf' ? ' &nbsp;[ &nbsp;&nbsp;&nbsp; ]' : '';
+              return `<div class="qa-item${lastCls}"><div><strong>${num}.</strong> ${fmtMath(it.q)}${tfBox}</div>${showIndMark ? `<span class="sec-marks">[${m}]</span>` : ''}</div>`;
+            }).join('');
+          }
+        });
         aHtml += renderAnswerBlock(list, sec);
       });
 
@@ -2352,6 +2621,216 @@
       $('zoomToggleBtn').textContent = st.zoom100 ? 'ફિટ કરો' : '100% ઝૂમ';
       fitA4Sheets();
     });
+
+    // ==================== 1-TAP AUTO PAPER, SHUFFLE & SEARCH ====================
+    function shuffleArray(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function interleaveByChapter(items) {
+      const groups = new Map();
+      shuffleArray(items).forEach(q => {
+        const k = Number(q.ch) || 0;
+        if (!groups.has(k)) groups.set(k, []);
+        groups.get(k).push(q);
+      });
+      const keys = shuffleArray(Array.from(groups.keys()));
+      const out = [];
+      let added = true;
+      while (added) {
+        added = false;
+        for (const k of keys) {
+          const g = groups.get(k);
+          if (g && g.length) {
+            out.push(g.shift());
+            added = true;
+          }
+        }
+      }
+      return out;
+    }
+
+    function syncAutoPaperBar() {
+      document.querySelectorAll('[data-auto-preset]').forEach(b => {
+        b.classList.toggle('active', Number(b.dataset.autoPreset) === st.autoPreset);
+      });
+      document.querySelectorAll('[data-auto-scope]').forEach(b => {
+        b.classList.toggle('active', b.dataset.autoScope === st.autoScope);
+      });
+    }
+
+    const AUTO_BLUEPRINTS = {
+      20:  { obj: 6,  m2: 4,  m3: 2,  m4: 0 },
+      25:  { obj: 7,  m2: 4,  m3: 2,  m4: 1 },
+      50:  { obj: 10, m2: 8,  m3: 4,  m4: 3 },
+      80:  { obj: 16, m2: 10, m3: 8,  m4: 5 },
+      100: { obj: 20, m2: 12, m3: 12, m4: 5 }
+    };
+
+    function generateAutoPaper() {
+      const subQs = subjectQuestions();
+      if (!subQs.length) {
+        showPdfToast('આ વિષયમાં હજી પ્રશ્નો ઉપલબ્ધ નથી.', null, false, 3500);
+        return;
+      }
+      const selectedChs = selectedChapterNumbers();
+      let pool = subQs;
+      let scopeNote = 'બધા પ્રકરણ';
+      if (st.autoScope === 'selected' && selectedChs.length) {
+        const chSet = new Set(selectedChs);
+        pool = subQs.filter(q => chSet.has(Number(q.ch)));
+        scopeNote = `પ્રકરણ ${selectedChs.join(', ')}`;
+      } else if (st.autoScope === 'selected' && !selectedChs.length) {
+        scopeNote = 'બધા પ્રકરણ (કોઈ પ્રકરણ પસંદ ન હોવાથી)';
+      }
+
+      const target = st.autoPreset || 50;
+      const bp = AUTO_BLUEPRINTS[target] || AUTO_BLUEPRINTS[50];
+      const used = new Set();
+      const pickFrom = (arr, count) => {
+        const picked = [];
+        for (const q of arr) {
+          if (picked.length >= count) break;
+          if (!used.has(q.id)) {
+            used.add(q.id);
+            picked.push(q);
+          }
+        }
+        return picked;
+      };
+
+      // Clear previous selection in current subject
+      subQs.forEach(q => { q.assignedSec = null; q.customMarks = null; q.addedOrder = 0; });
+
+      // Section A: Balanced Objective (MCQ ~70%, FIB ~15%, TF ~15%, fill remaining from unused obj)
+      const mcqPool = interleaveByChapter(pool.filter(q => q.cat === 'mcq'));
+      const fibPool = interleaveByChapter(pool.filter(q => q.cat === 'fib'));
+      const tfPool = interleaveByChapter(pool.filter(q => q.cat === 'tf'));
+      const secA = [];
+      secA.push(...pickFrom(mcqPool, Math.max(1, Math.round(bp.obj * 0.7))));
+      secA.push(...pickFrom(fibPool, Math.round(bp.obj * 0.15)));
+      secA.push(...pickFrom(tfPool, Math.round(bp.obj * 0.15)));
+      if (secA.length < bp.obj) {
+        secA.push(...pickFrom([...mcqPool, ...fibPool, ...tfPool], bp.obj - secA.length));
+      }
+
+      // Subjective pools sorted by preferred mark match
+      const subjPool = interleaveByChapter(pool.filter(q => isVariableMark(q.cat)));
+      const pickSubjForMark = (count, mark) => {
+        if (count <= 0) return [];
+        const exact = subjPool.filter(q => (q.defaultMarks || 2) === mark || (mark >= 4 && (q.defaultMarks || 2) >= 4));
+        const res = pickFrom(exact, count);
+        if (res.length < count) res.push(...pickFrom(subjPool, count - res.length));
+        return res;
+      };
+
+      const secB = pickSubjForMark(bp.m2, 2);
+      const secC = pickSubjForMark(bp.m3, 3);
+      const secD = pickSubjForMark(bp.m4, 4);
+
+      const assign = (items, secId, markVal) => {
+        items.forEach(q => {
+          q.assignedSec = secId;
+          q.customMarks = isVariableMark(q.cat) ? markVal : null;
+          q.addedOrder = st.orderCounter++;
+        });
+      };
+
+      const sectionPlan = [
+        { id: 'sec_A', letter: 'A', name: 'Section A', items: secA, mark: 1 },
+        { id: 'sec_B', letter: 'B', name: 'Section B', items: secB, mark: 2 },
+        { id: 'sec_C', letter: 'C', name: 'Section C', items: secC, mark: 3 },
+        { id: 'sec_D', letter: 'D', name: 'Section D', items: secD, mark: 4 }
+      ];
+
+      // Gap-fill if bank is smaller than ideal blueprint so total gets as close to target as possible
+      let curTotal = sectionPlan.reduce((s, sp) => s + sp.items.length * sp.mark, 0);
+      if (curTotal < target) {
+        const extraSubj = pickFrom(subjPool, 50);
+        for (const q of extraSubj) {
+          if (curTotal >= target) break;
+          const rem = target - curTotal;
+          if (rem >= 4) { sectionPlan[3].items.push(q); curTotal += 4; }
+          else if (rem >= 3) { sectionPlan[2].items.push(q); curTotal += 3; }
+          else if (rem >= 2) { sectionPlan[1].items.push(q); curTotal += 2; }
+          else { used.delete(q.id); break; }
+        }
+      }
+      if (curTotal < target) {
+        const extraObj = pickFrom([...mcqPool, ...fibPool, ...tfPool], target - curTotal);
+        extraObj.forEach(q => { sectionPlan[0].items.push(q); curTotal += 1; });
+      }
+
+      const activePlan = sectionPlan.filter(sp => sp.items.length > 0);
+      if (!activePlan.length) {
+        showPdfToast('ઓટો પેપર માટે પૂરતા પ્રશ્નો મળ્યા નથી.', null, false, 3500);
+        return;
+      }
+
+      SECTIONS.length = 0;
+      activePlan.forEach(sp => {
+        SECTIONS.push({ id: sp.id, letter: sp.letter, name: sp.name, manualTitle: false, title: '' });
+        assign(sp.items, sp.id, sp.mark);
+      });
+      st.activeSecId = SECTIONS[0].id;
+      syncSectionAutoTitles();
+      renderSubjectsAndChapters();
+      renderSectionStrip();
+      renderSecEditors();
+      renderQuestionArea();
+      renderPaper();
+      const totalQs = activePlan.reduce((s, sp) => s + sp.items.length, 0);
+      const secRange = activePlan.length > 1 ? `${activePlan[0].name}–${activePlan[activePlan.length - 1].letter}` : activePlan[0].name;
+      showPdfToast(`✓ ઓટો પેપર તૈયાર (${scopeNote}): ${totalQs} પ્રશ્નો • ${curTotal} / ${target} ગુણ (${secRange})`, null, false, 5000);
+    }
+
+    function shuffleCurrentPaper() {
+      const sel = allSelectedInSubject();
+      if (!sel.length) {
+        showPdfToast('પહેલા પ્રશ્નો પસંદ કરો અથવા "ઓટો બનાવો" દબાવો.', null, false, 3500);
+        return;
+      }
+      SECTIONS.forEach(sec => {
+        const items = allSelectedInSection(sec.id);
+        if (items.length <= 1) return;
+        ALL_CATS.forEach(cat => {
+          const grp = items.filter(q => q.cat === cat);
+          if (!grp.length) return;
+          shuffleArray(grp).forEach(q => { q.addedOrder = st.orderCounter++; });
+        });
+      });
+      renderPaper();
+      showPdfToast('✓ દરેક Section માં પ્રશ્નોનો ક્રમ શફલ થઈ ગયો!', null, false, 3500);
+    }
+
+    document.querySelectorAll('[data-auto-preset]').forEach(btn => btn.addEventListener('click', () => {
+      st.autoPreset = Number(btn.dataset.autoPreset) || 50;
+      syncAutoPaperBar();
+    }));
+    document.querySelectorAll('[data-auto-scope]').forEach(btn => btn.addEventListener('click', () => {
+      st.autoScope = btn.dataset.autoScope || 'all';
+      syncAutoPaperBar();
+    }));
+    if ($('autoBuildBtn')) $('autoBuildBtn').addEventListener('click', generateAutoPaper);
+    if ($('shufflePaperBtn')) $('shufflePaperBtn').addEventListener('click', shuffleCurrentPaper);
+    if ($('qSearchInput')) {
+      $('qSearchInput').addEventListener('input', e => {
+        st.qSearch = e.target.value;
+        renderQuestionArea();
+      });
+    }
+    if ($('qSearchClear')) {
+      $('qSearchClear').addEventListener('click', () => {
+        st.qSearch = '';
+        if ($('qSearchInput')) { $('qSearchInput').value = ''; $('qSearchInput').focus(); }
+        renderQuestionArea();
+      });
+    }
     // ==================== DIRECT PDF EXPORT & LONG-PRESS HISTORY ====================
     let lastPdfBlobUrl = null;
     let pdfBusy = false;
@@ -2446,7 +2925,7 @@
         Object.values(st.localPacks).forEach(p => {
           (p.questions || []).forEach(q => {
             const s = selMap[q.id];
-            const matchesPack = s && (!s.packId || s.packId === p.id || (s.packId === 'std12_science' && resolvePackId(s.packId, q.subject) === p.id));
+            const matchesPack = s && (!s.packId || s.packId === p.id || ((s.packId === 'std12_science' || s.packId === 'std11_science') && resolvePackId(s.packId, q.subject) === p.id));
             if (matchesPack) {
               q.assignedSec = s.assignedSec;
               q.customMarks = (s.customMarks != null) ? s.customMarks : null;
@@ -2603,18 +3082,22 @@
 
       const page = document.createElement('article');
       page.className = 'a4-sheet';
-      page.style.cssText = 'transform:none !important;margin:0 !important;box-shadow:none !important;width:794px !important;height:1123px !important;min-height:1123px !important;max-height:1123px !important;background:#ffffff !important;color:#000000 !important;position:relative !important;overflow:hidden !important;font-family:"Noto Sans Gujarati","Kohinoor Gujarati","Nirmala UI","Shruti","DejaVu Sans",sans-serif !important;';
+      page.style.cssText = 'transform:none !important;margin:0 !important;box-shadow:none !important;padding:7.5mm !important;box-sizing:border-box !important;width:794px !important;height:1123px !important;min-height:1123px !important;max-height:1123px !important;background:#ffffff !important;color:#000000 !important;position:relative !important;overflow:hidden !important;display:flex !important;flex-direction:column !important;font-family:"Noto Sans Gujarati","Kohinoor Gujarati","Nirmala UI","Shruti","DejaVu Sans",sans-serif !important;';
+
+      const frame = document.createElement('div');
+      frame.className = 'a4-border-frame';
+      frame.style.cssText = 'position:relative;flex:1 1 auto;width:100%;height:100%;min-height:0;border:1.2pt solid #000000;padding:5.5mm 6.5mm 5mm;background:#ffffff !important;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;';
 
       const wmOrig = sheetEl.querySelector('.a4-watermark');
       if (wmOrig) {
         const wm = wmOrig.cloneNode(true);
         wm.removeAttribute('id');
-        page.appendChild(wm);
+        frame.appendChild(wm);
       }
 
       const content = document.createElement('div');
       content.className = 'a4-content print-body';
-      content.style.cssText = 'display:flex;flex-direction:column;height:100%;min-height:100%;box-sizing:border-box;';
+      content.style.cssText = 'display:flex;flex-direction:column;height:100%;min-height:0;flex:1 1 auto;box-sizing:border-box;';
 
       const hdrOrig = sheetEl.querySelector('.exam-header');
       if (hdrOrig) {
@@ -2648,7 +3131,8 @@
       foot.style.paddingTop = '4pt';
       content.appendChild(foot);
 
-      page.appendChild(content);
+      frame.appendChild(content);
+      page.appendChild(frame);
       wrap.appendChild(page);
       return { wrap, page, body, flow, foot };
     }
@@ -2668,9 +3152,12 @@
           const thead = el.querySelector('thead');
           const rows = Array.from(el.querySelectorAll('tbody tr'));
           units.push({ type: 'table', cls: el.className, thead, rows });
+        } else if (el.classList.contains('mcq-two-col')) {
+          const cells = Array.from(el.children);
+          units.push({ type: 'grid', cls: el.className, cells, chunkSize: 2, isMcqGrid: true });
         } else if (el.classList.contains('ak-compact-grid')) {
           const cells = Array.from(el.children);
-          units.push({ type: 'grid', cls: el.className, cells });
+          units.push({ type: 'grid', cls: el.className, cells, chunkSize: 3, isMcqGrid: false });
         } else {
           units.push({
             type: 'node',
@@ -2767,15 +3254,25 @@
             g.className = u.cls;
             return g;
           };
+          const finalizeGrid = (g) => {
+            if (!u.isMcqGrid) return;
+            const kids = Array.from(g.children);
+            if (kids.length < 2) g.classList.add('no-midline');
+            const lastRowStart = (Math.ceil(kids.length / 2) - 1) * 2;
+            kids.forEach((k, idx) => {
+              k.classList.toggle('mcq-no-sep', idx >= lastRowStart);
+            });
+          };
+          const chunkSize = u.chunkSize || 1;
           let curGrid = makeGrid();
           let gridAttached = false;
-          // Chunk cells by row (4 cells per row) or individually so grid splits cleanly
-          for (const cell of u.cells) {
-            const cc = cell.cloneNode(true);
+          // Chunk cells row-by-row (pair-by-pair for 2-col MCQs, 3 per row for compact AK grid)
+          for (let ci = 0; ci < u.cells.length; ci += chunkSize) {
+            const chunk = u.cells.slice(ci, ci + chunkSize).map(c => c.cloneNode(true));
             if (!gridAttached) {
               const prevCount = cur.flow.children.length;
               pendingHeaders.forEach(h => cur.flow.appendChild(h.cloneNode(true)));
-              curGrid.appendChild(cc);
+              chunk.forEach(cc => curGrid.appendChild(cc));
               cur.flow.appendChild(curGrid);
               if (prevCount > 0 && overflows()) {
                 cur.flow.removeChild(curGrid);
@@ -2787,16 +3284,18 @@
               pendingHeaders = [];
               gridAttached = true;
             } else {
-              curGrid.appendChild(cc);
-              if (overflows() && curGrid.children.length > 1) {
-                curGrid.removeChild(cc);
+              chunk.forEach(cc => curGrid.appendChild(cc));
+              if (overflows() && curGrid.children.length > chunk.length) {
+                chunk.forEach(cc => curGrid.removeChild(cc));
+                finalizeGrid(curGrid);
                 cur = createPage();
                 curGrid = makeGrid();
-                curGrid.appendChild(cc);
+                chunk.forEach(cc => curGrid.appendChild(cc));
                 cur.flow.appendChild(curGrid);
               }
             }
           }
+          finalizeGrid(curGrid);
           pendingHeaders = [];
         }
       }
@@ -2914,9 +3413,15 @@
         const subj = activeSubject();
         const chNums = selectedChapterNumbers();
         const totalMarks = selQs.reduce((acc, q) => acc + qMarks(q), 0);
-        const safeSubj = (subj ? subj.shortName || subj.name : 'Paper').replace(/[^\w\u0A80-\u0AFF]+/g, '_');
-        const dateTag = new Date().toISOString().slice(0, 10);
-        const fileName = `AcharyaDesk_${safeSubj}_Ch${chNums.join('-') || 'All'}_${dateTag}.pdf`;
+        const slugPart = (s, fb) => {
+          const t = String(s || '').trim();
+          if (t === 'શુભમ સ્કૂલ') return 'Shubham_School';
+          return t.replace(/[^\w\u0A80-\u0AFF]+/g, '_').replace(/^_+|_+$/g, '') || fb;
+        };
+        const safeSchool = slugPart(st.school, 'School');
+        const safeSubj = slugPart(subj ? (subj.shortName || subj.name) : '', 'Subject');
+        const safeStd = slugPart(pack ? (pack.shortTitle || pack.stdLabel) : '', 'Std');
+        const fileName = `${safeSchool}_${safeSubj}_${safeStd}_Question_Paper.pdf`;
 
         const pdfBlob = pdf.output('blob');
         if (lastPdfBlobUrl) {
@@ -3424,9 +3929,10 @@
           st.localPacks[p.id] = p;
         });
 
-        // Idempotently stash any OCR questions inside legacy combined std12_science pack
-        const leg = st.localPacks['std12_science'];
-        if (leg && Array.isArray(leg.questions)) {
+        // Idempotently stash any OCR questions inside legacy combined std12_science & std11_science packs
+        const stashLegacyOcr = async (legacyPackId, stashKey) => {
+          const leg = st.localPacks[legacyPackId];
+          if (!leg || !Array.isArray(leg.questions)) return;
           const ocrBySub = {};
           leg.questions.forEach(q => {
             if (q.source === 'pdf-ocr' && q.subject) {
@@ -3434,18 +3940,19 @@
               ocrBySub[q.subject].push(q);
             }
           });
-          if (Object.keys(ocrBySub).length) {
-            const prevRec = await idbGet(STORE_META, 'legacyStd12Ocr').catch(() => null);
-            const stash = (prevRec && prevRec.value) ? prevRec.value : {};
-            Object.entries(ocrBySub).forEach(([sid, arr]) => {
-              const ex = Array.isArray(stash[sid]) ? stash[sid] : [];
-              const seen = new Set(ex.map(x => x.id));
-              arr.forEach(x => { if (!seen.has(x.id)) { ex.push(x); seen.add(x.id); } });
-              stash[sid] = ex;
-            });
-            await idbPut(STORE_META, { key: 'legacyStd12Ocr', value: stash }).catch(() => {});
-          }
-        }
+          if (!Object.keys(ocrBySub).length) return;
+          const prevRec = await idbGet(STORE_META, stashKey).catch(() => null);
+          const stash = (prevRec && prevRec.value) ? prevRec.value : {};
+          Object.entries(ocrBySub).forEach(([sid, arr]) => {
+            const ex = Array.isArray(stash[sid]) ? stash[sid] : [];
+            const seen = new Set(ex.map(x => x.id));
+            arr.forEach(x => { if (!seen.has(x.id)) { ex.push(x); seen.add(x.id); } });
+            stash[sid] = ex;
+          });
+          await idbPut(STORE_META, { key: stashKey, value: stash }).catch(() => {});
+        };
+        await stashLegacyOcr('std12_science', 'legacyStd12Ocr');
+        await stashLegacyOcr('std11_science', 'legacyStd11Ocr');
 
         const draftRec = await idbGet(STORE_META, 'draftPaper');
         if (draftRec && draftRec.value) {

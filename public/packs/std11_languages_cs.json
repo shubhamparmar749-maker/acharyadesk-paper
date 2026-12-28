@@ -1,0 +1,594 @@
+{
+  "id": "std11_languages_cs",
+  "version": "1.0.0",
+  "updatedAt": "2026-12-28T14:25:17Z",
+  "title": "ધોરણ 11 સાયન્સ — અંગ્રેજી, સંસ્કૃત & કમ્પ્યુટર",
+  "shortTitle": "Std 11 Lang/CS",
+  "stdLabel": "ધોરણ 11",
+  "subjects": [
+    {
+      "id": "english",
+      "name": "અંગ્રેજી (SL)",
+      "shortName": "English",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "Unit 1 : The Journey of My Life & The Wild Saviour"
+        },
+        {
+          "num": 2,
+          "name": "Unit 2 : Autofab Technology & The Secret of the Machine"
+        },
+        {
+          "num": 3,
+          "name": "Unit 3 : Females for Forestry & Woodman, Spare that Tree"
+        },
+        {
+          "num": 4,
+          "name": "Unit 4 : Mind, Body, Medicine"
+        },
+        {
+          "num": 5,
+          "name": "Grammar : Tenses, Voices & Reported Speech"
+        }
+      ]
+    },
+    {
+      "id": "sanskrit",
+      "name": "સંસ્કૃત",
+      "shortName": "Sanskrit",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "वेदामृतम् (વેદામૃતમ્)"
+        },
+        {
+          "num": 2,
+          "name": "व्याकरणम् : सन्धि, समास एवं विभक्ति"
+        },
+        {
+          "num": 3,
+          "name": "संस्कृत साहित्य एवं सुभाषितानि"
+        }
+      ]
+    },
+    {
+      "id": "computer",
+      "name": "કમ્પ્યુટર અધ્યયન",
+      "shortName": "Computer",
+      "chapters": [
+        {
+          "num": 1,
+          "name": "મલ્ટીમીડિયાનો પરિચય"
+        },
+        {
+          "num": 2,
+          "name": "એનિમેશન ટૂલ : સિનફિગ (Synfig)"
+        },
+        {
+          "num": 3,
+          "name": "સિનફિગ વડે એનિમેશન બનાવવું"
+        },
+        {
+          "num": 4,
+          "name": "લેયરનો પરિચય"
+        },
+        {
+          "num": 5,
+          "name": "સિનફિગમાં ચિત્રોનો ઉપયોગ"
+        },
+        {
+          "num": 6,
+          "name": "ઉબુન્ટુ લિનક્સના મૂળભૂત કમાન્ડ્સ"
+        },
+        {
+          "num": 7,
+          "name": "વિમ (Vim) એડિટર અને મૂળભૂત સ્ક્રિપ્ટિંગ"
+        },
+        {
+          "num": 8,
+          "name": "એડવાન્સ સ્ક્રિપ્ટિંગ"
+        },
+        {
+          "num": 9,
+          "name": "ડેટાબેઝ મેનેજમેન્ટ સિસ્ટમ (DBMS) નો પરિચય"
+        },
+        {
+          "num": 10,
+          "name": "ટેબલ સાથે કાર્ય"
+        },
+        {
+          "num": 11,
+          "name": "ક્વેરી વડે ડેટા મેળવવો"
+        },
+        {
+          "num": 12,
+          "name": "ફોર્મ અને રિપોર્ટ"
+        },
+        {
+          "num": 13,
+          "name": "વર્તમાન પ્રવાહો અને ટેકનોલોજી"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "e11_c1_m1",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "Who was the first female amputee (with an artificial leg) to scale Mount Everest?",
+      "opts": [
+        "(A) Bachendri Pal",
+        "(B) Arunima Sinha",
+        "(C) Santosh Yadav",
+        "(D) Kalpana Chawla"
+      ],
+      "ans": "(B) Arunima Sinha",
+      "exp": "She was a national-level volleyball player admitted to AIIMS, Delhi after a train accident.",
+      "subject": "english"
+    },
+    {
+      "id": "e11_c1_m2",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "Who was Arunima Sinha's mountain guide during her Everest climb?",
+      "opts": [
+        "(A) Alibhai",
+        "(B) Neema Kancha",
+        "(C) Tenzing",
+        "(D) Sahib"
+      ],
+      "ans": "(B) Neema Kancha",
+      "exp": "From 'The Journey of My Life: From Earth to Everest'.",
+      "subject": "english"
+    },
+    {
+      "id": "e11_c1_tf1",
+      "ch": 1,
+      "cat": "tf",
+      "defaultMarks": 1,
+      "q": "Arunima Sinha was inspired by Bachendri Pal to scale Mount Everest.",
+      "ans": "ખરું",
+      "exp": "Unit 1 Read 1.",
+      "subject": "english"
+    },
+    {
+      "id": "e11_c1_th1",
+      "ch": 1,
+      "cat": "theory",
+      "defaultMarks": 2,
+      "q": "Why did Arunima have to fight with some thugs in the train?",
+      "ans": "Arunima had to fight with some thugs in the train because they tried to snatch her golden chain.",
+      "exp": "She fought back bravely and was thrown out of the speeding train.",
+      "subject": "english"
+    },
+    {
+      "id": "e11_c2_m1",
+      "ch": 2,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "Who is the Palanpur youth known for SixthSense technology and Head of Think Tank Team?",
+      "opts": [
+        "(A) Pranav Mistry",
+        "(B) Sundar Pichai",
+        "(C) Satya Nadella",
+        "(D) Nandan Nilekani"
+      ],
+      "ans": "(A) Pranav Mistry",
+      "exp": "He studied in Gujarati medium before achieving global tech fame.",
+      "subject": "english"
+    },
+    {
+      "id": "e11_c2_tf1",
+      "ch": 2,
+      "cat": "tf",
+      "defaultMarks": 1,
+      "q": "In 'The Secret of the Machines', machines are described as children of our brain.",
+      "ans": "ખરું",
+      "exp": "Poem by Rudyard Kipling.",
+      "subject": "english"
+    },
+    {
+      "id": "e11_c3_m1",
+      "ch": 3,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "In which movement did villagers embrace trees to protect forests?",
+      "opts": [
+        "(A) Green Movement",
+        "(B) Chipko Movement",
+        "(C) Quit India",
+        "(D) Save Soil"
+      ],
+      "ans": "(B) Chipko Movement",
+      "exp": "Unit 3 Read 1: Females for Forestry.",
+      "subject": "english"
+    },
+    {
+      "id": "e11_c3_th1",
+      "ch": 3,
+      "cat": "theory",
+      "defaultMarks": 2,
+      "q": "What is the central message of 'Woodman, Spare that Tree'?",
+      "ans": "The poet requests the woodman not to cut down the old oak tree because it is deeply connected with his childhood memories.",
+      "exp": "Written by George Pope Morris.",
+      "subject": "english"
+    },
+    {
+      "id": "e11_c4_m1",
+      "ch": 4,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "According to Ayurveda, good health requires balance among ____.",
+      "opts": [
+        "(A) mind, body, and soul",
+        "(B) wealth and power",
+        "(C) sleep only",
+        "(D) medicine only"
+      ],
+      "ans": "(A) mind, body, and soul",
+      "exp": "Unit 4: Mind, Body, Medicine.",
+      "subject": "english"
+    },
+    {
+      "id": "e11_c5_m1",
+      "ch": 5,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "Choose the correct passive voice: 'They play cricket every Sunday.'",
+      "opts": [
+        "(A) Cricket is played by them every Sunday.",
+        "(B) Cricket was played by them.",
+        "(C) Cricket is play by them.",
+        "(D) Cricket has played by them."
+      ],
+      "ans": "(A) Cricket is played by them every Sunday.",
+      "exp": "Simple Present Passive: is/am/are + V3.",
+      "subject": "english"
+    },
+    {
+      "id": "e11_c5_f1",
+      "ch": 5,
+      "cat": "fib",
+      "defaultMarks": 1,
+      "q": "She ____ to school every day. (go)",
+      "ans": "goes",
+      "exp": "Third person singular takes -es in Simple Present Tense.",
+      "subject": "english"
+    },
+    {
+      "id": "san11_c1_m1",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "'वेदाः' शब्दस्य अर्थः कः?",
+      "opts": [
+        "(A) જ્ઞાન / વિદ્યા",
+        "(B) યુદ્ધ",
+        "(C) નગર",
+        "(D) પર્વત"
+      ],
+      "ans": "(A) જ્ઞાન / વિદ્યા",
+      "exp": "વિદ્ ધાતુ પરથી 'વેદ' શબ્દ બન્યો છે.",
+      "subject": "sanskrit"
+    },
+    {
+      "id": "san11_c1_m2",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "સૌથી પ્રાચીન વેદ કયો માનવામાં આવે છે?",
+      "opts": [
+        "(A) ઋગ્વેદ",
+        "(B) યજુર્વેદ",
+        "(C) સામવેદ",
+        "(D) અથર્વવેદ"
+      ],
+      "ans": "(A) ઋગ્વેદ",
+      "exp": "ઋગ્વેદમાં સ્તુતિમંત્રોનો સંગ્રહ છે.",
+      "subject": "sanskrit"
+    },
+    {
+      "id": "san11_c2_m1",
+      "ch": 2,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "'रमा + ईशः' अस्य सन्धिः कः?",
+      "opts": [
+        "(A) रमेशः",
+        "(B) रमाशः",
+        "(C) रमीशः",
+        "(D) रामेशः"
+      ],
+      "ans": "(A) रमेशः",
+      "exp": "આ + ઈ = એ (ગુણ સ્વર સંધિ).",
+      "subject": "sanskrit"
+    },
+    {
+      "id": "san11_c2_m2",
+      "ch": 2,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "'राजपुरुषः' अत्र कः समासः?",
+      "opts": [
+        "(A) तत्पुरुषः",
+        "(B) द्वन्द्वः",
+        "(C) द्विगुः",
+        "(D) बहुव्रीहिः"
+      ],
+      "ans": "(A) तत्पुरुषः",
+      "exp": "રાજ્ઞઃ પુરુષઃ — ષષ્ઠી તત્પુરુષ સમાસ.",
+      "subject": "sanskrit"
+    },
+    {
+      "id": "san11_c3_m1",
+      "ch": 3,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "'अभिज्ञानशाकुन्तलम्' नाटकस्य रचयिता कः?",
+      "opts": [
+        "(A) महाकविः कालिदासः",
+        "(B) भासः",
+        "(C) भवभूतिः",
+        "(D) बाणभट्टः"
+      ],
+      "ans": "(A) महाकविः कालिदासः",
+      "exp": "વિશ્વપ્રસિદ્ધ સંસ્કૃત નાટક.",
+      "subject": "sanskrit"
+    },
+    {
+      "id": "san11_c3_th1",
+      "ch": 3,
+      "cat": "theory",
+      "defaultMarks": 2,
+      "q": "વેદના ચાર નામ લખો.",
+      "ans": "ઋગ્વેદ, યજુર્વેદ, સામવેદ અને અથર્વવેદ.",
+      "exp": "ભારતીય સંસ્કૃતિના મૂળભૂત ગ્રંથો.",
+      "subject": "sanskrit"
+    },
+    {
+      "id": "cmp11_c1_m1",
+      "ch": 1,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "મલ્ટીમીડિયામાં કેટલા મુખ્ય ઘટકો (Elements) નો સમાવેશ થાય છે?",
+      "opts": [
+        "(A) 3",
+        "(B) 4",
+        "(C) 5",
+        "(D) 6"
+      ],
+      "ans": "(C) 5",
+      "exp": "ટેક્સ્ટ, ઓડિયો, ગ્રાફિક્સ (ચિત્ર), વિડિયો અને એનિમેશન.",
+      "subject": "computer"
+    },
+    {
+      "id": "cmp11_c2_m1",
+      "ch": 2,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "Synfig Studio માં બનાવેલી ફાઈલનું મૂળભૂત એક્સટેન્શન (Extension) શું હોય છે?",
+      "opts": [
+        "(A) .sif / .sifz",
+        "(B) .png",
+        "(C) .mp4",
+        "(D) .doc"
+      ],
+      "ans": "(A) .sif / .sifz",
+      "exp": "અનકમ્પ્રેસ્ડ માટે .sif અને કમ્પ્રેસ્ડ માટે .sifz.",
+      "subject": "computer"
+    },
+    {
+      "id": "cmp11_c3_m1",
+      "ch": 3,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "Synfig માં બે કીફ્રેમ વચ્ચે આપોઆપ ફ્રેમ જનરેટ થવાની પ્રક્રિયાને શું કહે છે?",
+      "opts": [
+        "(A) ટ્વીનિંગ (Tweening)",
+        "(B) રેન્ડરિંગ",
+        "(C) મોર્ફિંગ",
+        "(D) કમ્પાઇલિંગ"
+      ],
+      "ans": "(A) ટ્વીનિંગ (Tweening)",
+      "exp": "સરળ એનિમેશન માટે ટ્વીનિંગ વપરાય છે.",
+      "subject": "computer"
+    },
+    {
+      "id": "cmp11_c4_m1",
+      "ch": 4,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "Synfig માં બે લેયરને ભેગા કરી એક જૂથ બનાવવા કયો વિકલ્પ વપરાય છે?",
+      "opts": [
+        "(A) Encapsulate",
+        "(B) Delete",
+        "(C) Duplicate",
+        "(D) Export"
+      ],
+      "ans": "(A) Encapsulate",
+      "exp": "લેયર પેનલમાં Encapsulate વિકલ્પ.",
+      "subject": "computer"
+    },
+    {
+      "id": "cmp11_c5_m1",
+      "ch": 5,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "Synfig માં ચિત્ર (Image) ઉમેરવા માટે કયો શોર્ટકટ વપરાય છે?",
+      "opts": [
+        "(A) Ctrl + I",
+        "(B) Ctrl + O",
+        "(C) Ctrl + S",
+        "(D) Ctrl + P"
+      ],
+      "ans": "(A) Ctrl + I",
+      "exp": "File → Import (Ctrl+I).",
+      "subject": "computer"
+    },
+    {
+      "id": "cmp11_c6_m1",
+      "ch": 6,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "Ubuntu Linux માં વર્તમાન ડિરેક્ટરીનો પાથ જોવા કયો કમાન્ડ વપરાય છે?",
+      "opts": [
+        "(A) pwd",
+        "(B) ls",
+        "(C) cal",
+        "(D) date"
+      ],
+      "ans": "(A) pwd",
+      "exp": "pwd = Print Working Directory.",
+      "subject": "computer"
+    },
+    {
+      "id": "cmp11_c6_m2",
+      "ch": 6,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "Linux માં કેલેન્ડર જોવા માટે કયો કમાન્ડ વપરાય છે?",
+      "opts": [
+        "(A) cal",
+        "(B) time",
+        "(C) bc",
+        "(D) clear"
+      ],
+      "ans": "(A) cal",
+      "exp": "ચાલુ મહિનાનું અથવા વર્ષનું કેલેન્ડર બતાવે.",
+      "subject": "computer"
+    },
+    {
+      "id": "cmp11_c7_m1",
+      "ch": 7,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "Vim એડિટરનું પૂરું નામ શું છે?",
+      "opts": [
+        "(A) Vi Improved",
+        "(B) Visual Image Mode",
+        "(C) Virtual Input Manager",
+        "(D) Video Interface Mode"
+      ],
+      "ans": "(A) Vi Improved",
+      "exp": "Vim 3 મોડમાં કાર્ય કરે છે: Command, Insert, Last Line.",
+      "subject": "computer"
+    },
+    {
+      "id": "cmp11_c7_m2",
+      "ch": 7,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "Vim એડિટર શરૂ કરતી વખતે તે ડિફોલ્ટ રૂપે કયા મોડમાં ખુલે છે?",
+      "opts": [
+        "(A) Command Mode",
+        "(B) Insert Mode",
+        "(C) Visual Mode",
+        "(D) Run Mode"
+      ],
+      "ans": "(A) Command Mode",
+      "exp": "i દબાવવાથી Insert Mode માં જઈ શકાય.",
+      "subject": "computer"
+    },
+    {
+      "id": "cmp11_c8_m1",
+      "ch": 8,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "Linux શેલ સ્ક્રિપ્ટમાં નિર્ણય લેવા માટે કયા સ્ટેટમેન્ટનો ઉપયોગ થાય છે?",
+      "opts": [
+        "(A) if...then...fi",
+        "(B) print",
+        "(C) echo",
+        "(D) read"
+      ],
+      "ans": "(A) if...then...fi",
+      "exp": "Conditional branching માટે if...fi વપરાય.",
+      "subject": "computer"
+    },
+    {
+      "id": "cmp11_c9_m1",
+      "ch": 9,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "DBMS નું પૂરું નામ શું છે?",
+      "opts": [
+        "(A) Database Management System",
+        "(B) Data Basic Memory Store",
+        "(C) Digital Binary Main System",
+        "(D) Drive Backup Mode"
+      ],
+      "ans": "(A) Database Management System",
+      "exp": "OpenOffice Base એ RDBMS સોફ્ટવેર છે.",
+      "subject": "computer"
+    },
+    {
+      "id": "cmp11_c10_m1",
+      "ch": 10,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "ટેબલમાં દરેક રેકોર્ડને અનન્ય (Unique) રીતે ઓળખવા માટે કઈ કી વપરાય છે?",
+      "opts": [
+        "(A) Primary Key",
+        "(B) Foreign Key",
+        "(C) Alt Key",
+        "(D) Shift Key"
+      ],
+      "ans": "(A) Primary Key",
+      "exp": "Primary Key NULL અથવા ડુપ્લિકેટ હોઈ શકતી નથી.",
+      "subject": "computer"
+    },
+    {
+      "id": "cmp11_c11_m1",
+      "ch": 11,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "ડેટાબેઝમાંથી શરત મુજબ ચોક્કસ ડેટા મેળવવા શેનો ઉપયોગ થાય છે?",
+      "opts": [
+        "(A) Query",
+        "(B) Form",
+        "(C) Report",
+        "(D) Slide"
+      ],
+      "ans": "(A) Query",
+      "exp": "SQL માં SELECT કમાન્ડ વપરાય.",
+      "subject": "computer"
+    },
+    {
+      "id": "cmp11_c12_m1",
+      "ch": 12,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "ડેટાબેઝમાં માહિતીને પ્રિન્ટ કરવા યોગ્ય આકર્ષક સ્વરૂપમાં રજૂ કરવા શું વપરાય?",
+      "opts": [
+        "(A) Report",
+        "(B) Table",
+        "(C) Key",
+        "(D) Field"
+      ],
+      "ans": "(A) Report",
+      "exp": "ડેટા એન્ટ્રી માટે Form અને પ્રિન્ટિંગ માટે Report.",
+      "subject": "computer"
+    },
+    {
+      "id": "cmp11_c13_m1",
+      "ch": 13,
+      "cat": "mcq",
+      "defaultMarks": 1,
+      "q": "RFID નું પૂરું નામ શું છે?",
+      "opts": [
+        "(A) Radio Frequency Identification",
+        "(B) Real File ID",
+        "(C) Rapid Flash Index Data",
+        "(D) Remote Form Input Device"
+      ],
+      "ans": "(A) Radio Frequency Identification",
+      "exp": "મોબાઇલ/ક્લાઉડ/ગ્રીન કમ્પ્યુટિંગ સાથેનું પ્રકરણ.",
+      "subject": "computer"
+    }
+  ],
+  "textbooks": []
+}

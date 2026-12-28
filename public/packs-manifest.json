@@ -1,7 +1,7 @@
 {
   "app": "AcharyaDesk Paper App",
-  "manifestVersion": "4.0.0",
-  "updatedAt": "2026-12-28T14:18:25Z",
+  "manifestVersion": "5.0.0",
+  "updatedAt": "2026-12-28T16:54:49Z",
   "packs": [
     {
       "id": "std1_4",
@@ -37,13 +37,13 @@
       ],
       "chaptersCount": 7,
       "questionsCount": 14,
-      "sizeKB": 8,
+      "sizeKB": 9,
       "dataUrl": "./packs/std5_8.json"
     },
     {
       "id": "std9_10",
-      "version": "2.2.0",
-      "updatedAt": "2026-12-27T14:06:00Z",
+      "version": "3.0.0",
+      "updatedAt": "2026-12-28T14:30:00Z",
       "title": "ધોરણ 9–10 (માધ્યમિક / SSC)",
       "shortTitle": "Std 9–10",
       "stdLabel": "ધોરણ 9–10",
@@ -58,51 +58,112 @@
         "સંસ્કૃત",
         "કમ્પ્યુટર અધ્યયન"
       ],
-      "chaptersCount": 29,
-      "questionsCount": 51,
-      "sizeKB": 30,
+      "chaptersCount": 49,
+      "questionsCount": 191,
+      "sizeKB": 125,
       "dataUrl": "./packs/std9_10.json"
     },
     {
       "id": "std11_12_commerce",
-      "version": "2.1.0",
-      "updatedAt": "2026-12-27T14:05:00Z",
+      "version": "3.0.0",
+      "updatedAt": "2026-12-28T16:54:24Z",
       "title": "ધોરણ 11–12 કોમર્સ",
-      "shortTitle": "11–12 Commerce",
+      "shortTitle": "Std 11–12 Commerce",
       "stdLabel": "ધોરણ 11–12 કોમર્સ",
-      "subjectsCount": 4,
+      "subjectsCount": 5,
       "subjectNames": [
         "નામાના મૂળતત્ત્વો",
         "આંકડાશાસ્ત્ર",
         "અર્થશાસ્ત્ર",
-        "વાણિજ્ય વ્યવસ્થા (BA)"
+        "વાણિજ્ય વ્યવસ્થા (BA)",
+        "S.P. & C.C."
       ],
-      "chaptersCount": 6,
-      "questionsCount": 10,
-      "sizeKB": 7,
+      "chaptersCount": 24,
+      "questionsCount": 125,
+      "sizeKB": 59,
       "dataUrl": "./packs/std11_12_commerce.json"
     },
     {
-      "id": "std11_science",
-      "version": "3.2.0",
-      "updatedAt": "2026-12-28T12:08:14Z",
-      "title": "ધોરણ 11 સાયન્સ",
-      "shortTitle": "Std 11 Science",
+      "id": "std11_physics",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-28T14:27:28Z",
+      "title": "ધોરણ 11 સાયન્સ — ભૌતિક વિજ્ઞાન",
+      "shortTitle": "Std 11 Physics",
       "stdLabel": "ધોરણ 11",
-      "subjectsCount": 7,
+      "subjectsCount": 1,
       "subjectNames": [
-        "ભૌતિક વિજ્ઞાન",
-        "રસાયણ વિજ્ઞાન",
-        "ગણિત",
-        "જીવ વિજ્ઞાન",
-        "અંગ્રેજી (SL)",
-        "કમ્પ્યુટર અધ્યયન",
-        "સંસ્કૃત"
+        "ભૌતિક વિજ્ઞાન"
       ],
-      "chaptersCount": 77,
-      "questionsCount": 404,
-      "sizeKB": 263,
-      "dataUrl": "./packs/std11_science.json"
+      "chaptersCount": 14,
+      "questionsCount": 211,
+      "sizeKB": 175,
+      "dataUrl": "./packs/std11_physics.json"
+    },
+    {
+      "id": "std11_chemistry",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-28T14:27:44Z",
+      "title": "ધોરણ 11 સાયન્સ — રસાયણ વિજ્ઞાન",
+      "shortTitle": "Std 11 Chem",
+      "stdLabel": "ધોરણ 11",
+      "subjectsCount": 1,
+      "subjectNames": [
+        "રસાયણ વિજ્ઞાન"
+      ],
+      "chaptersCount": 9,
+      "questionsCount": 114,
+      "sizeKB": 84,
+      "dataUrl": "./packs/std11_chemistry.json"
+    },
+    {
+      "id": "std11_maths",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-28T16:52:02Z",
+      "title": "ધોરણ 11 સાયન્સ — ગણિત",
+      "shortTitle": "Std 11 Maths",
+      "stdLabel": "ધોરણ 11",
+      "subjectsCount": 1,
+      "subjectNames": [
+        "ગણિત"
+      ],
+      "chaptersCount": 14,
+      "questionsCount": 140,
+      "sizeKB": 59,
+      "dataUrl": "./packs/std11_maths.json"
+    },
+    {
+      "id": "std11_biology",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-28T14:27:49Z",
+      "title": "ધોરણ 11 સાયન્સ — જીવ વિજ્ઞાન",
+      "shortTitle": "Std 11 Bio",
+      "stdLabel": "ધોરણ 11",
+      "subjectsCount": 1,
+      "subjectNames": [
+        "જીવ વિજ્ઞાન"
+      ],
+      "chaptersCount": 19,
+      "questionsCount": 158,
+      "sizeKB": 134,
+      "dataUrl": "./packs/std11_biology.json"
+    },
+    {
+      "id": "std11_languages_cs",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-28T14:25:17Z",
+      "title": "ધોરણ 11 સાયન્સ — અંગ્રેજી, સંસ્કૃત & કમ્પ્યુટર",
+      "shortTitle": "Std 11 Lang/CS",
+      "stdLabel": "ધોરણ 11",
+      "subjectsCount": 3,
+      "subjectNames": [
+        "અંગ્રેજી (SL)",
+        "સંસ્કૃત",
+        "કમ્પ્યુટર અધ્યયન"
+      ],
+      "chaptersCount": 21,
+      "questionsCount": 32,
+      "sizeKB": 19,
+      "dataUrl": "./packs/std11_languages_cs.json"
     },
     {
       "id": "std12_physics",
@@ -117,7 +178,7 @@
       ],
       "chaptersCount": 14,
       "questionsCount": 180,
-      "sizeKB": 144,
+      "sizeKB": 180,
       "dataUrl": "./packs/std12_physics.json"
     },
     {
@@ -187,9 +248,9 @@
     },
     {
       "id": "gujcet_neet",
-      "version": "2.2.0",
-      "updatedAt": "2026-12-27",
-      "title": "GUJCET / NEET પ્રેક્ટિસ",
+      "version": "3.0.0",
+      "updatedAt": "2026-12-28T16:53:23Z",
+      "title": "GUJCET / NEET — પ્રેક્ટિસ બેંક",
       "shortTitle": "GUJCET / NEET",
       "stdLabel": "GUJCET / NEET",
       "subjectsCount": 2,
@@ -197,9 +258,9 @@
         "GUJCET MCQ બેંક",
         "NEET પ્રેક્ટિસ બેંક"
       ],
-      "chaptersCount": 3,
-      "questionsCount": 33,
-      "sizeKB": 25,
+      "chaptersCount": 6,
+      "questionsCount": 183,
+      "sizeKB": 103,
       "dataUrl": "./packs/gujcet_neet.json"
     }
   ]

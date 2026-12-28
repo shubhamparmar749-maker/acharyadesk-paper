@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'acharyadesk-paper-shell-v4.1';
+const SHELL_CACHE = 'acharyadesk-paper-shell-v5.0';
 const SHELL_FILES = [
   './',
   './index.html',
