@@ -1,0 +1,36 @@
+/* Bundled Noto Sans Gujarati for 100% offline Gujarati shaping & PDF rendering */
+@font-face {
+  font-family: 'Noto Sans Gujarati';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('./fonts/noto-gu-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans Gujarati';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('./fonts/noto-gu-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans Gujarati';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('./fonts/noto-gu-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans Gujarati';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('./fonts/noto-gu-700.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans Gujarati';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url('./fonts/noto-gu-700.woff2') format('woff2');
+}

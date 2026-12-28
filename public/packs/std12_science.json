@@ -1,19 +1,15 @@
 {
   "id": "std12_science",
   "version": "3.0.0",
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28T12:08:14Z",
   "title": "ધોરણ 12 સાયન્સ",
   "shortTitle": "Std 12 Science",
   "stdLabel": "ધોરણ 12",
-  "driveFolderId": "",
-  "driveFolderUrl": "",
   "subjects": [
     {
       "id": "physics",
       "name": "ભૌતિક વિજ્ઞાન",
       "shortName": "Physics",
-      "driveFolderId": "",
-      "driveFolderUrl": "",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -78,8 +74,6 @@
       "id": "chemistry",
       "name": "રસાયણ વિજ્ઞાન",
       "shortName": "Chemistry",
-      "driveFolderId": "",
-      "driveFolderUrl": "",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -96,8 +90,6 @@
       "id": "maths",
       "name": "ગણિત",
       "shortName": "Maths",
-      "driveFolderId": "",
-      "driveFolderUrl": "",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -114,8 +106,6 @@
       "id": "biology",
       "name": "જીવ વિજ્ઞાન",
       "shortName": "Biology",
-      "driveFolderId": "",
-      "driveFolderUrl": "",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -132,8 +122,6 @@
       "id": "english",
       "name": "અંગ્રેજી",
       "shortName": "English",
-      "driveFolderId": "",
-      "driveFolderUrl": "",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -146,8 +134,6 @@
       "id": "sanskrit",
       "name": "સંસ્કૃત",
       "shortName": "Sanskrit",
-      "driveFolderId": "",
-      "driveFolderUrl": "",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -418,22 +404,6 @@
       ],
       "ans": "(A) ઋગ્વેદ",
       "exp": "ઋગ્વેદના પ્રથમ મંડળનું પ્રથમ સૂક્ત."
-    },
-    {
-      "id": "p12_c1_m1",
-      "subject": "physics",
-      "ch": 1,
-      "cat": "mcq",
-      "defaultMarks": 1,
-      "q": "વિદ્યુતક્ષેત્રની તીવ્રતા (E) નો SI એકમ કયો છે?",
-      "opts": [
-        "(A) N/C",
-        "(B) C/N",
-        "(C) J/C",
-        "(D) N·m"
-      ],
-      "ans": "(A) N/C",
-      "exp": "E = F/q ⇒ એકમ N/C (અથવા V/m)."
     },
     {
       "id": "p12_c1_m2",

@@ -1,13 +1,31 @@
-const SHELL_CACHE = 'acharyadesk-paper-shell-v3.6';
+const SHELL_CACHE = 'acharyadesk-paper-shell-v4.0';
 const SHELL_FILES = [
   './',
   './index.html',
-  './manifest.json'
+  './manifest.json',
+  './packs-manifest.json',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-512-maskable.png',
+  './vendor/fonts.css',
+  './vendor/fonts/noto-gu-400.woff2',
+  './vendor/fonts/noto-gu-600.woff2',
+  './vendor/fonts/noto-gu-700.woff2',
+  './vendor/tailwindcss.min.js',
+  './vendor/html-to-image.js',
+  './vendor/html2canvas.min.js',
+  './vendor/jspdf.umd.min.js'
 ];
 
 self.addEventListener('install', event => {
   event.waitUntil(
-    caches.open(SHELL_CACHE).then(cache => cache.addAll(SHELL_FILES)).catch(() => {})
+    caches.open(SHELL_CACHE).then(cache =>
+      Promise.all(
+        SHELL_FILES.map(url =>
+          cache.add(new Request(url, { cache: 'reload' })).catch(() => {})
+        )
+      )
+    )
   );
   self.skipWaiting();
 });
@@ -32,7 +50,21 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // Network-first for same-origin app shell & manifest so online updates ALWAYS apply immediately
+  // Immutable-like vendor assets & icons: cache-first so offline cold start is instant
+  if (url.origin === self.location.origin && (url.pathname.includes('/vendor/') || url.pathname.includes('/icons/'))) {
+    event.respondWith(
+      caches.match(req).then(cached => cached || fetch(req).then(res => {
+        if (res.ok) {
+          const copy = res.clone();
+          caches.open(SHELL_CACHE).then(c => c.put(req, copy)).catch(() => {});
+        }
+        return res;
+      }))
+    );
+    return;
+  }
+
+  // Network-first for app shell & manifests so online updates ALWAYS apply immediately
   if (url.origin === self.location.origin) {
     event.respondWith(
       fetch(req, { cache: 'no-store' })
@@ -48,7 +80,7 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // External CDN assets: cache-first with network fallback
+  // Optional external assets (e.g. OCR runtime when online): cache-first with network fallback
   event.respondWith(
     caches.match(req).then(cached => cached || fetch(req))
   );

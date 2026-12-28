@@ -1,171 +1,37 @@
 {
-  "app": "AcharyaDesk Paper App",
-  "manifestVersion": "3.2.0",
-  "updatedAt": "2026-12-27T16:08:36Z",
-  "rootDriveFolderId": "",
-  "rootDriveFolderUrl": "",
-  "officialPortals": [],
-  "extraDriveResources": [],
-  "packs": [
+  "name": "AcharyaDesk Paper — પ્રશ્નપત્ર અને આન્સર કી જનરેટર",
+  "short_name": "AcharyaDesk",
+  "description": "ઓફલાઇન ગુજરાતી A4 પ્રશ્નપત્ર અને આન્સર કી જનરેટર (ધોરણ 1 થી 12, GUJCET/NEET)",
+  "lang": "gu",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#1E1B4B",
+  "background_color": "#EEF2F6",
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "icons": [
     {
-      "id": "std1_4",
-      "version": "2.1.0",
-      "updatedAt": "2026-12-27T14:05:00Z",
-      "title": "ધોરણ 1 થી 4 (પ્રાથમિક)",
-      "shortTitle": "Std 1–4",
-      "stdLabel": "ધોરણ 1–4",
-      "subjectsCount": 3,
-      "subjectNames": [
-        "ગુજરાતી",
-        "ગણિત",
-        "પર્યાવરણ (આસપાસ)"
-      ],
-      "chaptersCount": 6,
-      "questionsCount": 13,
-      "textbooksCount": 3,
-      "sizeKB": 7,
-      "dataUrl": "./packs/std1_4.json",
-      "driveFolderId": "",
-      "driveFolderUrl": ""
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "id": "std5_8",
-      "version": "2.1.0",
-      "updatedAt": "2026-12-27T14:05:00Z",
-      "title": "ધોરણ 5 થી 8 (ઉચ્ચ પ્રાથમિક)",
-      "shortTitle": "Std 5–8",
-      "stdLabel": "ધોરણ 5–8",
-      "subjectsCount": 4,
-      "subjectNames": [
-        "વિજ્ઞાન",
-        "ગણિત",
-        "સામાજિક વિજ્ઞાન",
-        "ગુજરાતી"
-      ],
-      "chaptersCount": 7,
-      "questionsCount": 14,
-      "textbooksCount": 3,
-      "sizeKB": 9,
-      "dataUrl": "./packs/std5_8.json",
-      "driveFolderId": "",
-      "driveFolderUrl": ""
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     },
     {
-      "id": "std9_10",
-      "version": "2.2.0",
-      "updatedAt": "2026-12-27T14:06:00Z",
-      "title": "ધોરણ 9–10 (માધ્યમિક / SSC)",
-      "shortTitle": "Std 9–10",
-      "stdLabel": "ધોરણ 9–10",
-      "subjectsCount": 8,
-      "subjectNames": [
-        "વિજ્ઞાન",
-        "ગણિત",
-        "સામાજિક વિજ્ઞાન",
-        "અંગ્રેજી",
-        "ગુજરાતી",
-        "હિન્દી",
-        "સંસ્કૃત",
-        "કમ્પ્યુટર અધ્યયન"
-      ],
-      "chaptersCount": 29,
-      "questionsCount": 51,
-      "textbooksCount": 7,
-      "sizeKB": 32,
-      "dataUrl": "./packs/std9_10.json",
-      "driveFolderId": "",
-      "driveFolderUrl": ""
-    },
-    {
-      "id": "std11_12_commerce",
-      "version": "2.1.0",
-      "updatedAt": "2026-12-27T14:05:00Z",
-      "title": "ધોરણ 11–12 કોમર્સ",
-      "shortTitle": "11–12 Commerce",
-      "stdLabel": "ધોરણ 11–12 કોમર્સ",
-      "subjectsCount": 4,
-      "subjectNames": [
-        "નામાના મૂળતત્ત્વો",
-        "આંકડાશાસ્ત્ર",
-        "અર્થશાસ્ત્ર",
-        "વાણિજ્ય વ્યવસ્થા (BA)"
-      ],
-      "chaptersCount": 6,
-      "questionsCount": 10,
-      "textbooksCount": 3,
-      "sizeKB": 7,
-      "dataUrl": "./packs/std11_12_commerce.json",
-      "driveFolderId": "",
-      "driveFolderUrl": ""
-    },
-    {
-      "id": "std11_science",
-      "version": "3.2.0",
-      "updatedAt": "2026-12-27",
-      "title": "ધોરણ 11 સાયન્સ",
-      "shortTitle": "Std 11 Science",
-      "stdLabel": "ધોરણ 11",
-      "subjectsCount": 7,
-      "subjectNames": [
-        "ભૌતિક વિજ્ઞાન",
-        "રસાયણ વિજ્ઞાન",
-        "ગણિત",
-        "જીવ વિજ્ઞાન",
-        "અંગ્રેજી (SL)",
-        "કમ્પ્યુટર અધ્યયન",
-        "સંસ્કૃત"
-      ],
-      "chaptersCount": 77,
-      "questionsCount": 405,
-      "textbooksCount": 6,
-      "sizeKB": 265,
-      "dataUrl": "./packs/std11_science.json",
-      "driveFolderId": "",
-      "driveFolderUrl": ""
-    },
-    {
-      "id": "std12_science",
-      "version": "3.0.0",
-      "updatedAt": "2026-12-27",
-      "title": "ધોરણ 12 સાયન્સ",
-      "shortTitle": "Std 12 Science",
-      "stdLabel": "ધોરણ 12",
-      "subjectsCount": 6,
-      "subjectNames": [
-        "ભૌતિક વિજ્ઞાન",
-        "રસાયણ વિજ્ઞાન",
-        "ગણિત",
-        "જીવ વિજ્ઞાન",
-        "અંગ્રેજી",
-        "સંસ્કૃત"
-      ],
-      "chaptersCount": 22,
-      "questionsCount": 203,
-      "textbooksCount": 0,
-      "sizeKB": 158,
-      "dataUrl": "./packs/std12_science.json",
-      "driveFolderId": "",
-      "driveFolderUrl": ""
-    },
-    {
-      "id": "gujcet_neet",
-      "version": "2.2.0",
-      "updatedAt": "2026-12-27",
-      "title": "GUJCET / NEET પ્રેક્ટિસ",
-      "shortTitle": "GUJCET / NEET",
-      "stdLabel": "GUJCET / NEET",
-      "subjectsCount": 2,
-      "subjectNames": [
-        "GUJCET MCQ બેંક",
-        "NEET પ્રેક્ટિસ બેંક"
-      ],
-      "chaptersCount": 3,
-      "questionsCount": 33,
-      "textbooksCount": 0,
-      "sizeKB": 25,
-      "dataUrl": "./packs/gujcet_neet.json",
-      "driveFolderId": "",
-      "driveFolderUrl": ""
+      "src": "./icons/icon-512-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

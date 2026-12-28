@@ -5,10 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>આચાર્ય ડેસ્ક પેપર — ઓફલાઇન A4 પેપર જનરેટર</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E1B4B'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif'%3EA%3C/text%3E%3C/svg%3E" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700;800&display=swap" rel="stylesheet" crossorigin="anonymous" />
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <meta name="theme-color" content="#1E1B4B" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="AcharyaDesk" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png" />
+  <link rel="stylesheet" href="./vendor/fonts.css" />
+  <script src="./vendor/tailwindcss.min.js"></script>
+  <script defer src="./vendor/html-to-image.js"></script>
+  <script defer src="./vendor/html2canvas.min.js"></script>
+  <script defer src="./vendor/jspdf.umd.min.js"></script>
   <style>
     :root {
       color-scheme: light;
@@ -913,12 +921,17 @@
                 <div class="text-sm font-extrabold">ધોરણ પસંદ કરો</div>
                 <div class="text-[11px] font-semibold" style="color: var(--ui-muted);">જે ધોરણ પસંદ કરશો તે જ ડાઉનલોડ થશે — પછી 100% ઓફલાઇન ચાલશે.</div>
               </div>
-              <button id="checkUpdatesBtn" type="button" class="ui-btn ui-btn-subtle" style="min-height:38px;font-size:12px;padding:0 10px;">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-                <span>અપડેટ તપાસો</span>
-              </button>
+              <div class="flex items-center gap-1.5">
+                <button id="installAppBtn" type="button" class="hidden ui-btn ui-btn-primary" style="min-height:38px;font-size:12px;padding:0 10px;">
+                  <span>📲 એપ ઇન્સ્ટોલ</span>
+                </button>
+                <button id="checkUpdatesBtn" type="button" class="ui-btn ui-btn-subtle" style="min-height:38px;font-size:12px;padding:0 10px;">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
+                  <span>અપડેટ તપાસો</span>
+                </button>
+              </div>
             </div>
-            <div id="syncStatusMsg" class="hidden text-xs font-bold rounded-xl px-3 py-2 border" style="background: var(--ui-primary-soft); color: var(--ui-primary-soft-ink); border-color: var(--ui-primary);"></div>
+            <div id="syncStatusMsg" role="status" aria-live="polite" class="hidden text-xs font-bold rounded-xl px-3 py-2 border" style="background: var(--ui-primary-soft); color: var(--ui-primary-soft-ink); border-color: var(--ui-primary);"></div>
             <div id="packCardsBody" class="pack-scroll-list"></div>
           </div>
 
@@ -1122,15 +1135,6 @@
               </div>
             </div>
           </div>
-
-          <!-- Online Content Update Source (Hidden from teachers so zero links appear in app) -->
-          <div class="hidden rounded-xl p-2.5 space-y-2 border" style="background:var(--ui-subtle);border-color:var(--ui-border);">
-            <div class="text-xs font-extrabold">ઓનલાઇન અપડેટ</div>
-            <input id="inManifestUrl" type="url" value="./manifest.json" class="ui-field" style="font-size:13px;" />
-            <div class="flex gap-2">
-              <button id="saveManifestBtn" type="button" class="ui-btn ui-btn-subtle flex-1" style="min-height:40px;font-size:12px;">અપડેટ તપાસો</button>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -1308,7 +1312,7 @@
   </div>
 
   <!-- DIRECT PDF STATUS TOAST -->
-  <div id="pdfToast" class="no-print hidden flex flex-wrap items-center gap-2.5" style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:200;background:#0f172a;color:#ffffff;padding:10px 14px;border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.35);max-width:calc(100vw - 24px);font-size:12.5px;font-weight:700;">
+  <div id="pdfToast" role="status" aria-live="polite" class="no-print hidden flex flex-wrap items-center gap-2.5" style="position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:200;background:#0f172a;color:#ffffff;padding:10px 14px;border-radius:14px;box-shadow:0 12px 32px rgba(15,23,42,.35);max-width:calc(100vw - 24px);font-size:12.5px;font-weight:700;">
     <span id="pdfToastMsg">PDF તૈયાર થઈ રહી છે...</span>
     <a id="pdfToastOpen" href="#" target="_blank" rel="noopener" class="hidden" style="background:#10b981;color:#fff;padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:800;text-decoration:none;white-space:nowrap;">PDF ઓપન કરો</a>
     <button id="pdfToastHist" type="button" class="hidden" style="background:#334155;color:#fff;padding:5px 10px;border-radius:8px;font-size:11.5px;font-weight:800;border:none;cursor:pointer;white-space:nowrap;">હિસ્ટ્રી</button>
@@ -1398,7 +1402,7 @@
     const st = {
       tab: 'qs',
       view: 'packs',         // 'packs' | 'chapters' | 'detail'
-      manifestUrl: './manifest.json',
+      manifestUrl: './packs-manifest.json',
       manifest: null,        // loaded manifest JSON
       localPacks: {},        // { [packId]: packMeta + full data }
       downloadingId: null,
@@ -1683,18 +1687,58 @@
         renderPackCards();
 
         const data = await res.json();
-        data.questions.forEach(q => {
-          q.assignedSec = null;
-          q.customMarks = null;
-          q.addedOrder = 0;
+        const prev = st.localPacks[data.id];
+        const prevSelMap = {};
+        const ocrQs = [];
+        if (prev && Array.isArray(prev.questions)) {
+          prev.questions.forEach(q => {
+            if (q.assignedSec) {
+              prevSelMap[q.id] = { assignedSec: q.assignedSec, customMarks: q.customMarks, addedOrder: q.addedOrder || 0 };
+            }
+            if (q.source === 'pdf-ocr') {
+              ocrQs.push(q);
+            }
+          });
+          if (Array.isArray(prev.subjects)) {
+            prev.subjects.forEach(ps => {
+              const ns = (data.subjects || []).find(s => s.id === ps.id);
+              if (!ns) return;
+              const existingCh = new Set((ns.chapters || []).map(c => c.num));
+              (ps.chapters || []).forEach(pc => {
+                if (!existingCh.has(pc.num)) {
+                  ns.chapters = ns.chapters || [];
+                  ns.chapters.push(pc);
+                }
+              });
+            });
+          }
+        }
+        const newIds = new Set((data.questions || []).map(q => q.id));
+        ocrQs.forEach(oq => {
+          if (!newIds.has(oq.id)) data.questions.push(oq);
         });
+        data.questions.forEach(q => {
+          const ps = prevSelMap[q.id];
+          if (ps) {
+            q.assignedSec = ps.assignedSec;
+            q.customMarks = ps.customMarks;
+            q.addedOrder = ps.addedOrder;
+          } else {
+            q.assignedSec = null;
+            q.customMarks = null;
+            q.addedOrder = 0;
+          }
+        });
+        data._lastUsed = (prev && prev._lastUsed) ? prev._lastUsed : Date.now();
 
         await idbPut(STORE_PACKS, data);
         st.localPacks[data.id] = data;
         st.downloadPct = 100;
         st.downloadingId = null;
-        showSyncMsg(`✓ ${data.title} (v${data.version}) સફળતાપૂર્વક ડાઉનલોડ થયું — હવે 100% ઓફલાઇન ચાલશે!`);
+        const ocrNote = ocrQs.length ? ` (${ocrQs.length} OCR પ્રશ્નો સુરક્ષિત રખાયા)` : '';
+        showSyncMsg(`✓ ${data.title} (v${data.version}) સફળતાપૂર્વક ડાઉનલોડ થયું${ocrNote} — હવે 100% ઓફલાઇન ચાલશે!`);
         renderPackCards();
+        if (st.activePackId === data.id) { renderQuestionArea(); renderPaper(); }
       } catch (err) {
         st.downloadingId = null;
         st.downloadPct = 0;
@@ -2206,6 +2250,7 @@
       $('paperBody').innerHTML = pHtml || '<div style="padding:48pt 16pt;text-align:center;color:#555555;font-size:10.5pt;line-height:1.75;"><strong>હજી કોઈ પ્રશ્ન પસંદ નથી કર્યો.</strong><br/>ધોરણ ડાઉનલોડ કરી ખોલો → વિષય &amp; પ્રકરણ પસંદ કરો → પ્રશ્નો ટીક કરો.<br/>(એકથી વધુ પ્રકરણમાંથી પ્રશ્નો લેશો તો હેડિંગમાં <strong>પ્રકરણ : 1, 2</strong> આપમેળે દેખાશે!)</div>';
       $('answerBody').innerHTML = aHtml || '<div style="padding:48pt 16pt;text-align:center;color:#555555;font-size:10.5pt;">પસંદ કરેલા પ્રશ્નોના સંપૂર્ણ જવાબો અહીં ટેબલ સ્વરૂપે આપમેળે બનશે.</div>';
       fitA4Sheets();
+      if (typeof scheduleSaveDraft === 'function') scheduleSaveDraft();
     }
 
     function applyThemeUI() {
@@ -2251,16 +2296,6 @@
     $('inShowExplain').addEventListener('change', e => { st.showExplain = e.target.checked; renderPaper(); });
     document.querySelectorAll('.den-btn').forEach(b => b.addEventListener('click', () => { st.density = b.dataset.density; renderPaper(); }));
 
-    $('saveManifestBtn').addEventListener('click', async () => {
-      const val = ($('inManifestUrl').value || '').trim() || './manifest.json';
-      st.manifestUrl = val;
-      try { await idbPut(STORE_META, { key: 'manifestUrl', value: val }); } catch (_) {}
-      switchTab('qs');
-      st.view = 'packs';
-      renderViewState();
-      await loadManifest(true);
-    });
-
     $('zoomToggleBtn').addEventListener('click', () => {
       st.zoom100 = !st.zoom100;
       $('zoomToggleBtn').textContent = st.zoom100 ? 'ફિટ કરો' : '100% ઝૂમ';
@@ -2294,6 +2329,115 @@
       $('pdfToast').classList.add('hidden');
       openHistoryModal();
     });
+
+    // ==================== DRAFT AUTO-SAVE & RESTORE ====================
+    let __draftSaveTimer = null;
+    let __restoringDraft = false;
+
+    function buildPaperSnapshot() {
+      const selections = {};
+      Object.values(st.localPacks).forEach(p => {
+        (p.questions || []).forEach(q => {
+          if (q.assignedSec) {
+            selections[q.id] = {
+              packId: p.id,
+              assignedSec: q.assignedSec,
+              customMarks: q.customMarks,
+              addedOrder: q.addedOrder || 0
+            };
+          }
+        });
+      });
+      return {
+        activePackId: st.activePackId,
+        activeSubjectId: st.activeSubjectId,
+        chNum: st.chNum,
+        activeSecId: st.activeSecId,
+        qFilter: st.qFilter,
+        brushMarks: st.brushMarks,
+        orderCounter: st.orderCounter,
+        school: st.school,
+        date: st.date,
+        time: st.time,
+        extraNote: st.extraNote,
+        density: st.density,
+        wm: st.wm,
+        wmOn: st.wmOn,
+        wmText: st.wmText,
+        wmSize: st.wmSize,
+        showExplain: st.showExplain,
+        sections: SECTIONS.map(s => ({ id: s.id, letter: s.letter, name: s.name, manualTitle: !!s.manualTitle, title: s.title })),
+        selections,
+        savedAt: new Date().toISOString()
+      };
+    }
+
+    function applyPaperSnapshot(snap) {
+      if (!snap || typeof snap !== 'object') return false;
+      __restoringDraft = true;
+      try {
+        // Restore sections
+        if (Array.isArray(snap.sections) && snap.sections.length) {
+          SECTIONS.length = 0;
+          snap.sections.forEach(s => SECTIONS.push({
+            id: s.id, letter: s.letter, name: s.name, manualTitle: !!s.manualTitle, title: s.title
+          }));
+        }
+        // Reset all question assignments first
+        Object.values(st.localPacks).forEach(p => {
+          (p.questions || []).forEach(q => {
+            q.assignedSec = null; q.customMarks = null; q.addedOrder = 0;
+          });
+        });
+        // Re-apply saved selections
+        const selMap = snap.selections || {};
+        let maxOrder = snap.orderCounter || 1;
+        Object.values(st.localPacks).forEach(p => {
+          (p.questions || []).forEach(q => {
+            const s = selMap[q.id];
+            if (s && (!s.packId || s.packId === p.id)) {
+              q.assignedSec = s.assignedSec;
+              q.customMarks = (s.customMarks != null) ? s.customMarks : null;
+              q.addedOrder = s.addedOrder || 0;
+              if (q.addedOrder >= maxOrder) maxOrder = q.addedOrder + 1;
+            }
+          });
+        });
+        st.orderCounter = maxOrder;
+        if (snap.activePackId && st.localPacks[snap.activePackId]) {
+          st.activePackId = snap.activePackId;
+          st.activeSubjectId = snap.activeSubjectId || (st.localPacks[snap.activePackId].subjects[0]?.id || null);
+          st.chNum = snap.chNum || 1;
+        }
+        if (snap.activeSecId && secById(snap.activeSecId)) st.activeSecId = snap.activeSecId;
+        else st.activeSecId = SECTIONS[0].id;
+        if (snap.qFilter) st.qFilter = snap.qFilter;
+        if (snap.brushMarks) st.brushMarks = snap.brushMarks;
+        if (typeof snap.school === 'string') { st.school = snap.school; if ($('inSchool')) $('inSchool').value = st.school; }
+        if (typeof snap.date === 'string') { st.date = snap.date; if ($('inDate')) $('inDate').value = st.date; }
+        if (typeof snap.time === 'string') { st.time = snap.time; if ($('inTime')) $('inTime').value = st.time; }
+        if (typeof snap.extraNote === 'string') { st.extraNote = snap.extraNote; if ($('inExtraNote')) $('inExtraNote').value = st.extraNote; }
+        if (snap.density) st.density = snap.density;
+        if (typeof snap.wm === 'number') { st.wm = snap.wm; if ($('inWm')) $('inWm').value = st.wm; }
+        if (typeof snap.wmOn === 'boolean') { st.wmOn = snap.wmOn; if ($('inWmEnabled')) $('inWmEnabled').checked = st.wmOn; }
+        if (typeof snap.wmText === 'string') { st.wmText = snap.wmText; if ($('inWmText')) $('inWmText').value = st.wmText; }
+        if (snap.wmSize) st.wmSize = snap.wmSize;
+        if (typeof snap.showExplain === 'boolean') { st.showExplain = snap.showExplain; if ($('inShowExplain')) $('inShowExplain').checked = st.showExplain; }
+        return true;
+      } finally {
+        __restoringDraft = false;
+      }
+    }
+
+    function scheduleSaveDraft() {
+      if (__restoringDraft || !window.__draftReady) return;
+      if (__draftSaveTimer) clearTimeout(__draftSaveTimer);
+      __draftSaveTimer = setTimeout(() => {
+        try {
+          idbPut(STORE_META, { key: 'draftPaper', value: buildPaperSnapshot() }).catch(() => {});
+        } catch (_) {}
+      }, 450);
+    }
 
     async function getPaperHistory() {
       try {
@@ -2330,8 +2474,9 @@
       empty.classList.add('hidden');
       list.forEach((item, idx) => {
         const row = document.createElement('div');
-        row.className = 'ocr-item';
+        row.className = 'ocr-q-item';
         const dStr = item.createdAt ? new Date(item.createdAt).toLocaleString('gu-IN', { day:'2-digit', month:'2-digit', year:'numeric', hour:'2-digit', minute:'2-digit' }) : '';
+        const hasSnap = !!(item.snapshot && item.snapshot.selections && Object.keys(item.snapshot.selections).length);
         row.innerHTML = `
           <div style="flex:1;min-width:0;">
             <div class="text-xs font-extrabold" style="color:var(--ui-ink);word-break:break-word;">${esc(item.fileName || item.title || 'પેપર')}</div>
@@ -2341,13 +2486,36 @@
             <div class="flex flex-wrap items-center gap-1.5 mt-1">
               <span class="mini-pill">${item.qCount || 0} પ્રશ્નો</span>
               <span class="mini-pill m-pill-2">${item.totalMarks || 0} ગુણ</span>
+              ${item.pages ? `<span class="mini-pill">${item.pages} પેજ</span>` : ''}
               ${dStr ? `<span class="text-[10px] font-bold" style="color:var(--ui-muted);">${esc(dStr)}</span>` : ''}
             </div>
           </div>
           <div class="flex items-center gap-1.5" style="flex-shrink:0;">
+            ${hasSnap ? `<button type="button" data-hist-open="${idx}" class="ui-btn ui-btn-primary" title="પેપર ફરી ખોલો" style="min-height:34px;padding:0 9px;font-size:11px;white-space:nowrap;">ફરી ખોલો</button>` : ''}
             <button type="button" data-hist-del="${idx}" class="ui-icon-btn" title="ડિલીટ કરો" style="min-width:34px;min-height:34px;font-size:13px;color:#dc2626;">🗑</button>
           </div>
         `;
+        const openBtn = row.querySelector('[data-hist-open]');
+        if (openBtn) {
+          openBtn.addEventListener('click', () => {
+            if (item.snapshot && item.snapshot.activePackId && !st.localPacks[item.snapshot.activePackId]) {
+              showPdfToast('આ પેપરનું ધોરણ ફોનમાં ડાઉનલોડ નથી — પહેલા ધોરણ ડાઉનલોડ કરો.', null, false, 4500);
+              return;
+            }
+            if (applyPaperSnapshot(item.snapshot)) {
+              st.view = st.activePackId ? 'chapters' : 'packs';
+              $('historyModal').classList.add('hidden');
+              switchTab('qs');
+              renderViewState();
+              renderSectionStrip();
+              renderSecEditors();
+              renderQuestionArea();
+              renderPaper();
+              scheduleSaveDraft();
+              showPdfToast('જૂનું પેપર ફરી ખોલાયું! હવે ફેરફાર કે PDF બનાવી શકો છો.', null, false, 4000);
+            }
+          });
+        }
         row.querySelector('[data-hist-del]').addEventListener('click', async () => {
           const cur = await getPaperHistory();
           cur.splice(idx, 1);
@@ -2359,6 +2527,7 @@
     }
 
     function openHistoryModal() {
+      if ($('pdfToast')) $('pdfToast').classList.add('hidden');
       renderHistoryList();
       $('historyModal').classList.remove('hidden');
     }
@@ -2370,103 +2539,263 @@
       renderHistoryList();
     });
 
-    async function renderSheetToCanvas(sheetEl) {
-      // Preserve exact density class (compact / standard / large) so PDF matches A4 preview 1:1!
-      const densityClass = ['density-compact', 'density-standard', 'density-large'].find(c => $('printContainer').classList.contains(c)) || 'density-compact';
-
+    // ==================== SMART DOM-BASED A4 PDF PAGINATION (100% OFFLINE) ====================
+    function makeA4PageShell(sheetEl, densityClass, isFirstOfSheet, bodyId) {
       const wrap = document.createElement('div');
       wrap.className = densityClass;
-      wrap.style.cssText = 'position:fixed;left:0;top:0;width:794px;background:#ffffff;color:#000000;z-index:-9999;pointer-events:none;overflow:visible;';
+      wrap.style.cssText = 'position:fixed;left:0;top:0;width:794px;height:1123px;background:#ffffff;color:#000000;z-index:-9999;pointer-events:none;overflow:hidden;';
 
-      const clone = sheetEl.cloneNode(true);
-      clone.removeAttribute('id');
-      clone.style.cssText = 'transform:none !important;margin:0 !important;box-shadow:none !important;width:794px !important;min-height:1123px !important;background:#ffffff !important;color:#000000 !important;position:relative !important;overflow:visible !important;font-family:"Noto Sans Gujarati","Kohinoor Gujarati","Nirmala UI","Shruti","DejaVu Sans",sans-serif !important;';
-      wrap.appendChild(clone);
-      document.body.appendChild(wrap);
+      const page = document.createElement('article');
+      page.className = 'a4-sheet';
+      page.style.cssText = 'transform:none !important;margin:0 !important;box-shadow:none !important;width:794px !important;height:1123px !important;min-height:1123px !important;max-height:1123px !important;background:#ffffff !important;color:#000000 !important;position:relative !important;overflow:hidden !important;font-family:"Noto Sans Gujarati","Kohinoor Gujarati","Nirmala UI","Shruti","DejaVu Sans",sans-serif !important;';
 
-      try {
-        if (document.fonts && document.fonts.ready) {
-          try { await document.fonts.ready; } catch (_) {}
-        }
-        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-
-        const realW = 794;
-        const realH = Math.max(1123, Math.ceil(clone.scrollHeight));
-
-        // Primary: html-to-image (uses native browser HarfBuzz shaping => PERFECT Gujarati conjuncts & stacked fractions!)
-        if (window.htmlToImage && typeof window.htmlToImage.toCanvas === 'function') {
-          try {
-            const c = await window.htmlToImage.toCanvas(clone, {
-              width: realW,
-              height: realH,
-              pixelRatio: 2,
-              backgroundColor: '#ffffff',
-              skipFonts: true,
-              cacheBust: false,
-              style: {
-                transform: 'none',
-                margin: '0',
-                boxShadow: 'none',
-                width: realW + 'px',
-                minHeight: '1123px',
-                background: '#ffffff',
-                color: '#000000'
-              }
-            });
-            if (c && c.width > 0 && c.height > 0) return c;
-          } catch (htiErr) {
-            console.warn('html-to-image fallback to html2canvas:', htiErr);
-          }
-        }
-
-        // Fallback: html2canvas with scrollX/scrollY reset to 0 so pages NEVER shift or clip
-        if (typeof window.html2canvas === 'undefined') {
-          await loadExtScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
-        }
-        return await window.html2canvas(clone, {
-          scale: 2,
-          useCORS: true,
-          backgroundColor: '#ffffff',
-          width: realW,
-          height: realH,
-          windowWidth: realW,
-          windowHeight: realH,
-          scrollX: 0,
-          scrollY: 0,
-          x: 0,
-          y: 0,
-          logging: false
-        });
-      } finally {
-        document.body.removeChild(wrap);
+      const wmOrig = sheetEl.querySelector('.a4-watermark');
+      if (wmOrig) {
+        const wm = wmOrig.cloneNode(true);
+        wm.removeAttribute('id');
+        page.appendChild(wm);
       }
+
+      const content = document.createElement('div');
+      content.className = 'a4-content print-body';
+      content.style.cssText = 'display:flex;flex-direction:column;height:100%;min-height:100%;box-sizing:border-box;';
+
+      const hdrOrig = sheetEl.querySelector('.exam-header');
+      if (hdrOrig) {
+        let hdr;
+        if (isFirstOfSheet) {
+          hdr = hdrOrig.cloneNode(true);
+          hdr.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+        } else {
+          hdr = document.createElement('div');
+          hdr.style.cssText = 'border-bottom:1.2pt solid #000000;padding-bottom:3pt;margin-bottom:5pt;display:flex;justify-content:space-between;align-items:baseline;font-size:8.5pt;font-weight:700;color:#000000;';
+          const schoolTxt = (st.school || 'સ્કૂલનું નામ').trim();
+          const subTxt = (hdrOrig.querySelector('.exam-stdsub')?.textContent || '').trim();
+          hdr.innerHTML = `<span>${esc(schoolTxt)}</span><span>${esc(subTxt)}</span>`;
+        }
+        content.appendChild(hdr);
+      }
+
+      const body = document.createElement('div');
+      body.dataset.pageBody = bodyId || 'body';
+      body.style.cssText = 'flex:1 1 auto;min-height:0;overflow:hidden;';
+      const flow = document.createElement('div');
+      flow.dataset.flow = '1';
+      flow.style.cssText = 'display:block;width:100%;height:auto;';
+      body.appendChild(flow);
+      content.appendChild(body);
+
+      const footOrig = sheetEl.querySelector('.exam-footer');
+      const foot = footOrig ? footOrig.cloneNode(true) : document.createElement('div');
+      foot.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
+      foot.style.marginTop = 'auto';
+      foot.style.paddingTop = '4pt';
+      content.appendChild(foot);
+
+      page.appendChild(content);
+      wrap.appendChild(page);
+      return { wrap, page, body, flow, foot };
     }
 
-    function addCanvasPagesToPdf(pdf, canvas, isFirstSheet) {
-      const pageWidthMm = 210;
-      const pageHeightMm = 297;
-      const pageHeightPx = Math.floor(canvas.width * (pageHeightMm / pageWidthMm));
-      let yOffset = 0;
-      let pageIndex = 0;
+    function computeMaxBodyHeight(pageObj) {
+      // Measure real available height for body inside fixed 1123px A4 sheet
+      const r = pageObj.body.getBoundingClientRect();
+      return Math.max(200, Math.floor(r.height) - 4);
+    }
 
-      while (yOffset < canvas.height) {
-        if (!isFirstSheet || pageIndex > 0) {
-          pdf.addPage('a4', 'p');
+    function collectSheetUnits(bodyEl) {
+      const units = [];
+      if (!bodyEl) return units;
+      const children = Array.from(bodyEl.children);
+      children.forEach(el => {
+        if (el.classList.contains('ak-table')) {
+          const thead = el.querySelector('thead');
+          const rows = Array.from(el.querySelectorAll('tbody tr'));
+          units.push({ type: 'table', cls: el.className, thead, rows });
+        } else if (el.classList.contains('ak-compact-grid')) {
+          const cells = Array.from(el.children);
+          units.push({ type: 'grid', cls: el.className, cells });
+        } else {
+          units.push({
+            type: 'node',
+            node: el,
+            keepWithNext: el.classList.contains('sec-head') || el.classList.contains('sub-instr')
+          });
         }
-        const sliceH = Math.min(pageHeightPx, canvas.height - yOffset);
-        const sliceCanvas = document.createElement('canvas');
-        sliceCanvas.width = canvas.width;
-        sliceCanvas.height = pageHeightPx;
-        const ctx = sliceCanvas.getContext('2d');
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, sliceCanvas.width, sliceCanvas.height);
-        ctx.drawImage(canvas, 0, yOffset, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
-        const imgData = sliceCanvas.toDataURL('image/png');
-        pdf.addImage(imgData, 'PNG', 0, 0, pageWidthMm, pageHeightMm, undefined, 'FAST');
-        yOffset += pageHeightPx;
-        pageIndex++;
+      });
+      return units;
+    }
+
+    function buildPaginatedPages(sheetEl, densityClass, bodySelector, pageTag) {
+      const bodySrc = sheetEl.querySelector(bodySelector);
+      const units = collectSheetUnits(bodySrc);
+      const pages = [];
+
+      const createPage = () => {
+        const p = makeA4PageShell(sheetEl, densityClass, pages.length === 0, pageTag);
+        document.body.appendChild(p.wrap);
+        pages.push(p);
+        p.maxH = computeMaxBodyHeight(p);
+        return p;
+      };
+
+      let cur = createPage();
+      const overflows = () => Math.ceil(cur.flow.getBoundingClientRect().height) > cur.maxH;
+
+      const appendWithKeepCheck = (el, pendingHeaders) => {
+        const prevChildren = cur.flow.children.length;
+        pendingHeaders.forEach(h => cur.flow.appendChild(h.cloneNode(true)));
+        cur.flow.appendChild(el);
+        if (prevChildren > 0 && overflows()) {
+          // Move headers + element onto next page cleanly
+          cur.flow.removeChild(el);
+          pendingHeaders.forEach(() => { if (cur.flow.lastChild) cur.flow.removeChild(cur.flow.lastChild); });
+          cur = createPage();
+          pendingHeaders.forEach(h => cur.flow.appendChild(h.cloneNode(true)));
+          cur.flow.appendChild(el);
+        }
+      };
+
+      let pendingHeaders = [];
+      for (const u of units) {
+        if (u.type === 'node') {
+          if (u.keepWithNext) {
+            pendingHeaders.push(u.node);
+            continue;
+          }
+          const cloned = u.node.cloneNode(true);
+          appendWithKeepCheck(cloned, pendingHeaders);
+          pendingHeaders = [];
+        } else if (u.type === 'table') {
+          const makeTbl = () => {
+            const tbl = document.createElement('table');
+            tbl.className = u.cls;
+            if (u.thead) tbl.appendChild(u.thead.cloneNode(true));
+            const tb = document.createElement('tbody');
+            tbl.appendChild(tb);
+            return { tbl, tb };
+          };
+          let curTbl = makeTbl();
+          let tblAttached = false;
+          for (const tr of u.rows) {
+            const rowClone = tr.cloneNode(true);
+            if (!tblAttached) {
+              const prevCount = cur.flow.children.length;
+              pendingHeaders.forEach(h => cur.flow.appendChild(h.cloneNode(true)));
+              curTbl.tb.appendChild(rowClone);
+              cur.flow.appendChild(curTbl.tbl);
+              if (prevCount > 0 && overflows()) {
+                cur.flow.removeChild(curTbl.tbl);
+                pendingHeaders.forEach(() => { if (cur.flow.lastChild) cur.flow.removeChild(cur.flow.lastChild); });
+                cur = createPage();
+                pendingHeaders.forEach(h => cur.flow.appendChild(h.cloneNode(true)));
+                cur.flow.appendChild(curTbl.tbl);
+              }
+              pendingHeaders = [];
+              tblAttached = true;
+            } else {
+              curTbl.tb.appendChild(rowClone);
+              if (overflows() && curTbl.tb.children.length > 1) {
+                curTbl.tb.removeChild(rowClone);
+                cur = createPage();
+                curTbl = makeTbl();
+                curTbl.tb.appendChild(rowClone);
+                cur.flow.appendChild(curTbl.tbl);
+              }
+            }
+          }
+          pendingHeaders = [];
+        } else if (u.type === 'grid') {
+          const makeGrid = () => {
+            const g = document.createElement('div');
+            g.className = u.cls;
+            return g;
+          };
+          let curGrid = makeGrid();
+          let gridAttached = false;
+          // Chunk cells by row (4 cells per row) or individually so grid splits cleanly
+          for (const cell of u.cells) {
+            const cc = cell.cloneNode(true);
+            if (!gridAttached) {
+              const prevCount = cur.flow.children.length;
+              pendingHeaders.forEach(h => cur.flow.appendChild(h.cloneNode(true)));
+              curGrid.appendChild(cc);
+              cur.flow.appendChild(curGrid);
+              if (prevCount > 0 && overflows()) {
+                cur.flow.removeChild(curGrid);
+                pendingHeaders.forEach(() => { if (cur.flow.lastChild) cur.flow.removeChild(cur.flow.lastChild); });
+                cur = createPage();
+                pendingHeaders.forEach(h => cur.flow.appendChild(h.cloneNode(true)));
+                cur.flow.appendChild(curGrid);
+              }
+              pendingHeaders = [];
+              gridAttached = true;
+            } else {
+              curGrid.appendChild(cc);
+              if (overflows() && curGrid.children.length > 1) {
+                curGrid.removeChild(cc);
+                cur = createPage();
+                curGrid = makeGrid();
+                curGrid.appendChild(cc);
+                cur.flow.appendChild(curGrid);
+              }
+            }
+          }
+          pendingHeaders = [];
+        }
       }
-      return pageIndex;
+      if (pendingHeaders.length) {
+        pendingHeaders.forEach(h => cur.flow.appendChild(h.cloneNode(true)));
+      }
+      return pages;
+    }
+
+    async function renderSinglePageElToCanvas(pageEl) {
+      const realW = 794;
+      const realH = 1123;
+      // Primary: html-to-image (native browser HarfBuzz shaping => crisp Gujarati conjuncts & stacked fractions!)
+      if (window.htmlToImage && typeof window.htmlToImage.toCanvas === 'function') {
+        try {
+          const c = await window.htmlToImage.toCanvas(pageEl, {
+            width: realW,
+            height: realH,
+            pixelRatio: 2,
+            backgroundColor: '#ffffff',
+            skipFonts: true,
+            cacheBust: false,
+            style: {
+              transform: 'none',
+              margin: '0',
+              boxShadow: 'none',
+              width: realW + 'px',
+              height: realH + 'px',
+              background: '#ffffff',
+              color: '#000000'
+            }
+          });
+          if (c && c.width > 0 && c.height > 0) return c;
+        } catch (htiErr) {
+          console.warn('html-to-image fallback to html2canvas:', htiErr);
+        }
+      }
+      // Fallback: local bundled html2canvas
+      if (typeof window.html2canvas === 'undefined') {
+        await loadExtScript('./vendor/html2canvas.min.js');
+      }
+      return await window.html2canvas(pageEl, {
+        scale: 2,
+        useCORS: true,
+        backgroundColor: '#ffffff',
+        width: realW,
+        height: realH,
+        windowWidth: realW,
+        windowHeight: realH,
+        scrollX: 0,
+        scrollY: 0,
+        x: 0,
+        y: 0,
+        logging: false
+      });
     }
 
     async function generateDirectPdf() {
@@ -2478,28 +2807,51 @@
       }
       pdfBusy = true;
       showPdfToast('PDF બની રહી છે... કૃપા કરીને થોભો', null, false, 0);
+      const allDomPages = [];
       try {
+        // Load from local bundled ./vendor/ first (100% offline capable!)
         if (typeof window.htmlToImage === 'undefined') {
-          try {
-            await loadExtScript('https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js');
-          } catch (_) {}
+          try { await loadExtScript('./vendor/html-to-image.js'); } catch (_) {}
         }
         if (typeof window.jspdf === 'undefined' || !window.jspdf.jsPDF) {
-          await loadExtScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+          await loadExtScript('./vendor/jspdf.umd.min.js');
+        }
+        if (document.fonts && document.fonts.ready) {
+          try { await document.fonts.ready; } catch (_) {}
         }
 
-        const { jsPDF } = window.jspdf;
-        const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
+        const densityClass = ['density-compact', 'density-standard', 'density-large'].find(c => $('printContainer').classList.contains(c)) || 'density-compact';
         const s1 = $('sheet1');
         const s2 = $('sheet2');
 
-        let totalPages = 0;
-        const c1 = await renderSheetToCanvas(s1);
-        totalPages += addCanvasPagesToPdf(pdf, c1, true);
-
+        const qPages = buildPaginatedPages(s1, densityClass, '#paperBody', 'qp');
+        allDomPages.push(...qPages);
+        let akPages = [];
         if (s2) {
-          const c2 = await renderSheetToCanvas(s2);
-          totalPages += addCanvasPagesToPdf(pdf, c2, false);
+          akPages = buildPaginatedPages(s2, densityClass, '#answerBody', 'ak');
+          allDomPages.push(...akPages);
+        }
+
+        const totalPages = allDomPages.length;
+        // Update footer page numbers cleanly (પેજ X / N)
+        allDomPages.forEach((pObj, idx) => {
+          const spans = pObj.foot.querySelectorAll('span');
+          if (spans.length) {
+            spans[spans.length - 1].textContent = `પેજ ${idx + 1} / ${totalPages}`;
+          }
+        });
+
+        await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({ orientation: 'p', unit: 'mm', format: 'a4', compress: true });
+
+        for (let i = 0; i < totalPages; i++) {
+          if (i > 0) pdf.addPage('a4', 'p');
+          showPdfToast(`PDF બની રહી છે... પેજ ${i + 1} / ${totalPages}`, null, false, 0);
+          const canvas = await renderSinglePageElToCanvas(allDomPages[i].page);
+          const imgData = canvas.toDataURL('image/png');
+          pdf.addImage(imgData, 'PNG', 0, 0, 210, 297, undefined, 'FAST');
         }
 
         const pack = activePack();
@@ -2525,6 +2877,7 @@
           qCount: selQs.length,
           totalMarks,
           pages: totalPages,
+          snapshot: buildPaperSnapshot(),
           createdAt: new Date().toISOString()
         });
 
@@ -2551,8 +2904,11 @@
         showPdfToast(`PDF તૈયાર: ${totalPages} પેજ • ${selQs.length} પ્રશ્નો (${totalMarks} ગુણ)`, lastPdfBlobUrl, true, 12000);
       } catch (err) {
         console.error('Direct PDF error:', err);
-        showPdfToast('PDF બનાવવામાં ભૂલ આવી (ઇન્ટરનેટ ચકાસો).', null, true, 6000);
+        showPdfToast('PDF બનાવવામાં ભૂલ આવી. કૃપા કરીને ફરી પ્રયાસ કરો.', null, true, 6000);
       } finally {
+        allDomPages.forEach(pObj => {
+          try { if (pObj.wrap && pObj.wrap.parentNode) pObj.wrap.parentNode.removeChild(pObj.wrap); } catch (_) {}
+        });
         pdfBusy = false;
       }
     }
@@ -2956,6 +3312,41 @@
     });
     $('ocrImportBtn').addEventListener('click', commitOcrQuestions);
 
+    // ==================== PWA INSTALL, KEYBOARD & GLOBAL ERROR SAFETY ====================
+    let __deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', e => {
+      e.preventDefault();
+      __deferredInstallPrompt = e;
+      const btn = $('installAppBtn');
+      if (btn) btn.classList.remove('hidden');
+    });
+    window.addEventListener('appinstalled', () => {
+      __deferredInstallPrompt = null;
+      const btn = $('installAppBtn');
+      if (btn) btn.classList.add('hidden');
+    });
+    if ($('installAppBtn')) {
+      $('installAppBtn').addEventListener('click', async () => {
+        if (!__deferredInstallPrompt) return;
+        __deferredInstallPrompt.prompt();
+        try { await __deferredInstallPrompt.userChoice; } catch (_) {}
+        __deferredInstallPrompt = null;
+        $('installAppBtn').classList.add('hidden');
+      });
+    }
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      if ($('historyModal') && !$('historyModal').classList.contains('hidden')) $('historyModal').classList.add('hidden');
+      if ($('pdfImportModal') && !$('pdfImportModal').classList.contains('hidden')) $('pdfImportModal').classList.add('hidden');
+    });
+    window.addEventListener('error', ev => {
+      if (String(ev.message || '').includes('ResizeObserver loop')) return;
+      console.error('App error:', ev.error || ev.message);
+    });
+    window.addEventListener('unhandledrejection', ev => {
+      console.error('Unhandled promise rejection:', ev.reason);
+    });
+
     // ==================== BOOT ====================
     async function boot() {
       st.dark = document.documentElement.classList.contains('dark');
@@ -2968,23 +3359,29 @@
         navigator.serviceWorker.register('./sw.js').catch(() => {});
       }
 
-      // Restore custom manifest URL & previously downloaded offline packs
+      // Restore previously downloaded offline packs & auto-saved draft paper
       try {
-        const savedUrl = await idbGet(STORE_META, 'manifestUrl');
-        if (savedUrl && savedUrl.value) {
-          st.manifestUrl = savedUrl.value;
-          $('inManifestUrl').value = savedUrl.value;
-        }
+        st.manifestUrl = './packs-manifest.json';
         const savedPacks = await idbGetAll(STORE_PACKS);
         savedPacks.forEach(p => {
-          p.questions.forEach(q => { q.assignedSec = null; q.customMarks = null; q.addedOrder = 0; });
+          (p.questions || []).forEach(q => { q.assignedSec = null; q.customMarks = null; q.addedOrder = 0; });
           st.localPacks[p.id] = p;
         });
+
+        const draftRec = await idbGet(STORE_META, 'draftPaper');
+        if (draftRec && draftRec.value) {
+          const ok = applyPaperSnapshot(draftRec.value);
+          if (ok && st.activePackId && st.localPacks[st.activePackId] && Object.keys(draftRec.value.selections || {}).length > 0) {
+            st.view = 'chapters';
+          }
+        }
       } catch (_) {}
 
+      window.__draftReady = true;
       renderViewState();
       renderSectionStrip();
       renderSecEditors();
+      renderQuestionArea();
       renderPaper();
       await loadManifest(false);
       setTimeout(fitA4Sheets, 60);

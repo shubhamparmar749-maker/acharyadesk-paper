@@ -5,34 +5,12 @@
   "title": "ધોરણ 5 થી 8 (ઉચ્ચ પ્રાથમિક)",
   "shortTitle": "Std 5–8",
   "stdLabel": "ધોરણ 5–8",
-  "driveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
-  "driveFolderUrl": "https://gsbstb.online/",
-  "textbooks": [
-    {
-      "title": "GSSTB ધોરણ 5 થી 8 પાઠ્યપુસ્તકો",
-      "size": "Official",
-      "source": "GSSTB",
-      "url": "https://gsbstb.online/"
-    },
-    {
-      "title": "GCERT Std 6–8 Gujarati Books",
-      "size": "Portal",
-      "source": "DICS / GCERT",
-      "url": "https://dics.co/gcert.php"
-    },
-    {
-      "title": "All Std Gujarati Textbooks PDF",
-      "size": "Portal",
-      "source": "GujaratTextbooks",
-      "url": "https://gujarattextbooks.in/"
-    }
-  ],
+  "textbooks": [],
   "subjects": [
     {
       "id": "science",
       "name": "વિજ્ઞાન",
       "shortName": "Science",
-      "driveFolderUrl": "https://dics.co/gcert.php",
       "chapters": [
         {
           "num": 1,
@@ -48,7 +26,6 @@
       "id": "maths",
       "name": "ગણિત",
       "shortName": "Maths",
-      "driveFolderUrl": "https://gsbstb.online/",
       "chapters": [
         {
           "num": 1,
@@ -64,7 +41,6 @@
       "id": "ss",
       "name": "સામાજિક વિજ્ઞાન",
       "shortName": "Social Sci",
-      "driveFolderUrl": "https://dics.co/gcert.php",
       "chapters": [
         {
           "num": 1,
@@ -80,7 +56,6 @@
       "id": "gujarati",
       "name": "ગુજરાતી",
       "shortName": "Gujarati",
-      "driveFolderUrl": "https://gsbstb.online/",
       "chapters": [
         {
           "num": 1,

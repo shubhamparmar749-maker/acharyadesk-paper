@@ -3,6 +3,8 @@ name: Deploy AcharyaDesk Paper to GitHub Pages
 on:
   push:
     branches: ["main"]
+  pull_request:
+    branches: ["main"]
   workflow_dispatch:
 
 permissions:
@@ -15,7 +17,100 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate manifests, packs, zero-links, duplicates, and JS syntax
+        run: |
+          node - <<'JS'
+          const fs = require('fs');
+          const path = require('path');
+          const { execSync } = require('child_process');
+
+          const pub = path.join(process.cwd(), 'public');
+          const readJson = p => JSON.parse(fs.readFileSync(p, 'utf8'));
+
+          // 1. Validate W3C PWA manifest.json
+          const pwa = readJson(path.join(pub, 'manifest.json'));
+          for (const k of ['name', 'short_name', 'start_url', 'display', 'icons']) {
+            if (!pwa[k]) throw new Error(`PWA manifest missing ${k}`);
+          }
+          for (const ic of pwa.icons) {
+            const fp = path.join(pub, ic.src.replace(/^\.\//, ''));
+            if (!fs.existsSync(fp)) throw new Error(`Missing PWA icon: ${ic.src}`);
+          }
+
+          // 2. Validate packs-manifest.json & every pack JSON
+          const cat = readJson(path.join(pub, 'packs-manifest.json'));
+          const catStr = JSON.stringify(cat);
+          if (/https?:\/\//i.test(catStr) || /driveFolder/i.test(catStr) || /1XbqziABVeCaju3zsy2a6q9Xuu043tauZ/.test(catStr)) {
+            throw new Error('packs-manifest.json contains forbidden external URL or legacy Drive field!');
+          }
+
+          let totalQs = 0;
+          for (const pm of cat.packs) {
+            const fp = path.join(pub, pm.dataUrl.replace(/^\.\//, ''));
+            const d = readJson(fp);
+            const raw = fs.readFileSync(fp, 'utf8');
+            if (/https?:\/\//i.test(raw) || /"driveFolder(Id|Url)"/i.test(raw) || /1XbqziABVeCaju3zsy2a6q9Xuu043tauZ/.test(raw)) {
+              throw new Error(`${pm.id} contains forbidden external URL or legacy Drive field!`);
+            }
+            const qs = d.questions || [];
+            if (qs.length !== pm.questionsCount) {
+              throw new Error(`${pm.id} count mismatch: pack=${qs.length} manifest=${pm.questionsCount}`);
+            }
+            const ids = new Set();
+            const stems = new Set();
+            for (const q of qs) {
+              if (!q.id || ids.has(q.id)) throw new Error(`${pm.id} duplicate/missing id: ${q.id}`);
+              ids.add(q.id);
+              const stem = `${q.subject}|${q.ch}|${q.cat}|${String(q.q || '').trim().toLowerCase()}`;
+              if (stems.has(stem)) throw new Error(`${pm.id} duplicate question stem: ${q.id}`);
+              stems.add(stem);
+            }
+            totalQs += qs.length;
+          }
+
+          // 3. Validate local vendor files exist
+          const reqVendor = [
+            'vendor/fonts.css',
+            'vendor/fonts/noto-gu-400.woff2',
+            'vendor/fonts/noto-gu-600.woff2',
+            'vendor/fonts/noto-gu-700.woff2',
+            'vendor/tailwindcss.min.js',
+            'vendor/html-to-image.js',
+            'vendor/html2canvas.min.js',
+            'vendor/jspdf.umd.min.js'
+          ];
+          for (const v of reqVendor) {
+            if (!fs.existsSync(path.join(pub, v))) throw new Error(`Missing vendor file: ${v}`);
+          }
+
+          // 4. Syntax-check inline <script> inside public/index.html
+          const html = fs.readFileSync(path.join(pub, 'index.html'), 'utf8');
+          const matches = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
+          let checked = 0;
+          for (const m of matches) {
+            const code = m[1].trim();
+            if (!code) continue;
+            fs.writeFileSync('/tmp/acharya_inline_check.js', code);
+            execSync('node --check /tmp/acharya_inline_check.js', { stdio: 'inherit' });
+            checked++;
+          }
+          if (checked === 0) throw new Error('No inline script checked!');
+
+          console.log(`ALL CI CHECKS PASSED: ${cat.packs.length} packs, ${totalQs} unique questions, 0 external URLs, ${checked} inline script(s) syntax-OK.`);
+          JS
+
   deploy:
+    needs: validate
+    if: github.event_name != 'pull_request'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

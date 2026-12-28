@@ -1,19 +1,15 @@
 {
   "id": "std11_science",
   "version": "3.2.0",
-  "updatedAt": "2026-12-27",
+  "updatedAt": "2026-12-28T12:08:14Z",
   "title": "ધોરણ 11 સાયન્સ",
   "shortTitle": "Std 11 Science",
   "stdLabel": "ધોરણ 11",
-  "driveFolderId": "",
-  "driveFolderUrl": "",
   "subjects": [
     {
       "id": "physics",
       "name": "ભૌતિક વિજ્ઞાન",
       "shortName": "Physics",
-      "driveFolderId": "",
-      "driveFolderUrl": "",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -78,8 +74,6 @@
       "id": "chemistry",
       "name": "રસાયણ વિજ્ઞાન",
       "shortName": "Chemistry",
-      "driveFolderId": "",
-      "driveFolderUrl": "",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -124,8 +118,6 @@
       "id": "maths",
       "name": "ગણિત",
       "shortName": "Maths",
-      "driveFolderId": "",
-      "driveFolderUrl": "",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -190,8 +182,6 @@
       "id": "biology",
       "name": "જીવ વિજ્ઞાન",
       "shortName": "Biology",
-      "driveFolderId": "",
-      "driveFolderUrl": "",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -276,8 +266,6 @@
       "id": "english",
       "name": "અંગ્રેજી (SL)",
       "shortName": "English",
-      "driveFolderId": "",
-      "driveFolderUrl": "",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -306,8 +294,6 @@
       "id": "computer",
       "name": "કમ્પ્યુટર અધ્યયન",
       "shortName": "Computer",
-      "driveFolderId": "",
-      "driveFolderUrl": "",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -368,8 +354,6 @@
       "id": "sanskrit",
       "name": "સંસ્કૃત",
       "shortName": "Sanskrit",
-      "driveFolderId": "",
-      "driveFolderUrl": "",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -1758,22 +1742,6 @@
       "q": "જો sin θ = 3/5 અને θ પ્રથમ ચરણમાં હોય, તો cos θ અને tan θ શોધો.",
       "ans": "cos θ = √(1 - 9/25) = 4/5; tan θ = sin θ / cos θ = 3/4.",
       "exp": "પ્રથમ ચરણમાં બધા ત્રિકોણમિતીય વિધેયો ધન હોય છે."
-    },
-    {
-      "id": "b11_c1_m1",
-      "subject": "biology",
-      "ch": 1,
-      "cat": "mcq",
-      "defaultMarks": 1,
-      "q": "દ્વિનામી નામકરણ પદ્ધતિ કોણે આપી હતી?",
-      "opts": [
-        "(A) એરિસ્ટોટલ",
-        "(B) કેરોલસ લિનિયસ",
-        "(C) રોબર્ટ હૂક",
-        "(D) વ્હીટેકર"
-      ],
-      "ans": "(B) કેરોલસ લિનિયસ",
-      "exp": "પ્રથમ નામ પ્રજાતિ (Genus) અને બીજું નામ જાતિ (Species) દર્શાવે છે."
     },
     {
       "id": "b11_c2_m1",
@@ -5743,42 +5711,5 @@
       "ans": "આપેલ માહિતી: L = 0.85 m, v = 340 m/s\n\n(a) એક છેડે બંધ પાઇપ માટે:\nમૂળભૂત આવૃત્તિ: f[[sub|1]] = [[f|v|4L]] = [[f|340|4 × 0.85]] = [[f|340|3.4]] = 100 Hz\nપ્રથમ ઓવરટોન (ત્રીજો હાર્મોનિક): f[[sub|3]] = 3f[[sub|1]] = 300 Hz\n\n(b) બંને છેડે ખુલ્લી પાઇપ માટે:\nમૂળભૂત આવૃત્તિ: f[[sub|1]] = [[f|v|2L]] = [[f|340|2 × 0.85]] = [[f|340|1.7]] = 200 Hz\nપ્રથમ ઓવરટોન (બીજો હાર્મોનિક): f[[sub|2]] = 2f[[sub|1]] = 400 Hz"
     }
   ],
-  "textbooks": [
-    {
-      "title": "NCERT Official Class 11 Textbooks (All Subjects)",
-      "size": "Official",
-      "source": "NCERT",
-      "url": "https://ncert.nic.in/textbook.php"
-    },
-    {
-      "title": "GSSTB / GCERT Std 11 Textbooks Portal",
-      "size": "Official",
-      "source": "GSSTB",
-      "url": "https://gsbstb.online/"
-    },
-    {
-      "title": "GujaratTextbooks — Std 11 Science PDF",
-      "size": "Portal",
-      "source": "Web",
-      "url": "https://gujarattextbooks.in/"
-    },
-    {
-      "title": "GSEB Class 11 Physics, Chemistry, Maths & Bio Solutions",
-      "size": "Solutions",
-      "source": "PW GSEB",
-      "url": "https://www.pw.live/gshseb/exams/gshseb-class-11-syllabus"
-    },
-    {
-      "title": "GSEB Class 11 English (SL) Solutions",
-      "size": "Solutions",
-      "source": "GSEBSolutions",
-      "url": "https://gsebsolutions.in/gseb-solutions-class-11-english-second-language/"
-    },
-    {
-      "title": "GSEB Class 11 Biology & Chemistry NCERT Exemplar",
-      "size": "MCQ/Q&A",
-      "source": "NCERT",
-      "url": "https://ncert.nic.in/pdf/publication/exemplarproblem/classXI/biology/keep423.pdf"
-    }
-  ]
+  "textbooks": []
 }

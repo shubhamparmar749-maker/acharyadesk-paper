@@ -5,34 +5,12 @@
   "title": "ધોરણ 11–12 કોમર્સ",
   "shortTitle": "11–12 Commerce",
   "stdLabel": "ધોરણ 11–12 કોમર્સ",
-  "driveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
-  "driveFolderUrl": "https://gsbstb.online/",
-  "textbooks": [
-    {
-      "title": "GSSTB Commerce Textbooks",
-      "size": "Official",
-      "source": "GSSTB",
-      "url": "https://gsbstb.online/"
-    },
-    {
-      "title": "GCERT Economics & Commerce",
-      "size": "Portal",
-      "source": "DICS / GCERT",
-      "url": "https://dics.co/gcert.php"
-    },
-    {
-      "title": "GSEB Official Website",
-      "size": "Portal",
-      "source": "GSEB",
-      "url": "https://www.gseb.org/"
-    }
-  ],
+  "textbooks": [],
   "subjects": [
     {
       "id": "account",
       "name": "નામાના મૂળતત્ત્વો",
       "shortName": "Account",
-      "driveFolderUrl": "https://gsbstb.online/",
       "chapters": [
         {
           "num": 1,
@@ -48,7 +26,6 @@
       "id": "stat",
       "name": "આંકડાશાસ્ત્ર",
       "shortName": "Statistics",
-      "driveFolderUrl": "https://gsbstb.online/",
       "chapters": [
         {
           "num": 1,
@@ -64,7 +41,6 @@
       "id": "eco",
       "name": "અર્થશાસ્ત્ર",
       "shortName": "Economics",
-      "driveFolderUrl": "https://dics.co/gcert.php",
       "chapters": [
         {
           "num": 1,
@@ -76,7 +52,6 @@
       "id": "ba",
       "name": "વાણિજ્ય વ્યવસ્થા (BA)",
       "shortName": "BA",
-      "driveFolderUrl": "https://gsbstb.online/",
       "chapters": [
         {
           "num": 1,

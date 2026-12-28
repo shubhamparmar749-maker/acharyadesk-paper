@@ -5,15 +5,11 @@
   "title": "GUJCET / NEET પ્રેક્ટિસ",
   "shortTitle": "GUJCET / NEET",
   "stdLabel": "GUJCET / NEET",
-  "driveFolderId": "",
-  "driveFolderUrl": "",
   "subjects": [
     {
       "id": "gujcet",
       "name": "GUJCET MCQ બેંક",
       "shortName": "GUJCET",
-      "driveFolderId": "",
-      "driveFolderUrl": "",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -30,8 +26,6 @@
       "id": "neet",
       "name": "NEET પ્રેક્ટિસ બેંક",
       "shortName": "NEET",
-      "driveFolderId": "",
-      "driveFolderUrl": "",
       "impFolderUrl": "",
       "chapters": [
         {

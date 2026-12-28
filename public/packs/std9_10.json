@@ -5,55 +5,12 @@
   "title": "ધોરણ 9–10 (માધ્યમિક / SSC)",
   "shortTitle": "Std 9–10",
   "stdLabel": "ધોરણ 9–10",
-  "driveFolderId": "1XbqziABVeCaju3zsy2a6q9Xuu043tauZ",
-  "driveFolderUrl": "https://gujarattextbooks.in/standard/std9",
-  "textbooks": [
-    {
-      "title": "GSEB Std 9 Textbooks PDF",
-      "size": "PDF",
-      "source": "GujaratTextbooks",
-      "url": "https://gujarattextbooks.in/standard/std9"
-    },
-    {
-      "title": "GSEB Official Website",
-      "size": "Portal",
-      "source": "GSEB",
-      "url": "https://www.gseb.org/"
-    },
-    {
-      "title": "GSSTB Std 9–10 Books",
-      "size": "Official",
-      "source": "GSSTB",
-      "url": "https://gsbstb.online/"
-    },
-    {
-      "title": "GCERT Std 9–10 Gujarati",
-      "size": "Portal",
-      "source": "DICS / GCERT",
-      "url": "https://dics.co/gcert.php"
-    },
-    {
-      "title": "GSEB Std 10 All Subject Textbooks (Gujarati Medium)",
-      "url": "https://gujarattextbooks.in/standard/std10",
-      "type": "portal"
-    },
-    {
-      "title": "ShalaMitra Std 10 Swadhyay & MCQ",
-      "url": "https://shalamitra.in/std/10",
-      "type": "portal"
-    },
-    {
-      "title": "ShalaMitra Std 9 Swadhyay & MCQ",
-      "url": "https://shalamitra.in/std/9",
-      "type": "portal"
-    }
-  ],
+  "textbooks": [],
   "subjects": [
     {
       "id": "science",
       "name": "વિજ્ઞાન",
       "shortName": "Science",
-      "driveFolderUrl": "https://dics.co/gcert.php",
       "chapters": [
         {
           "num": 1,
@@ -89,7 +46,6 @@
       "id": "maths",
       "name": "ગણિત",
       "shortName": "Maths",
-      "driveFolderUrl": "https://gsbstb.online/",
       "chapters": [
         {
           "num": 1,
@@ -125,7 +81,6 @@
       "id": "ss",
       "name": "સામાજિક વિજ્ઞાન",
       "shortName": "Social Sci",
-      "driveFolderUrl": "https://dics.co/gcert.php",
       "chapters": [
         {
           "num": 1,
@@ -149,7 +104,6 @@
       "id": "english",
       "name": "અંગ્રેજી",
       "shortName": "English",
-      "driveFolderUrl": "https://gsbstb.online/",
       "chapters": [
         {
           "num": 1,
@@ -165,8 +119,6 @@
       "id": "gujarati",
       "name": "ગુજરાતી",
       "shortName": "ગુજરાતી",
-      "driveFolderId": "",
-      "driveFolderUrl": "https://gujarattextbooks.in/standard/std10",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -187,8 +139,6 @@
       "id": "hindi",
       "name": "હિન્દી",
       "shortName": "हिन्दी",
-      "driveFolderId": "",
-      "driveFolderUrl": "https://gujarattextbooks.in/standard/std10",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -205,8 +155,6 @@
       "id": "sanskrit",
       "name": "સંસ્કૃત",
       "shortName": "संस्कृत",
-      "driveFolderId": "",
-      "driveFolderUrl": "https://gujarattextbooks.in/standard/std10",
       "impFolderUrl": "",
       "chapters": [
         {
@@ -223,8 +171,6 @@
       "id": "computer",
       "name": "કમ્પ્યુટર અધ્યયન",
       "shortName": "કમ્પ્યુટર",
-      "driveFolderId": "",
-      "driveFolderUrl": "https://shalamitra.in/std/10",
       "impFolderUrl": "",
       "chapters": [
         {
