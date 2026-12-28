@@ -1,0 +1,28 @@
+AcharyaDesk Paper — Third-Party Open-Source Notices & Disclaimer
+================================================================
+
+Independent Tool Disclaimer:
+AcharyaDesk Paper is an independent educational tool for teachers and schools.
+It is NOT affiliated with, endorsed by, or an official app of GSEB, NCERT, or NTA.
+("અસ્વીકરણ: AcharyaDesk Paper એ સ્વતંત્ર શૈક્ષણિક સાધન છે. અમે GSEB/NCERT/GUJCET/NEET ની સત્તાવાર એપ નથી કે તેમની સાથે સંલગ્ન નથી.")
+
+Bundled Assets (public/vendor/):
+--------------------------------
+1. Tailwind CSS (tailwindcss.min.js)
+   License: MIT License — Copyright (c) Tailwind Labs, Inc.
+
+2. html-to-image (html-to-image.js v1.11.11)
+   License: MIT License — Copyright (c) bubkoo / html-to-image contributors
+
+3. html2canvas (html2canvas.min.js v1.4.1)
+   License: MIT License — Copyright (c) Niklas von Hertzen
+
+4. jsPDF (jspdf.umd.min.js v2.5.1)
+   License: MIT License — Copyright (c) James Hall / yWorks GmbH
+
+5. Noto Sans Gujarati (fonts/noto-gu-400.woff2, 600.woff2, 700.woff2)
+   License: SIL Open Font License 1.1 (OFL-1.1) — Copyright (c) Google LLC / Noto Project
+
+Optional On-Demand OCR Libraries (loaded only when user runs PDF OCR while online):
+- pdf.js (Apache-2.0) — Mozilla Foundation
+- tesseract.js (Apache-2.0) — Naptha / tesseract.js contributors

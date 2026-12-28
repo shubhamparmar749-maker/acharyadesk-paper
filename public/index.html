@@ -933,6 +933,9 @@
             </div>
             <div id="syncStatusMsg" role="status" aria-live="polite" class="hidden text-xs font-bold rounded-xl px-3 py-2 border" style="background: var(--ui-primary-soft); color: var(--ui-primary-soft-ink); border-color: var(--ui-primary);"></div>
             <div id="packCardsBody" class="pack-scroll-list"></div>
+            <div class="text-[10.5px] font-semibold text-center px-2 pt-1 pb-2" style="color:var(--ui-muted);opacity:0.85;">
+              અસ્વીકરણ: આ સ્વતંત્ર શૈક્ષણિક સાધન છે — GSEB / NCERT / NTA ની સત્તાવાર એપ નથી.
+            </div>
           </div>
 
           <!-- VIEW 2: DOWNLOADED STANDARD -> SCROLLABLE SUBJECT CHIPS -> LINE-BY-LINE CHAPTERS -->
@@ -1343,6 +1346,22 @@
     const DB_VER = 1;
     const STORE_PACKS = 'packs';
     const STORE_META = 'meta';
+    const LEGACY_STD12_MAP = {
+      physics: 'std12_physics',
+      chemistry: 'std12_chemistry',
+      maths: 'std12_maths',
+      biology: 'std12_biology',
+      english: 'std12_languages',
+      sanskrit: 'std12_languages'
+    };
+    function resolvePackId(pid, sid) {
+      if (pid === 'std12_science' && sid && LEGACY_STD12_MAP[sid]) return LEGACY_STD12_MAP[sid];
+      return pid;
+    }
+    function hasMigratedAllStd12Subjects() {
+      const targets = new Set(Object.values(LEGACY_STD12_MAP));
+      return [...targets].every(id => !!st.localPacks[id]);
+    }
 
     function openDB() {
       return new Promise((resolve, reject) => {
@@ -1714,6 +1733,35 @@
           }
         }
         const newIds = new Set((data.questions || []).map(q => q.id));
+        const seenOcrIds = new Set(ocrQs.map(q => q.id));
+        // Carry over matching-subject OCR questions from legacy combined std12_science pack
+        const targetSubIds = new Set((data.subjects || []).map(s => s.id));
+        const isStd12Target = Object.values(LEGACY_STD12_MAP).includes(data.id);
+        let migratedFromStash = false;
+        if (isStd12Target) {
+          const legacyRec = await idbGet(STORE_META, 'legacyStd12Ocr').catch(() => null);
+          const stash = (legacyRec && legacyRec.value) ? legacyRec.value : {};
+          const legacyLocal = st.localPacks['std12_science'];
+          const addOcr = (oq) => {
+            if (!oq || oq.source !== 'pdf-ocr' || !targetSubIds.has(oq.subject)) return;
+            if (!seenOcrIds.has(oq.id) && !newIds.has(oq.id)) {
+              ocrQs.push(oq);
+              seenOcrIds.add(oq.id);
+            }
+          };
+          if (legacyLocal && Array.isArray(legacyLocal.questions)) {
+            legacyLocal.questions.forEach(addOcr);
+          }
+          targetSubIds.forEach(sid => {
+            if (Array.isArray(stash[sid])) {
+              stash[sid].forEach(addOcr);
+              if (stash[sid].length) { delete stash[sid]; migratedFromStash = true; }
+            }
+          });
+          if (migratedFromStash) {
+            await idbPut(STORE_META, { key: 'legacyStd12Ocr', value: stash }).catch(() => {});
+          }
+        }
         ocrQs.forEach(oq => {
           if (!newIds.has(oq.id)) data.questions.push(oq);
         });
@@ -1789,7 +1837,8 @@
     // ==================== UI RENDERERS ====================
     function renderPackCards() {
       const manifestPacks = (st.manifest && st.manifest.packs) ? st.manifest.packs : [];
-      const allIds = [...new Set([...manifestPacks.map(p => p.id), ...Object.keys(st.localPacks)])];
+      const allIds = [...new Set([...manifestPacks.map(p => p.id), ...Object.keys(st.localPacks)])]
+        .filter(id => !(id === 'std12_science' && !manifestPacks.some(p => p.id === 'std12_science') && hasMigratedAllStd12Subjects()));
       // Downloaded standards ALWAYS appear FIRST (most recently opened/downloaded on very top!)
       allIds.sort((a, b) => {
         const da = !!st.localPacks[a];
@@ -1808,6 +1857,7 @@
         const mp = manifestPacks.find(x => x.id === id);
         const lp = st.localPacks[id];
         const isDownloaded = !!lp;
+        const isLegacy = id === 'std12_science' && !mp;
         const hasUpdate = isDownloaded && mp && lp.version !== mp.version;
         const isBusy = st.downloadingId === id;
         const title = (mp && mp.title) || (lp && lp.title) || id;
@@ -1818,7 +1868,8 @@
         const sizeKB = mp ? mp.sizeKB : 0;
 
         let statusBadge = `<span class="mini-pill">ડાઉનલોડ બાકી</span>`;
-        if (hasUpdate) statusBadge = `<span class="mini-pill warn">અપડેટ v${esc(mp.version)}</span>`;
+        if (isLegacy) statusBadge = `<span class="mini-pill warn">જૂનું પેક</span>`;
+        else if (hasUpdate) statusBadge = `<span class="mini-pill warn">અપડેટ v${esc(mp.version)}</span>`;
         else if (isDownloaded) statusBadge = `<span class="mini-pill ok">✓ ઓફલાઇન રેડી</span>`;
 
         cards.push(`
@@ -2395,7 +2446,8 @@
         Object.values(st.localPacks).forEach(p => {
           (p.questions || []).forEach(q => {
             const s = selMap[q.id];
-            if (s && (!s.packId || s.packId === p.id)) {
+            const matchesPack = s && (!s.packId || s.packId === p.id || (s.packId === 'std12_science' && resolvePackId(s.packId, q.subject) === p.id));
+            if (matchesPack) {
               q.assignedSec = s.assignedSec;
               q.customMarks = (s.customMarks != null) ? s.customMarks : null;
               q.addedOrder = s.addedOrder || 0;
@@ -2404,9 +2456,11 @@
           });
         });
         st.orderCounter = maxOrder;
-        if (snap.activePackId && st.localPacks[snap.activePackId]) {
-          st.activePackId = snap.activePackId;
-          st.activeSubjectId = snap.activeSubjectId || (st.localPacks[snap.activePackId].subjects[0]?.id || null);
+        const resolvedActiveId = resolvePackId(snap.activePackId, snap.activeSubjectId);
+        const targetPackId = (resolvedActiveId && st.localPacks[resolvedActiveId]) ? resolvedActiveId : ((snap.activePackId && st.localPacks[snap.activePackId]) ? snap.activePackId : null);
+        if (targetPackId) {
+          st.activePackId = targetPackId;
+          st.activeSubjectId = snap.activeSubjectId || (st.localPacks[targetPackId].subjects[0]?.id || null);
           st.chNum = snap.chNum || 1;
         }
         if (snap.activeSecId && secById(snap.activeSecId)) st.activeSecId = snap.activeSecId;
@@ -2498,8 +2552,10 @@
         const openBtn = row.querySelector('[data-hist-open]');
         if (openBtn) {
           openBtn.addEventListener('click', () => {
-            if (item.snapshot && item.snapshot.activePackId && !st.localPacks[item.snapshot.activePackId]) {
-              showPdfToast('આ પેપરનું ધોરણ ફોનમાં ડાઉનલોડ નથી — પહેલા ધોરણ ડાઉનલોડ કરો.', null, false, 4500);
+            const snap = item.snapshot || {};
+            const resolvedPid = resolvePackId(snap.activePackId, snap.activeSubjectId);
+            if (snap.activePackId && !st.localPacks[resolvedPid] && !st.localPacks[snap.activePackId]) {
+              showPdfToast('આ પેપરનું વિષય પેક ફોનમાં ડાઉનલોડ નથી — પહેલા ડાઉનલોડ કરો.', null, false, 4500);
               return;
             }
             if (applyPaperSnapshot(item.snapshot)) {
@@ -3367,6 +3423,29 @@
           (p.questions || []).forEach(q => { q.assignedSec = null; q.customMarks = null; q.addedOrder = 0; });
           st.localPacks[p.id] = p;
         });
+
+        // Idempotently stash any OCR questions inside legacy combined std12_science pack
+        const leg = st.localPacks['std12_science'];
+        if (leg && Array.isArray(leg.questions)) {
+          const ocrBySub = {};
+          leg.questions.forEach(q => {
+            if (q.source === 'pdf-ocr' && q.subject) {
+              if (!ocrBySub[q.subject]) ocrBySub[q.subject] = [];
+              ocrBySub[q.subject].push(q);
+            }
+          });
+          if (Object.keys(ocrBySub).length) {
+            const prevRec = await idbGet(STORE_META, 'legacyStd12Ocr').catch(() => null);
+            const stash = (prevRec && prevRec.value) ? prevRec.value : {};
+            Object.entries(ocrBySub).forEach(([sid, arr]) => {
+              const ex = Array.isArray(stash[sid]) ? stash[sid] : [];
+              const seen = new Set(ex.map(x => x.id));
+              arr.forEach(x => { if (!seen.has(x.id)) { ex.push(x); seen.add(x.id); } });
+              stash[sid] = ex;
+            });
+            await idbPut(STORE_META, { key: 'legacyStd12Ocr', value: stash }).catch(() => {});
+          }
+        }
 
         const draftRec = await idbGet(STORE_META, 'draftPaper');
         if (draftRec && draftRec.value) {

@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'acharyadesk-paper-shell-v4.0';
+const SHELL_CACHE = 'acharyadesk-paper-shell-v4.1';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -14,7 +14,8 @@ const SHELL_FILES = [
   './vendor/tailwindcss.min.js',
   './vendor/html-to-image.js',
   './vendor/html2canvas.min.js',
-  './vendor/jspdf.umd.min.js'
+  './vendor/jspdf.umd.min.js',
+  './vendor/THIRD_PARTY_NOTICES.txt'
 ];
 
 self.addEventListener('install', event => {
