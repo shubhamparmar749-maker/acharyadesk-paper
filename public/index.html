@@ -210,8 +210,17 @@
     .pick-in { max-width: 720px; margin: 0 auto; padding: 8px 12px 24px; }
     .search { padding: 8px 12px 0; position: relative; } .search .field { padding-right: 50px; color: var(--ink); } .search .icon-btn { position: absolute; right: 15px; top: 11px; color: var(--muted); }
     .q { background: var(--surface); border: 1.5px solid var(--line); border-radius: 14px; margin-top: 8px; overflow: hidden; }
-    .q.on { border-color: var(--ok); background: var(--ok-soft); }
-    .q.mark-1 { background: var(--m1-bg); border-color: var(--m1-solid); } .q.mark-2 { background: var(--m2-bg); border-color: var(--m2-solid); } .q.mark-3 { background: var(--m3-bg); border-color: var(--m3-solid); } .q.mark-4 { background: var(--m4-bg); border-color: var(--m4-solid); } .q.mark-5 { background: var(--m5-bg); border-color: var(--m5-solid); }
+    /* every question always wears the colour of its marks; a picked one is filled and outlined */
+    .q.mark-1 { --mk: var(--m1-solid); --mkbg: var(--m1-bg); --mkp: var(--m1-pill); --mki: var(--m1-ink); }
+    .q.mark-2 { --mk: var(--m2-solid); --mkbg: var(--m2-bg); --mkp: var(--m2-pill); --mki: var(--m2-ink); }
+    .q.mark-3 { --mk: var(--m3-solid); --mkbg: var(--m3-bg); --mkp: var(--m3-pill); --mki: var(--m3-ink); }
+    .q.mark-4 { --mk: var(--m4-solid); --mkbg: var(--m4-bg); --mkp: var(--m4-pill); --mki: var(--m4-ink); }
+    .q.mark-5 { --mk: var(--m5-solid); --mkbg: var(--m5-bg); --mkp: var(--m5-pill); --mki: var(--m5-ink); }
+    .q { border-left: 6px solid var(--mk, var(--line)); }
+    .q.on { border-color: var(--mk); background: var(--mkbg); box-shadow: 0 0 0 1px var(--mk); }
+    .q.on .tick { background: var(--mk); border-color: var(--mk); color: #fff; }
+    .q-foot .mk, .q-foot select { background: var(--mkp); color: var(--mki); border-radius: 999px; font-weight: 700; } .q-foot .mk { padding: 3px 12px; }
+    .brush-hint { font-size: 14px; line-height: 1.5; padding: 8px 2px 0; }
     .q-main { width: 100%; min-height: 46px; display: flex; align-items: flex-start; gap: 12px; padding: 13px 14px 4px 12px; }
     .q-text { flex: 1; min-width: 0; font-size: 16.5px; line-height: 1.6; overflow-wrap: anywhere; white-space: pre-line; }
     .q-foot { display: flex; align-items: center; gap: 12px; padding: 0 12px 2px 44px; min-height: 44px; font-size: 14px; color: var(--muted); } .q-foot .sp { margin-left: auto; }
@@ -576,7 +585,7 @@
       <div class="sticky-subnav">
         <select id="pickCh" class="ch-select" aria-label="પ્રકરણ"></select>
         <nav id="bottomDock" class="type-tabs" aria-label="પ્રશ્નનો પ્રકાર"><button type="button" data-qfilter="mcq"><b class="num"></b>MCQ</button><button type="button" data-qfilter="fib"><b class="num"></b>ખા.જ.</button><button type="button" data-qfilter="tf"><b class="num"></b>ખરા-ખોટા</button><button type="button" data-qfilter="theory"><b class="num"></b>થીયરી</button><button type="button" data-qfilter="sum"><b class="num"></b>દાખલા</button></nav>
-        <div id="dockMarksWrap" class="brush"><div><div class="brush-row" role="group" aria-label="કેટલા ગુણમાં ઉમેરવો?"><button type="button" data-brush="1" class="mb-1"><b>1</b> ગુણ</button><button type="button" data-brush="2" class="mb-2"><b>2</b> ગુણ</button><button type="button" data-brush="3" class="mb-3"><b>3</b> ગુણ</button><button type="button" data-brush="4" class="mb-4"><b>4</b> ગુણ</button><button type="button" data-brush="5" class="mb-5"><b>5</b> ગુણ</button></div></div></div>
+        <div id="dockMarksWrap" class="brush"><div><div class="brush-row" role="group" aria-label="કેટલા ગુણમાં ઉમેરવો?"><button type="button" data-brush="1" class="mb-1"><b>1</b> ગુણ</button><button type="button" data-brush="2" class="mb-2"><b>2</b> ગુણ</button><button type="button" data-brush="3" class="mb-3"><b>3</b> ગુણ</button><button type="button" data-brush="4" class="mb-4"><b>4</b> ગુણ</button><button type="button" data-brush="5" class="mb-5"><b>5</b> ગુણ</button></div><p id="brushHint" class="brush-hint" aria-live="polite"></p></div></div>
       </div>
       <div id="qSearchWrap" class="search hidden"><input id="qSearchInput" type="text" inputmode="search" enterkeyhint="search" placeholder="શબ્દ લખો, જેમ કે કુલંબ" class="field" autocomplete="off" aria-label="પ્રશ્ન શોધો" /><button type="button" id="qSearchClear" class="icon-btn" aria-label="શોધ બંધ કરો"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     </div>
@@ -789,7 +798,7 @@
       chNum: 1,
       activeSecId: 'sec_A',
       qFilter: 'mcq',
-      brushMarks: 2,
+      brushMarks: null, // null = each question keeps its own marks
       school: 'શુભમ સ્કૂલ',
       date: new Date().toLocaleDateString('en-GB'),
       time: '1 કલાક',
@@ -1058,7 +1067,7 @@
 
     // ==================== HOME ====================
     const STDS = [
-      { id: 'p1', big: '1–4', has: id => id === 'std1_4' }, { id: 'p5', big: '5–8', has: id => id === 'std5_8' }, { id: 's9', big: '9–10', has: id => id === 'std9_10' },
+      { id: 'p1', big: '1–4', has: id => id === 'std1_4' }, { id: 'p5', big: '5–8', has: id => id === 'std5_8' }, { id: 's9', big: '9–10', has: id => id === 'std9_10' || id === 'std10_science' },
       { id: 's11', big: '11', small: 'સાયન્સ', has: id => id.startsWith('std11_') && id !== 'std11_12_commerce' }, { id: 's12', big: '12', small: 'સાયન્સ', has: id => id.startsWith('std12_') },
       { id: 'com', big: '11–12', small: 'કોમર્સ', has: id => id === 'std11_12_commerce' }, { id: 'cet', big: 'GUJCET / NEET', has: id => id === 'gujcet_neet' }
     ];
@@ -1191,10 +1200,10 @@
       const fresh = list => interleaveByChapter(list).map((q, i) => [q, i]).sort((a, b) => (__used[a[0].id] || 0) - (__used[b[0].id] || 0) || a[1] - b[1]).map(x => x[0]);
       const take = (list, n) => { const out = []; for (const q of list) { if (out.length >= n) break; if (!taken.has(q.id)) { taken.add(q.id); out.push(q); } } return out; };
       const byCat = k => fresh(pool.filter(q => q.cat === k));
-      const mcq = byCat('mcq'), fib = byCat('fib'), tf = byCat('tf'), subj = fresh(pool.filter(q => isVariableMark(q.cat)));
+      const mcq = byCat('mcq'), fib = byCat('fib'), tf = byCat('tf'), subj = fresh(pool.filter(q => isVariableMark(q.cat) && q.defaultMarks !== 1)), vsa = fresh(pool.filter(q => isVariableMark(q.cat) && q.defaultMarks === 1));
       const one = [...take(mcq, plan.mcq), ...take(fib, plan.fib), ...take(tf, plan.tf)];
       const objN = plan.mcq + plan.fib + plan.tf;
-      if (one.length < objN) one.push(...take([...mcq, ...fib, ...tf], objN - one.length));
+      if (one.length < objN) one.push(...take([...mcq, ...fib, ...tf, ...vsa], objN - one.length));
       const forMark = (n, m) => { const r = take(subj.filter(q => (q.defaultMarks || 2) === m || (m === 4 && q.defaultMarks >= 4)), n); if (r.length < n) r.push(...take(subj, n - r.length)); return r; };
       const groups = [[one, 1], [forMark(plan.m2, 2), 2], [forMark(plan.m3, 3), 3], [forMark(plan.m4, 4), 4]];
       let total = groups.reduce((a, [l, m]) => a + l.length * m, 0);
@@ -1204,7 +1213,7 @@
           if (rem < 2) break;
           const m = Math.min(4, rem); groups[m - 1][0].push(q); total += m;
         }
-        const extra = take([...mcq, ...fib, ...tf], target - total); one.push(...extra); total += extra.length;
+        const extra = take([...mcq, ...fib, ...tf, ...vsa], target - total); one.push(...extra); total += extra.length;
       }
       subQs.forEach(q => { q.assignedSec = null; q.customMarks = null; q.addedOrder = 0; });
       groups.forEach(([list, m]) => list.forEach(q => { q.assignedSec = 'sec_A'; q.customMarks = isVariableMark(q.cat) ? m : null; q.addedOrder = st.orderCounter++; }));
@@ -1376,10 +1385,10 @@
     }
     const pickerList = () => {
       const t = st.searchOpen ? st.qSearch.trim().toLowerCase() : '';
-      return chapterQs().filter(q => q.cat === st.qFilter && (!t || `${q.q || ''} ${q.ans || ''} ${q.exp || ''} ${(q.opts || []).join(' ')}`.toLowerCase().includes(t)));
+      return chapterQs().filter(q => q.cat === st.qFilter && (!t || `${q.q || ''} ${q.ans || ''} ${q.exp || ''} ${(q.opts || []).join(' ')}`.toLowerCase().includes(t))).map((q, i) => [q, i]).sort((a, b) => (isVariableMark(st.qFilter) ? (a[0].defaultMarks || 2) - (b[0].defaultMarks || 2) : 0) || a[1] - b[1]).map(x => x[0]);
     };
     function setPicked(it, on) {
-      if (on) { it.assignedSec = 'sec_A'; it.addedOrder = st.orderCounter++; it.customMarks = isVariableMark(it.cat) ? st.brushMarks : null; } else it.assignedSec = null;
+      if (on) { it.assignedSec = 'sec_A'; it.addedOrder = st.orderCounter++; it.customMarks = isVariableMark(it.cat) ? st.brushMarks : null; } else { it.assignedSec = null; it.customMarks = null; }
     }
     function renderQuestionArea() {
       if (!has('show-picker')) return;
@@ -1392,12 +1401,13 @@
       $('pickedSummary').textContent = `${all.reduce((a, q) => a + qMarks(q), 0)} ગુણ, ${all.length} પ્રશ્ન`;
       $('topScoreboard').textContent = ALL_CATS.map(c => [CAT_SHORT[c], all.filter(q => q.cat === c).length]).filter(x => x[1]).map(x => x.join(' ')).join('  ') || 'પ્રશ્ન પર ટેપ કરી ઉમેરો';
       $('pickDone').disabled = !all.length;
-      $('pickerMeta').textContent = nOn ? `${list.length} માંથી ${nOn} પસંદ` : (variable ? `ટેપ કરો, ${st.brushMarks} ગુણમાં ઉમેરાશે` : 'ટેપ કરો, પેપરમાં ઉમેરાશે');
+      $('pickerMeta').textContent = nOn ? `${list.length} માંથી ${nOn} પસંદ` : 'ટેપ કરો, પેપરમાં ઉમેરાશે';
+      $('brushHint').textContent = st.brushMarks ? `${st.brushMarks} ગુણ ચાલુ: હવે ટેપ કરેલો પ્રશ્ન ${st.brushMarks} ગુણમાં ઉમેરાશે. બંધ કરવા ${st.brushMarks} ફરી દબાવો.` : 'દરેક પ્રશ્ન પોતાના ગુણમાં ઉમેરાશે. ગુણ બદલવા હોય તો જ ઉપર દબાવો.';
       $('clearSecBtn').textContent = nOn ? 'પસંદગી કાઢો' : 'બધા પસંદ કરો'; $('clearSecBtn').classList.toggle('hidden', !list.length);
       $('questionPickerBody').innerHTML = !list.length ? `<p class="empty">${st.searchOpen && st.qSearch.trim() ? `"${esc(st.qSearch.trim())}" ${CAT_LABELS[st.qFilter]} માં મળ્યું નથી. બીજો શબ્દ કે બીજો પ્રકાર અજમાવો.` : `આ પ્રકરણમાં ${CAT_LABELS[st.qFilter]} નથી. બીજો પ્રકાર પસંદ કરો.`}</p>` : list.map((it, i) => {
         const on = !!it.assignedSec, m = qMarks(it), open = st.openQ.has(it.id);
         const more = !open ? '' : `<div class="q-more">${it.opts ? it.opts.map(o => `<div class="${o === it.ans ? 'right' : ''}">${fmtMath(o)}</div>`).join('') : `<div class="${variable ? '' : 'right'}">${fmtMath(akLines(it.ans))}</div>`}${expForKey(it) ? `<div class="ex">${fmtMath(akLines(expForKey(it)))}</div>` : ''}</div>`;
-        return `<div class="q ${on ? 'on' : ''} ${on && variable ? `mark-${Math.min(5, m)}` : ''}"><button type="button" class="q-main" role="checkbox" aria-checked="${on}" data-qid="${esc(it.id)}"><span class="tick">${IC.tick}</span><span class="q-text"><b class="num">${i + 1}.</b> ${fmtMath(it.q)}</span></button><div class="q-foot"><button type="button" class="link-btn" data-more="${esc(it.id)}" aria-expanded="${open}">${open ? 'જવાબ છુપાવો' : 'જવાબ જુઓ'}</button><span class="sp"></span>${__used[it.id] ? '<span>પહેલાં પૂછેલો</span>' : ''}${on && variable ? `<select data-qa-msel="${esc(it.id)}" aria-label="ગુણ બદલો">${[1, 2, 3, 4, 5].map(v => `<option value="${v}" ${v === m ? 'selected' : ''}>${v} ગુણ</option>`).join('')}</select>` : `<span class="num">${m} ગુણ</span>`}</div>${more}</div>`;
+        return `<div class="q mark-${Math.min(5, m)} ${on ? 'on' : ''}"><button type="button" class="q-main" role="checkbox" aria-checked="${on}" data-qid="${esc(it.id)}"><span class="tick">${IC.tick}</span><span class="q-text"><b class="num">${i + 1}.</b> ${fmtMath(it.q)}</span></button><div class="q-foot"><button type="button" class="link-btn" data-more="${esc(it.id)}" aria-expanded="${open}">${open ? 'જવાબ છુપાવો' : 'જવાબ જુઓ'}</button><span class="sp"></span>${__used[it.id] ? '<span>પહેલાં પૂછેલો</span>' : ''}${on && variable ? `<select data-qa-msel="${esc(it.id)}" aria-label="ગુણ બદલો">${[1, 2, 3, 4, 5].map(v => `<option value="${v}" ${v === m ? 'selected' : ''}>${v} ગુણ</option>`).join('')}</select>` : `<span class="num mk">${m} ગુણ</span>`}</div>${more}</div>`;
       }).join('');
     }
 
@@ -1498,7 +1508,7 @@
     on('pickDone', 'click', () => { if (previewVisible()) closePicker(); else openPreview(); });
     on('pickCh', 'change', e => { st.chNum = Number(e.target.value); st.openQ = new Set(); fixCat(); renderPicker(); $('pickList').scrollTop = 0; });
     document.querySelectorAll('[data-qfilter]').forEach(b => b.addEventListener('click', () => { st.qFilter = b.dataset.qfilter; renderQuestionArea(); $('pickList').scrollTop = 0; }));
-    document.querySelectorAll('[data-brush]').forEach(b => b.addEventListener('click', () => { st.brushMarks = Number(b.dataset.brush); renderQuestionArea(); }));
+    document.querySelectorAll('[data-brush]').forEach(b => b.addEventListener('click', () => { const v = Number(b.dataset.brush); st.brushMarks = st.brushMarks === v ? null : v; renderQuestionArea(); }));
     on('qSearchToggle', 'click', () => { st.searchOpen = !st.searchOpen; renderQuestionArea(); if (st.searchOpen) $('qSearchInput').focus(); });
     on('qSearchInput', 'input', e => { st.qSearch = e.target.value; renderQuestionArea(); });
     on('qSearchClear', 'click', () => { st.qSearch = ''; $('qSearchInput').value = ''; st.searchOpen = false; renderQuestionArea(); });
@@ -1592,7 +1602,7 @@
               if (!ns) return;
               const existingCh = new Set((ns.chapters || []).map(c => c.num));
               (ps.chapters || []).forEach(pc => {
-                if (!existingCh.has(pc.num)) {
+                if (!existingCh.has(pc.num) && ocrQs.some(o => o.subject === ps.id && Number(o.ch) === Number(pc.num))) {
                   ns.chapters = ns.chapters || [];
                   ns.chapters.push(pc);
                 }
@@ -1972,7 +1982,6 @@
         chs: [...st.autoChs],
         activeSecId: st.activeSecId,
         qFilter: st.qFilter,
-        brushMarks: st.brushMarks,
         orderCounter: st.orderCounter,
         school: st.school,
         date: st.date,
@@ -2036,7 +2045,6 @@
         else st.activeSecId = SECTIONS[0].id;
         if (Array.isArray(snap.chs)) st.autoChs = new Set(snap.chs);
         if (snap.qFilter) st.qFilter = snap.qFilter;
-        if (snap.brushMarks) st.brushMarks = snap.brushMarks;
         if (typeof snap.school === 'string') { st.school = snap.school; if ($('inSchool')) $('inSchool').value = st.school; }
         if (typeof snap.date === 'string' && snap.date && Object.keys(selMap).length) { st.date = snap.date; if ($('inDate')) $('inDate').value = st.date; }
         if (typeof snap.time === 'string') { st.time = snap.time; if ($('inTime')) $('inTime').value = st.time; }

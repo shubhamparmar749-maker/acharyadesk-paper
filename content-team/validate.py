@@ -31,11 +31,11 @@ for q in draft:
         if not str(q.get(k,'')).strip(): e(i,'empty '+k)
         else: tokens(i,q[k])
     c,m=q.get('cat'),q.get('defaultMarks')
-    if q.get('subject')!='physics' or not isinstance(q.get('ch'),int): e(i,'subject/ch')
+    if not q.get('subject') or not isinstance(q.get('ch'),int): e(i,'subject/ch')
     if c in('mcq','fib','tf'):
         if m!=1: e(i,'marks must be 1')
         cnt[q['ch']][c+'1']+=1
-    elif c in('theory','sum') and m in(2,3,4): cnt[q['ch']][f'm{m}']+=1
+    elif c in('theory','sum') and m in(1,2,3,4): cnt[q['ch']][f'm{m}']+=1
     else: e(i,'cat/marks')
     if c=='mcq':
         o=q.get('opts') or []
