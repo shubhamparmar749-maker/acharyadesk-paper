@@ -618,7 +618,7 @@
         <button id="edReset" type="button" class="link-btn hidden">મૂળ પ્રશ્ન પાછો લાવો</button>
       </div>
     </div>
-    <div id="sheetFoot" class="sheet-f hidden"><button id="saveEditBtn" type="button" class="btn btn-main wide">સાચવો</button><button id="wordBtn" type="button" class="btn btn-line wide">Word ફાઈલ બનાવો</button></div>
+    <div id="sheetFoot" class="sheet-f hidden"><button id="saveEditBtn" type="button" class="btn btn-main wide">સાચવો</button><button id="sheetPdfBtn" type="button" class="btn btn-main wide">PDF બનાવો</button></div>
   </section>
 
   <div id="pdfImportModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ocrModalTitle"><div class="modal-card">
@@ -636,8 +636,16 @@
 
   <div id="historyModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="histModalTitle"><div class="modal-card">
     <div class="sheet-h"><h2 id="histModalTitle" class="t1">જૂના પેપર (<span id="histCountLbl">0</span>)</h2><button id="closeHistModalBtn" type="button" class="icon-btn" aria-label="બંધ કરો"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
-    <div class="modal-body"><div id="histList"></div><p id="histEmpty" class="empty hidden">તમે PDF કે Word બનાવશો એટલે એ પેપર અહીં સચવાશે.</p></div>
+    <div class="modal-body"><div id="histList"></div><p id="histEmpty" class="empty hidden">તમે PDF બનાવશો એટલે એ પેપર અહીં સચવાશે.</p></div>
     <div class="modal-foot"><button id="clearHistBtn" type="button" class="btn btn-line" style="color:var(--danger);">બધું સાફ કરો</button><button id="doneHistBtn" type="button" class="btn btn-line">બંધ કરો</button></div>
+  </div></div>
+
+  <div id="pdfReady" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pdfReadyTitle"><div class="modal-card">
+    <div class="sheet-h"><h2 id="pdfReadyTitle" class="t1">PDF તૈયાર છે</h2><button id="closePdfReady" type="button" class="icon-btn" aria-label="બંધ કરો"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body"><p id="pdfReadyInfo" class="hint" style="overflow-wrap:anywhere"></p>
+      <button id="sendPdfBtn" type="button" class="btn btn-main wide" style="margin-top:14px;min-height:56px;font-size:18px">PDF મોકલો</button>
+      <div class="two" style="margin-top:10px"><a id="openPdfBtn" href="#" target="_blank" rel="noopener" class="btn btn-line" style="text-decoration:none;color:inherit">ખોલીને જુઓ</a><button id="savePdfBtn" type="button" class="btn btn-line">ફાઈલ સાચવો</button></div>
+    </div>
   </div></div>
 
   <div id="pdfToast" role="status" aria-live="polite" class="toast hidden"><span id="pdfToastMsg"></span><a id="pdfToastOpen" href="#" target="_blank" rel="noopener" class="hidden">ખોલો</a><button id="pdfToastHist" type="button" class="hidden">જૂના પેપર</button><button id="pdfToastClose" type="button" aria-label="બંધ કરો" style="color:#C7D3CD;">✕</button></div>
@@ -996,14 +1004,14 @@
 
     // Phone back button: close the top layer instead of leaving the app
     let __guard = false, __ignorePop = false;
-    const atRoot = () => !previewVisible() && !has('show-picker') && !has('sheet-open') && $('historyModal').classList.contains('hidden') && $('pdfImportModal').classList.contains('hidden');
+    const atRoot = () => !previewVisible() && !has('show-picker') && !has('sheet-open') && ['historyModal', 'pdfImportModal', 'pdfReady'].every(id => $(id).classList.contains('hidden'));
     function syncBackGuard() {
       const root = atRoot();
       if (!root && !__guard) { history.pushState({ adp: 1 }, ''); __guard = true; }
       else if (root && __guard) { __guard = false; __ignorePop = true; history.back(); }
     }
     function closeTopLayer() {
-      for (const id of ['historyModal', 'pdfImportModal']) if (!$(id).classList.contains('hidden')) { $(id).classList.add('hidden'); return true; }
+      for (const id of ['pdfReady', 'historyModal', 'pdfImportModal']) if (!$(id).classList.contains('hidden')) { $(id).classList.add('hidden'); return true; }
       if (has('sheet-open')) { closeSheet(); return true; }
       if (has('show-picker')) { closePicker(); return true; }
       if (previewVisible() && st.selQ) { selectQ(null); return true; }
@@ -1022,7 +1030,7 @@
       $('sheetTitle').textContent = SHEETS[name];
       $('sheetDone').textContent = name === 'edit' ? 'રદ કરો' : 'થઈ ગયું';
       $('sheetFoot').classList.toggle('hidden', name !== 'edit' && name !== 'print');
-      $('saveEditBtn').classList.toggle('hidden', name !== 'edit'); $('wordBtn').classList.toggle('hidden', name !== 'print');
+      $('saveEditBtn').classList.toggle('hidden', name !== 'edit'); $('sheetPdfBtn').classList.toggle('hidden', name !== 'print');
       $('sheetBody').scrollTop = 0;
       if (name === 'ch') renderChapters(); if (name === 'plan') renderPlan(); if (name === 'set') renderSettings(); if (name === 'ins') renderSecEditors(); if (name === 'print') renderPrintOpts();
       cls('sheet-open', true); fitPreview(); syncBackGuard();
@@ -1442,7 +1450,7 @@
     delegate('sh-print', '[data-ans]', b => { st.ans = b.dataset.ans; renderPrintOpts(); renderPaper(); });
     delegate('sh-print', '[data-sets]', b => { st.sets = Number(b.dataset.sets); renderPrintOpts(); renderPaper(); });
     on('inOmr', 'change', e => { st.omr = e.target.checked; renderPaper(); });
-    on('wordBtn', 'click', exportWord);
+    on('sheetPdfBtn', 'click', () => { closeSheet(); generateDirectPdf(); });
 
     on('closePickerBtn', 'click', closePicker);
     on('pickDone', 'click', () => { if (previewVisible()) closePicker(); else openPreview(); });
@@ -2101,110 +2109,6 @@
       renderHistoryList();
     });
 
-    // ==================== WORD (.docx) EXPORT: editable text, real Word equations, fully offline ====================
-    const xesc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, '');
-    const W_FONT = '<w:rFonts w:ascii="Nirmala UI" w:hAnsi="Nirmala UI" w:cs="Nirmala UI" w:eastAsia="Nirmala UI"/>';
-    function parseTokens(s) {
-      let i = 0;
-      const read = stop => {
-        const parts = [[]]; let buf = '';
-        const flush = () => { if (buf) { parts[parts.length - 1].push(buf); buf = ''; } };
-        while (i < s.length) {
-          if (s.startsWith('[[', i)) { const m = /^\[\[(f|sup|sub|rt|vec|bar|lim)\|/.exec(s.slice(i, i + 8)); if (m) { flush(); i += m[0].length; parts[parts.length - 1].push({ t: m[1], a: read(true) }); continue; } }
-          if (stop && s.startsWith(']]', i)) { i += 2; break; }
-          if (stop && s[i] === '|') { flush(); parts.push([]); i++; continue; }
-          buf += s[i++];
-        }
-        flush(); return parts;
-      };
-      return read(false)[0];
-    }
-    const flat = n => typeof n === 'string' ? n : n.t === 'f' ? `${n.a[0].map(flat).join('')}/${(n.a[1] || []).map(flat).join('')}` : n.a.map(p => p.map(flat).join('')).join('');
-    function wRun(text, o = {}) {
-      const rp = `<w:rPr>${W_FONT}${o.b ? '<w:b/><w:bCs/>' : ''}<w:sz w:val="${o.sz || 21}"/><w:szCs w:val="${o.sz || 21}"/>${o.v ? `<w:vertAlign w:val="${o.v}"/>` : ''}</w:rPr>`;
-      return String(text).split(/(\n|\t)/).filter(x => x !== '').map(x => `<w:r>${rp}${x === '\n' ? '<w:br/>' : x === '\t' ? '<w:tab/>' : `<w:t xml:space="preserve">${xesc(x)}</w:t>`}</w:r>`).join('');
-    }
-    function oMath(nodes) {
-      const r = t => `<m:r><m:rPr><m:sty m:val="p"/></m:rPr><w:rPr><w:rFonts w:ascii="Cambria Math" w:hAnsi="Cambria Math"/></w:rPr><m:t xml:space="preserve">${xesc(t)}</m:t></m:r>`;
-      const e = (tag, ns) => `<m:${tag}>${oMath(ns || [])}</m:${tag}>`;
-      const out = [];
-      nodes.forEach(n => {
-        if (typeof n === 'string') { out.push(r(n)); return; }
-        const a = n.a;
-        if (n.t === 'f') out.push(`<m:f>${e('num', a[0])}${e('den', a[1])}</m:f>`);
-        else if (n.t === 'rt') out.push(`<m:rad><m:radPr><m:degHide m:val="1"/></m:radPr><m:deg/>${e('e', a[0])}</m:rad>`);
-        else if (n.t === 'vec') out.push(`<m:acc><m:accPr><m:chr m:val="\u20D7"/></m:accPr>${e('e', a[0])}</m:acc>`);
-        else if (n.t === 'bar') out.push(`<m:bar><m:barPr><m:pos m:val="top"/></m:barPr>${e('e', a[0])}</m:bar>`);
-        else if (n.t === 'lim') out.push(`<m:limLow>${`<m:e>${r('lim')}</m:e>`}${e('lim', a[0])}</m:limLow>`);
-        else { const k = n.t === 'sup' ? 'sSup' : 'sSub', base = out.length ? out.pop() : r('\u200B'); out.push(`<m:${k}><m:e>${base}</m:e>${e(n.t, a[0])}</m:${k}>`); }
-      });
-      return out.join('');
-    }
-    function wText(raw, o = {}) {
-      return parseTokens(normalizeMathTokens(String(raw || ''))).map(n => typeof n === 'string' ? wRun(n, o)
-        : n.t === 'sup' ? wRun(n.a[0].map(flat).join(''), { ...o, v: 'superscript' }) : n.t === 'sub' ? wRun(n.a[0].map(flat).join(''), { ...o, v: 'subscript' })
-        : `<m:oMath>${oMath([n])}</m:oMath>`).join('');
-    }
-    const wP = (inner, o = {}) => `<w:p><w:pPr>${o.keep ? '<w:keepNext/>' : ''}<w:keepLines/>${o.brk ? '<w:pageBreakBefore/>' : ''}${o.line ? `<w:pBdr><w:bottom w:val="single" w:sz="8" w:space="2" w:color="000000"/></w:pBdr>` : ''}${o.tabs ? `<w:tabs>${o.tabs.map(([v, p]) => `<w:tab w:val="${v}" w:pos="${p}"/>`).join('')}</w:tabs>` : ''}<w:spacing w:before="${o.before || 0}" w:after="${o.after == null ? 60 : o.after}"/>${o.ind ? `<w:ind w:left="${o.ind}" w:hanging="${o.hang || 0}"/>` : ''}${o.al ? `<w:jc w:val="${o.al}"/>` : ''}</w:pPr>${inner}</w:p>`;
-    const W_RIGHT = 9960;
-    function wordBody() {
-      const p = activePack(), sub = activeSubject(), sel = allSelectedInSubject(), total = sel.reduce((a, q) => a + qMarks(q), 0), R = [['right', W_RIGHT]];
-      const logo = st.logo ? (() => { const h = 400000, w = Math.round(h * Math.min(3, st.logoRatio || 1)); return `<w:r><w:drawing><wp:anchor distT="0" distB="0" distL="0" distR="0" simplePos="0" relativeHeight="2" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="1"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="margin"><wp:posOffset>0</wp:posOffset></wp:positionH><wp:positionV relativeFrom="paragraph"><wp:posOffset>0</wp:posOffset></wp:positionV><wp:extent cx="${w}" cy="${h}"/><wp:wrapNone/><wp:docPr id="IDN" name="Logo"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="0" name="logo.png"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId1"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${w}" cy="${h}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:anchor></w:drawing></w:r>`; })() : '';
-      let id = 1; const papers = [], keys = [];
-      for (let k = 0; k < st.sets; k++) {
-        st.setIdx = k;
-        const head = (extra, first) => wP(logo.replace('IDN', id++) + wRun(st.school, { b: 1, sz: 32 }), { al: 'center', after: 0, brk: !first }) + wP(wRun(`${p.stdLabel} ${sub.name}${extra}${st.sets > 1 ? `  (કોડ ${'ABCD'[k]})` : ''}`, { b: 1, sz: 24 }), { al: 'center', line: 1 })
-          + wP(wRun(`પ્રકરણ : ${selectedChapterNumbers().join(', ')}\tતારીખ : ${st.date}`, { b: 1 }), { tabs: R, after: 0 }) + wP(wRun(`વિષય : ${sub.name}\tસમય : ${st.time}  |  કુલ ગુણ : ${total}`, { b: 1 }), { tabs: R, line: 1 })
-          + (st.extraNote.trim() && !extra ? wP(wRun('નોંધ : ' + st.extraNote.trim()), { al: 'center' }) : '');
-        let a = head('', k === 0), b = head(' : આન્સર કી', false);
-        SECTIONS.forEach(sec => {
-          const list = paperItems(sec.id); if (!list.length) return;
-          const mixed = new Set(list.map(q => q.cat)).size > 1; let last = '';
-          a += wP(wRun(`${sec.title}\t${formatSectionMarksBadge(list)}`, { b: 1 }), { tabs: R, line: 1, before: 160, keep: 1 });
-          b += wP(wRun(`${sec.name}`, { b: 1 }), { line: 1, before: 160, keep: 1 });
-          list.forEach((q, i) => {
-            if (mixed && q.cat !== last) a += wP(wRun(CAT_SUB_INSTR[q.cat], { b: 1 }), { keep: 1, before: 60 });
-            last = q.cat;
-            a += wP(wRun(`${i + 1}.\t`, { b: 1 }) + wText(q.q) + (q.cat === 'tf' ? wRun('  [      ]') : '') + (isVariableMark(q.cat) ? wRun(`\t[${qMarks(q)}]`, { b: 1 }) : ''), { ind: 440, hang: 440, tabs: [['left', 440], ['right', W_RIGHT]], keep: !!q.opts, after: q.opts ? 20 : 80 });
-            if (q.opts) { const c = { 'opts-4': 4, 'opts-2': 2, 'opts-1': 1 }[getMcqOptsClass(q.opts)], step = Math.floor((W_RIGHT - 440) / c); for (let r = 0; r < 4; r += c) a += wP(q.opts.slice(r, r + c).map(o => wText(o)).join(wRun('\t')), { ind: 440, tabs: [1, 2, 3].slice(0, c - 1).map(x => ['left', 440 + step * x]), after: r + c >= 4 ? 90 : 0, keep: r + c < 4 }); }
-            b += wP(wRun(`${i + 1}.\t`, { b: 1 }) + wText(akLines(q.ans), { b: !isVariableMark(q.cat) }), { ind: 440, hang: 440, tabs: [['left', 440]], after: 40 });
-            if (st.ans === 'full' && expForKey(q)) b += wP(wRun('સમજૂતી : ', { b: 1 }) + wText(akLines(expForKey(q))), { ind: 440, after: 100 });
-          });
-        });
-        papers.push(a); if (st.ans !== 'none') keys.push(b);
-      }
-      st.setIdx = 0;
-      return papers.join('') + keys.join('');
-    }
-    function makeZip(files) {
-      const T = makeZip.t || (makeZip.t = Array.from({ length: 256 }, (_, n) => { for (let k = 0; k < 8; k++) n = n & 1 ? 0xEDB88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; }));
-      const enc = new TextEncoder(), parts = [], dir = []; let off = 0;
-      files.forEach(([name, data]) => {
-        const nm = enc.encode(name), d = typeof data === 'string' ? enc.encode(data) : data; let c = 0xFFFFFFFF; for (let i = 0; i < d.length; i++) c = T[(c ^ d[i]) & 255] ^ (c >>> 8); c = (c ^ 0xFFFFFFFF) >>> 0;
-        const h = (sig, extra) => { const v = new DataView(new ArrayBuffer(sig === 0x04034b50 ? 30 : 46)); let o = 0; const w2 = x => { v.setUint16(o, x, true); o += 2; }, w4 = x => { v.setUint32(o, x, true); o += 4; }; w4(sig); if (extra) w2(20); w2(20); w2(0x0800); w2(0); w2(0); w2(0x5A21); w4(c); w4(d.length); w4(d.length); w2(nm.length); w2(0); if (extra) { w2(0); w2(0); w2(0); w4(0); w4(off); } return new Uint8Array(v.buffer); };
-        const lh = h(0x04034b50, false); dir.push(h(0x02014b50, true), nm); parts.push(lh, nm, d); off += lh.length + nm.length + d.length;
-      });
-      const size = dir.reduce((a, x) => a + x.length, 0), v = new DataView(new ArrayBuffer(22));
-      v.setUint32(0, 0x06054b50, true); v.setUint16(8, files.length, true); v.setUint16(10, files.length, true); v.setUint32(12, size, true); v.setUint32(16, off, true);
-      return new Blob([...parts, ...dir, new Uint8Array(v.buffer)], { type: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' });
-    }
-    async function exportWord() {
-      const sel = allSelectedInSubject();
-      if (!sel.length) { toast('પહેલા પ્રશ્નો ઉમેરો.'); return; }
-      try {
-        const NS = 'xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"', X = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
-        const b = s => `<w:${s} w:val="double" w:sz="6" w:space="10" w:color="000000"/>`;
-        const doc = `${X}<w:document ${NS}><w:body>${wordBody()}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="973" w:bottom="1000" w:left="973" w:header="400" w:footer="400" w:gutter="0"/><w:pgBorders w:offsetFrom="text">${['top', 'left', 'bottom', 'right'].map(b).join('')}</w:pgBorders></w:sectPr></w:body></w:document>`;
-        const R = 'http://schemas.openxmlformats.org/package/2006/relationships', O = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships';
-        const files = [['[Content_Types].xml', `${X}<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Default Extension="png" ContentType="image/png"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>`],
-          ['_rels/.rels', `${X}<Relationships xmlns="${R}"><Relationship Id="rId1" Type="${O}/officeDocument" Target="word/document.xml"/></Relationships>`], ['word/document.xml', doc]];
-        if (st.logo) { files.push(['word/_rels/document.xml.rels', `${X}<Relationships xmlns="${R}"><Relationship Id="rId1" Type="${O}/image" Target="media/logo.png"/></Relationships>`], ['word/media/logo.png', Uint8Array.from(atob(st.logo.split(',')[1]), c => c.charCodeAt(0))]); }
-        await deliverFile(makeZip(files), paperFileName('docx'));
-        await recordPaper(paperFileName('docx'), 0);
-        toast('Word ફાઈલ તૈયાર છે. Word કે WPS માં ખોલી સુધારી શકાશે.', 5000);
-      } catch (err) { console.error('Word export error:', err); st.setIdx = 0; toast('Word ફાઈલ બની નહીં. ફરી પ્રયાસ કરો.', 5000); }
-    }
-
     // ==================== SMART DOM-BASED A4 PDF PAGINATION (100% OFFLINE) ====================
     function makeA4PageShell(sheetEl, densityClass, isFirstOfSheet, bodyId) {
       const wrap = document.createElement('div');
@@ -2520,16 +2424,32 @@
         snapshot: buildPaperSnapshot(), createdAt: new Date(now).toISOString()
       });
     }
-    // Phones: open the share sheet. Computers: download.
-    async function deliverFile(blob, fileName) {
-      const file = typeof File !== 'undefined' ? new File([blob], fileName, { type: blob.type }) : null;
-      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
-        try { await navigator.share({ files: [file], title: fileName }); return; } catch (err) { if (err && err.name === 'AbortError') return; }
-      }
-      const a = document.createElement('a'), url = URL.createObjectURL(blob);
-      a.href = url; a.download = fileName; document.body.appendChild(a); a.click(); a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 60000);
+    // The PDF takes a few seconds to build, and phones only open the share menu right after a tap.
+    // So the finished PDF waits here behind its own "send" button.
+    let pdfFile = null;
+    const canSendPdf = () => !!(pdfFile && navigator.canShare && navigator.canShare({ files: [pdfFile] }));
+    function showPdfReady(blob, fileName, pages) {
+      pdfFile = new File([blob], fileName, { type: 'application/pdf' });
+      $('pdfToast').classList.add('hidden');
+      $('pdfReadyInfo').textContent = `${fileName}, ${pages} પેજ`;
+      $('openPdfBtn').href = lastPdfBlobUrl;
+      const send = canSendPdf();
+      $('sendPdfBtn').classList.toggle('hidden', !send);
+      $('savePdfBtn').classList.toggle('btn-main', !send); $('savePdfBtn').classList.toggle('btn-line', send);
+      $('pdfReady').classList.remove('hidden'); syncBackGuard();
     }
+    function savePdf() {
+      const a = document.createElement('a'); a.href = lastPdfBlobUrl; a.download = pdfFile.name;
+      document.body.appendChild(a); a.click(); a.remove();
+    }
+    function closePdfReady() { $('pdfReady').classList.add('hidden'); syncBackGuard(); }
+    $('closePdfReady').addEventListener('click', closePdfReady);
+    $('pdfReady').addEventListener('click', e => { if (e.target === $('pdfReady')) closePdfReady(); });
+    $('savePdfBtn').addEventListener('click', savePdf);
+    $('sendPdfBtn').addEventListener('click', async () => {
+      try { await navigator.share({ files: [pdfFile] }); }
+      catch (err) { if (!err || err.name !== 'AbortError') { savePdf(); showPdfToast('મોકલવાનું મેનુ ખૂલ્યું નહીં, એટલે PDF ફોનમાં સાચવી છે.', null, false, 6000); } }
+    });
 
     async function generateDirectPdf() {
       if (pdfBusy) return;
@@ -2575,9 +2495,7 @@
         if (lastPdfBlobUrl) { try { URL.revokeObjectURL(lastPdfBlobUrl); } catch (_) {} }
         lastPdfBlobUrl = URL.createObjectURL(pdfBlob);
         await recordPaper(fileName, totalPages);
-        await deliverFile(pdfBlob, fileName);
-
-        showPdfToast(`PDF તૈયાર છે, ${totalPages} પેજ`, lastPdfBlobUrl, true, 12000);
+        showPdfReady(pdfBlob, fileName, totalPages);
       } catch (err) {
         console.error('Direct PDF error:', err);
         showPdfToast('PDF બનાવવામાં ભૂલ આવી. કૃપા કરીને ફરી પ્રયાસ કરો.', null, true, 6000);
