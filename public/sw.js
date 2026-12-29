@@ -1,4 +1,4 @@
-const SHELL_CACHE = 'acharyadesk-paper-shell-v7.1';
+const SHELL_CACHE = 'acharyadesk-paper-shell-v8.0';
 // Scanner files (13 MB) are kept only after the teacher first uses the PDF scanner, and survive app updates
 const OCR_CACHE = 'acharyadesk-paper-ocr-v1';
 const SHELL_FILES = [
@@ -10,6 +10,19 @@ const SHELL_FILES = [
   './icons/icon-512.png',
   './icons/icon-512-maskable.png',
   './vendor/fonts.css',
+  './vendor/ui-fonts.css',
+  './vendor/fonts/anek-gu-400.woff2',
+  './vendor/fonts/anek-gu-600.woff2',
+  './vendor/fonts/anek-gu-700.woff2',
+  './vendor/fonts/anek-la-400.woff2',
+  './vendor/fonts/anek-la-600.woff2',
+  './vendor/fonts/anek-la-700.woff2',
+  './vendor/fonts/noto-la-400.woff2',
+  './vendor/fonts/noto-la-600.woff2',
+  './vendor/fonts/noto-la-700.woff2',
+  './vendor/fonts/noto-gr-400.woff2',
+  './vendor/fonts/noto-gr-600.woff2',
+  './vendor/fonts/noto-gr-700.woff2',
   './vendor/fonts/noto-gu-400.woff2',
   './vendor/fonts/noto-gu-600.woff2',
   './vendor/fonts/noto-gu-700.woff2',

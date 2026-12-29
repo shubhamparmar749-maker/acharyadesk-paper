@@ -24,3 +24,7 @@ Bundled OCR Files (public/vendor/ocr/, loaded only when the PDF scanner is used)
 6. pdf.js v3.11.174 (pdf.min.js, pdf.worker.min.js) — Apache License 2.0 — Copyright Mozilla Foundation
 7. tesseract.js v5.1.1 and tesseract.js-core v5.1.1 — Apache License 2.0 — Copyright tesseract.js contributors
 8. Tesseract language data (guj, eng traineddata) — Apache License 2.0 — Copyright Google LLC / Tesseract OCR
+
+Bundled Fonts added in v8 (public/vendor/fonts/):
+9. Anek Gujarati (anek-*.woff2) — SIL Open Font License 1.1 — Copyright The Anek Project Authors
+10. Noto Sans Latin and Greek (noto-la-*.woff2, noto-gr-*.woff2) — SIL Open Font License 1.1 — Copyright The Noto Project Authors
