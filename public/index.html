@@ -87,7 +87,7 @@
     .mini .m-meta { display: flex; justify-content: space-between; gap: 10px; border: solid #111; border-width: 1px 0; margin: 4px 0 6px; padding: 2px 0; font-weight: 600; white-space: nowrap; }
     .mini .m-meta span:first-child { overflow: hidden; text-overflow: ellipsis; }
     .mini .m-sec { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; white-space: nowrap; }
-    .form { flex: 1; background: var(--bg); border-radius: 24px 24px 0 0; padding: 18px 0 calc(170px + env(safe-area-inset-bottom, 0px)); position: relative; }
+    .form { flex: 1; background: var(--bg); border-radius: 24px 24px 0 0; padding: 18px 0 calc(110px + env(safe-area-inset-bottom, 0px)); position: relative; }
     .form-in { max-width: 640px; margin: 0 auto; }
     .fld { padding: 0 18px; } .fld + .fld { margin-top: 18px; }
     .fld-l { font-size: 15px; font-weight: 600; line-height: 1.5; margin-bottom: 7px; color: var(--muted); }
@@ -107,8 +107,13 @@
     .go-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--bg); padding: 10px 18px calc(12px + env(safe-area-inset-bottom, 0px)); }
     .go-in { max-width: 604px; margin: 0 auto; }
     .go-bar .btn-main { min-height: 58px; font-size: 19px; }
-    .go-bar .btn-line { min-height: 58px; font-size: 19px; font-weight: 700; margin-top: 8px; border: 2px solid var(--pick); }
-    .go-bar .btn-line svg { color: var(--link); }
+    .go-bar .btn-main svg { width: 26px; height: 26px; }
+    #resumeBtn { padding: 0; margin-top: -8px; }
+    .auto { margin: 18px 18px 0; padding: 12px 14px 14px; border: 1.5px solid var(--line-2); border-radius: 16px; }
+    .auto-h { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; } .auto-h .hint { font-size: 13.5px; line-height: 1.45; }
+    .auto-go { min-height: 46px; padding: 0 14px; font-size: 15.5px; background: var(--pick); color: var(--on-pick); flex-shrink: 0; } .auto-go:disabled { opacity: .55; }
+    .auto .marks .opt[aria-pressed="true"] { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .mini .m-l { height: 1px; background: #C9CFCB; margin-top: 17px; } .mini .m-l:nth-child(3n) { width: 72%; }
     .notice { margin: 0 18px 16px; padding: 10px 14px; border-radius: 12px; background: var(--ok-soft); font-size: 15px; }
     .disc { margin: 12px 18px 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
 
@@ -246,7 +251,7 @@
     @media (max-width: 599px) {
       .mini-wrap { height: 98px; } .form { padding-top: 14px; } .fld + .fld { margin-top: 12px; } .fld-l { margin-bottom: 4px; }
       .wrap { gap: 7px; } .wrap .opt { min-height: 44px; padding: 0 11px; font-size: 15.5px; gap: 5px; } .wrap .opt svg { width: 13px; height: 13px; }
-      .row-btn { min-height: 48px; padding-top: 4px; padding-bottom: 4px; } .marks .opt { min-height: 48px; } .go-bar .btn { min-height: 54px; } .go-bar { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
+      .row-btn { min-height: 48px; padding-top: 4px; padding-bottom: 4px; } .marks .opt { min-height: 48px; } .go-bar .btn { min-height: 58px; } .auto { margin-top: 12px; padding: 9px 10px 10px; } .auto-h { margin-bottom: 7px; } .auto .marks { gap: 5px; } .go-bar { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
     }
     @media (max-height: 700px) and (max-width: 899px) { .mini-wrap { height: 0; padding: 0; } }
     @media (min-width: 900px) { #stdRow { flex-wrap: wrap; } }
@@ -475,13 +480,15 @@
       <section class="fld"><h2 class="fld-l">ધોરણ</h2><div id="stdRow" class="scroller" role="group" aria-label="ધોરણ"></div></section>
       <section class="fld"><h2 class="fld-l">વિષય</h2><div id="subRow" class="wrap" role="group" aria-label="વિષય"></div></section>
       <section class="fld"><h2 class="fld-l">પ્રકરણ</h2><button id="chBtn" type="button" class="row-btn"><span id="chText"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></section>
-      <section class="fld"><h2 class="fld-l">કુલ ગુણ</h2><div id="marksRow" class="marks" role="group" aria-label="કુલ ગુણ"><button type="button" class="opt num" data-marks="20">20</button><button type="button" class="opt num" data-marks="25">25</button><button type="button" class="opt num" data-marks="50">50</button><button type="button" class="opt num" data-marks="80">80</button><button type="button" class="opt num" data-marks="100">100</button><button type="button" class="opt txt" data-marks="custom">મારી રીતે</button></div></section>
       <div class="fld"><button id="resumeBtn" type="button" class="link-btn num hidden"></button></div>
+      <section class="auto" aria-labelledby="autoTitle">
+        <div class="auto-h"><div><h2 id="autoTitle" class="t2">ઓટો પેપર</h2><p class="hint">ગુણ પસંદ કરો, પ્રશ્નો એપ ગોઠવશે</p></div><button id="makeBtn" type="button" class="btn auto-go num"></button></div>
+        <div id="marksRow" class="marks" role="group" aria-label="કુલ ગુણ"><button type="button" class="opt num" data-marks="20">20</button><button type="button" class="opt num" data-marks="25">25</button><button type="button" class="opt num" data-marks="50">50</button><button type="button" class="opt num" data-marks="80">80</button><button type="button" class="opt num" data-marks="100">100</button><button type="button" class="opt txt" data-marks="custom">બીજા</button></div>
+      </section>
       <p class="disc">અસ્વીકરણ: આ સ્વતંત્ર શૈક્ષણિક સાધન છે — GSEB / NCERT / NTA ની સત્તાવાર એપ નથી.</p>
     </div></main>
     <div class="go-bar"><div class="go-in">
-      <button id="makeBtn" type="button" class="btn btn-main wide num"></button>
-      <button id="manualBtn" type="button" class="btn btn-line wide"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 2 2 4-4M3 17l2 2 4-4M13 7h8M13 17h8"/></svg>જાતે પેપર બનાવો</button>
+      <button id="manualBtn" type="button" class="btn btn-main wide"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 2 2 4-4M3 17l2 2 4-4M13 7h8M13 17h8"/></svg><span id="manualText" class="num">જાતે પેપર બનાવો</span></button>
     </div></div>
   </div>
 
@@ -640,6 +647,14 @@
     <div class="sheet-h"><h2 id="histModalTitle" class="t1">જૂના પેપર (<span id="histCountLbl">0</span>)</h2><button id="closeHistModalBtn" type="button" class="icon-btn" aria-label="બંધ કરો"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     <div class="modal-body"><div id="histList"></div><p id="histEmpty" class="empty hidden">તમે PDF બનાવશો એટલે એ પેપર અહીં સચવાશે.</p></div>
     <div class="modal-foot"><button id="clearHistBtn" type="button" class="btn btn-line" style="color:var(--danger);">બધું સાફ કરો</button><button id="doneHistBtn" type="button" class="btn btn-line">બંધ કરો</button></div>
+  </div></div>
+
+  <div id="askNew" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="askTitle"><div class="modal-card">
+    <div class="sheet-h"><h2 id="askTitle" class="t1">નવું પેપર કે આ જ આગળ?</h2><button id="closeAsk" type="button" class="icon-btn" aria-label="બંધ કરો"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="modal-body"><p id="askInfo" class="hint num"></p>
+      <button id="askFresh" type="button" class="btn btn-main wide" style="margin-top:14px">નવું પેપર શરૂ કરો</button>
+      <button id="askContinue" type="button" class="btn btn-line wide" style="margin-top:10px">આ જ પેપર આગળ વધારો</button>
+    </div>
   </div></div>
 
   <div id="pdfReady" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="pdfReadyTitle"><div class="modal-card">
@@ -1006,14 +1021,14 @@
 
     // Phone back button: close the top layer instead of leaving the app
     let __guard = false, __ignorePop = false;
-    const atRoot = () => !previewVisible() && !has('show-picker') && !has('sheet-open') && ['historyModal', 'pdfImportModal', 'pdfReady'].every(id => $(id).classList.contains('hidden'));
+    const atRoot = () => !previewVisible() && !has('show-picker') && !has('sheet-open') && ['historyModal', 'pdfImportModal', 'pdfReady', 'askNew'].every(id => $(id).classList.contains('hidden'));
     function syncBackGuard() {
       const root = atRoot();
       if (!root && !__guard) { history.pushState({ adp: 1 }, ''); __guard = true; }
       else if (root && __guard) { __guard = false; __ignorePop = true; history.back(); }
     }
     function closeTopLayer() {
-      for (const id of ['pdfReady', 'historyModal', 'pdfImportModal']) if (!$(id).classList.contains('hidden')) { $(id).classList.add('hidden'); return true; }
+      for (const id of ['askNew', 'pdfReady', 'historyModal', 'pdfImportModal']) if (!$(id).classList.contains('hidden')) { $(id).classList.add('hidden'); return true; }
       if (has('sheet-open')) { closeSheet(); return true; }
       if (has('show-picker')) { closePicker(); return true; }
       if (previewVisible() && st.selQ) { selectQ(null); return true; }
@@ -1097,15 +1112,14 @@
       const plan = currentPlan(), tot = planTotal(plan);
       press('[data-marks]', 'marks', st.autoPreset);
 
-      // live miniature of the paper that will be made
-      const sec = [], obj = [['mcq', 'MCQ'], ['fib', 'ખાલી જગ્યા'], ['tf', 'ખરા-ખોટા']].filter(([k]) => plan[k]);
-      if (obj.length) { const c = plan.mcq + plan.fib + plan.tf; sec.push([obj.map(([k, l]) => l).join(', '), `${c}×1=${c}`]); }
-      [['m2', 2], ['m3', 3], ['m4', 4]].forEach(([k, m]) => { if (plan[k]) sec.push([`${m} ગુણના પ્રશ્ન`, `${plan[k]}×${m}=${plan[k] * m}`]); });
-      $('mini').innerHTML = `<div class="m-school">${esc(st.school)}</div><div class="m-sub">${esc((lp && lp.stdLabel) || packMeta(st.pickPack)?.stdLabel || '')} ${esc(cur ? cur.name : '')}</div><div class="m-meta"><span>${esc($('chText').textContent)}</span><span class="num">કુલ ગુણ : ${tot}</span></div>` + sec.map(([l, b], i) => `<div class="m-sec"><span>Section ${'ABCD'[i]} : ${l}</span><span class="num">[${b}]</span></div>`).join('');
+      // miniature sheet with the chosen heading
+      $('mini').innerHTML = `<div class="m-school">${esc(st.school)}</div><div class="m-sub">${esc((lp && lp.stdLabel) || packMeta(st.pickPack)?.stdLabel || '')} ${esc(cur ? cur.name : '')}</div><div class="m-meta"><span>${esc($('chText').textContent)}</span><span class="num">તારીખ : ${esc(st.date)}</span></div>` + '<div class="m-l"></div>'.repeat(14);
 
       const busy = !!st.downloadingId, go = $('makeBtn');
       go.disabled = busy || !cur || !tot;
-      go.textContent = busy ? `પ્રશ્નો ડાઉનલોડ થાય છે, ${st.downloadPct}%` : `${tot} ગુણનું પેપર બનાવો`;
+      go.textContent = `${tot} ગુણનું બનાવો`;
+      $('manualBtn').disabled = busy || !cur;
+      $('manualText').textContent = busy ? `પ્રશ્નો ડાઉનલોડ થાય છે, ${st.downloadPct}%` : 'જાતે પેપર બનાવો';
       const info = openPaperInfo();
       $('resumeBtn').classList.toggle('hidden', !info);
       if (info) $('resumeBtn').textContent = `છેલ્લું પેપર ખોલો (${info.marks} ગુણ)`;
@@ -1395,7 +1409,22 @@
     on('chBtn', 'click', async () => { if (await ensurePick()) openSheet('ch'); });
     delegate('chList', '[data-ch]', b => { const n = Number(b.dataset.ch); if (!n) st.autoChs.clear(); else st.autoChs.has(n) ? st.autoChs.delete(n) : st.autoChs.add(n); renderChapters(); renderHome(); });
     on('makeBtn', 'click', makePaper);
-    on('manualBtn', 'click', () => openPicker(true));
+    on('manualBtn', 'click', async () => {
+      if (!(await ensurePick())) return;
+      const info = openPaperInfo();
+      if (!info) { openPicker(true); return; }
+      $('askInfo').textContent = `${info.name} નું ${info.marks} ગુણનું પેપર પહેલેથી છે (${info.n} પ્રશ્ન).`;
+      $('askNew').classList.remove('hidden'); syncBackGuard();
+    });
+    const closeAsk = () => { $('askNew').classList.add('hidden'); syncBackGuard(); };
+    on('closeAsk', 'click', closeAsk); on('askNew', 'click', e => { if (e.target === $('askNew')) closeAsk(); });
+    on('askContinue', 'click', () => { $('askNew').classList.add('hidden'); openPicker(true); });
+    on('askFresh', 'click', () => {
+      pushUndo();
+      subjectQuestions().forEach(q => { q.assignedSec = null; q.customMarks = null; q.addedOrder = 0; });
+      SECTIONS.forEach(x => { x.manualTitle = false; }); st.autoSec = true;
+      $('askNew').classList.add('hidden'); commitSelection(); openPicker(true);
+    });
     on('resumeBtn', 'click', openPreview);
     on('setBtn', 'click', () => openSheet('set'));
     on('openHistBtn', 'click', () => openHistoryModal());
