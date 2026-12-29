@@ -8,3 +8,4 @@ Done so far: Std 11 and 12 Physics (826 new questions each, 29-12-2026).
 - Std 10 Science (rationalised, 13 chapters): new pack std10_science, 1203 new questions + 41 moved from std9_10, every key solved blind by a second agent (29-12-2026). Compact source format: build.py + WRITER_SCIENCE10.md.
 - Std 12 Physics ch 1 second top-up: +86 questions for topics found in the teacher's own Drive material that the pack lacked, own wording and numbers (pack 2.2.0).
 - Figures: figures.py draws q.fig (question, setup only) and q.figA (answer, forces/fields) as SVG for Std 12 Physics ch 1. Run it after merge.py (pack 2.3.0).
+- MCQ bank: every MCQ needs exam (board/gujcet/jee/neet) and level (easy/medium/hard). tag_mcq.py fills the missing ones; CI refuses untagged MCQs.

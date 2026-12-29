@@ -207,6 +207,16 @@
     .mb-3 { background: var(--m3-pill); color: var(--m3-ink); } .mb-3[aria-pressed="true"] { background: var(--m3-solid); color: #fff; box-shadow: 0 0 0 2px #fff; }
     .mb-4 { background: var(--m4-pill); color: var(--m4-ink); } .mb-4[aria-pressed="true"] { background: var(--m4-solid); color: #fff; box-shadow: 0 0 0 2px #fff; }
     .mb-5 { background: var(--m5-pill); color: var(--m5-ink); } .mb-5[aria-pressed="true"] { background: var(--m5-solid); color: #fff; box-shadow: 0 0 0 2px #fff; }
+    /* MCQ bank: exam tabs, level chips, tags */
+    .bank-only { display: none; } body.bank .bank-only { display: block; } body.bank #bottomDock, body.bank #dockMarksWrap { display: none; }
+    .lv-row { display: grid; grid-template-columns: .7fr 1fr 1.3fr 1fr; gap: 6px; padding: 8px 0 2px; }
+    .lv-row button { min-height: 44px; border-radius: 10px; background: var(--board-2); color: var(--on-board); font-size: 14px; font-weight: 600; text-align: center; white-space: nowrap; }
+    .lv-row button b { font-weight: 700; opacity: .8; margin-left: 3px; } .lv-row button[aria-pressed="true"] { background: var(--on-board); color: #0E3B2F; box-shadow: none; } body.dark-mode .lv-row button[aria-pressed="true"] { background: #CDE9DC; }
+    .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 6px; } .dot.easy { background: #1FA971; } .dot.medium { background: #E09A1A; } .dot.hard { background: #DC4438; }
+    .tag-btn { min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; font-size: 13.5px; font-weight: 600; color: var(--muted); white-space: nowrap; } .tag-btn > span { padding: 3px 10px; border: 1px solid var(--line-2); border-radius: 999px; }
+    .bank-card { width: calc(100% - 36px); margin: 18px 18px 0; min-height: 66px; padding: 10px 14px 10px 16px; display: flex; align-items: center; gap: 12px; text-align: left; border-radius: 16px; background: var(--surface); border: 1.5px solid var(--line-2); } .bank-card .x { flex: 1; min-width: 0; } .bank-card:active { background: var(--subtle); }
+    .q-foot { white-space: nowrap; } .q-foot .link-btn { padding-right: 2px; } body.sheet-open .toast { bottom: auto; top: calc(16px + env(safe-area-inset-top, 0px)); }
+    .mq-prev { margin-top: 8px; padding: 10px 14px; border-radius: 12px; background: var(--subtle); font-size: 16px; line-height: 1.6; overflow-wrap: anywhere; }
     .pick-list { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
     .pick-in { max-width: 720px; margin: 0 auto; padding: 8px 12px 24px; }
     .search { padding: 8px 12px 0; position: relative; } .search .field { padding-right: 50px; color: var(--ink); } .search .icon-btn { position: absolute; right: 15px; top: 11px; color: var(--muted); }
@@ -492,6 +502,7 @@
       <section class="fld"><h2 class="fld-l">વિષય</h2><div id="subRow" class="wrap" role="group" aria-label="વિષય"></div></section>
       <section class="fld"><h2 class="fld-l">પ્રકરણ</h2><button id="chBtn" type="button" class="row-btn"><span id="chText"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></section>
       <div class="fld"><button id="resumeBtn" type="button" class="link-btn num hidden"></button></div>
+      <button id="bankBtn" type="button" class="bank-card"><span class="x"><span class="t2">MCQ બેંક</span><span class="hint" style="display:block">Board, GUJCET, JEE, NEET. Easy, Medium, Hard</span></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
       <section class="auto" aria-labelledby="autoTitle">
         <div class="auto-h"><div><h2 id="autoTitle" class="t2">ઓટો પેપર</h2><p class="hint">ગુણ પસંદ કરો, પ્રશ્નો એપ ગોઠવશે</p></div><button id="makeBtn" type="button" class="btn auto-go num"></button></div>
         <div id="marksRow" class="marks" role="group" aria-label="કુલ ગુણ"><button type="button" class="opt num" data-marks="20">20</button><button type="button" class="opt num" data-marks="25">25</button><button type="button" class="opt num" data-marks="50">50</button><button type="button" class="opt num" data-marks="80">80</button><button type="button" class="opt num" data-marks="100">100</button><button type="button" class="opt txt" data-marks="custom">બીજા</button></div>
@@ -582,15 +593,16 @@
 
   <section id="picker" class="full" aria-label="પ્રશ્નો પસંદ કરો">
     <div class="pick-head">
-      <div class="s-row"><button id="closePickerBtn" type="button" class="icon-btn" aria-label="પાછા"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="t"><b>પ્રશ્નો પસંદ કરો</b><span id="pickSub"></span></div><button id="qSearchToggle" type="button" class="icon-btn" aria-label="પ્રશ્ન શોધો" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div>
+      <div class="s-row"><button id="closePickerBtn" type="button" class="icon-btn" aria-label="પાછા"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button><div class="t"><b id="pickTitle">પ્રશ્નો પસંદ કરો</b><span id="pickSub"></span></div><button id="qSearchToggle" type="button" class="icon-btn" aria-label="પ્રશ્ન શોધો" aria-expanded="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></button></div>
       <div class="sticky-subnav">
         <select id="pickCh" class="ch-select" aria-label="પ્રકરણ"></select>
         <nav id="bottomDock" class="type-tabs" aria-label="પ્રશ્નનો પ્રકાર"><button type="button" data-qfilter="mcq"><b class="num"></b>MCQ</button><button type="button" data-qfilter="fib"><b class="num"></b>ખા.જ.</button><button type="button" data-qfilter="tf"><b class="num"></b>ખરા-ખોટા</button><button type="button" data-qfilter="theory"><b class="num"></b>થીયરી</button><button type="button" data-qfilter="sum"><b class="num"></b>દાખલા</button></nav>
+        <div class="bank-only"><nav class="type-tabs" aria-label="પરીક્ષા"><button type="button" data-exam="all"><b class="num"></b>બધા</button><button type="button" data-exam="board"><b class="num"></b>Board</button><button type="button" data-exam="gujcet"><b class="num"></b>GUJCET</button><button type="button" data-exam="jee"><b class="num"></b>JEE</button><button type="button" data-exam="neet"><b class="num"></b>NEET</button></nav><div class="lv-row" role="group" aria-label="લેવલ"><button type="button" data-level="all">બધા<b class="num"></b></button><button type="button" data-level="easy"><i class="dot easy"></i>Easy<b class="num"></b></button><button type="button" data-level="medium"><i class="dot medium"></i>Medium<b class="num"></b></button><button type="button" data-level="hard"><i class="dot hard"></i>Hard<b class="num"></b></button></div></div>
         <div id="dockMarksWrap" class="brush"><div><div class="brush-row" role="group" aria-label="કેટલા ગુણમાં ઉમેરવો?"><button type="button" data-brush="1" class="mb-1"><b>1</b> ગુણ</button><button type="button" data-brush="2" class="mb-2"><b>2</b> ગુણ</button><button type="button" data-brush="3" class="mb-3"><b>3</b> ગુણ</button><button type="button" data-brush="4" class="mb-4"><b>4</b> ગુણ</button><button type="button" data-brush="5" class="mb-5"><b>5</b> ગુણ</button></div><p id="brushHint" class="brush-hint" aria-live="polite"></p></div></div>
       </div>
       <div id="qSearchWrap" class="search hidden"><input id="qSearchInput" type="text" inputmode="search" enterkeyhint="search" placeholder="શબ્દ લખો, જેમ કે કુલંબ" class="field" autocomplete="off" aria-label="પ્રશ્ન શોધો" /><button type="button" id="qSearchClear" class="icon-btn" aria-label="શોધ બંધ કરો"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     </div>
-    <div id="pickList" class="pick-list"><div class="pick-in"><div class="between"><p id="pickerMeta" class="hint num"></p><button id="clearSecBtn" type="button" class="link-btn"></button></div><div id="questionPickerBody"></div></div></div>
+    <div id="pickList" class="pick-list"><div class="pick-in"><div class="bank-only"><button id="addMcqBtn" type="button" class="btn btn-line wide" style="margin:4px 0 2px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>નવો MCQ ઉમેરો</button></div><div class="between"><p id="pickerMeta" class="hint num"></p><button id="clearSecBtn" type="button" class="link-btn"></button></div><div id="questionPickerBody"></div><button id="bankMore" type="button" class="btn btn-line wide hidden" style="margin-top:12px"></button></div></div>
     <div class="pick-foot"><div role="status"><b id="pickedSummary" class="num"></b><span id="topScoreboard" class="num"></span></div><button id="pickDone" type="button" class="btn btn-main">પેપર જુઓ</button></div>
   </section>
 
@@ -628,6 +640,21 @@
         <p class="t2" style="margin:18px 0 0">અલગ અલગ ક્રમવાળા પેપર</p><p class="hint" style="margin-bottom:6px">પ્રશ્ન અને વિકલ્પનો ક્રમ બદલાય, એટલે બાજુવાળામાંથી નકલ ન થાય.</p><div class="seg num"><button type="button" data-sets="1">1</button><button type="button" data-sets="2">2</button><button type="button" data-sets="3">3</button><button type="button" data-sets="4">4</button></div>
         <div id="omrRow" class="line-t"><label class="switch"><span>OMR શીટ<small>MCQ ના જવાબ માટે ગોળા ભરવાનું પાનું</small></span><input id="inOmr" type="checkbox" role="switch" /></label></div>
       </div>
+      <div id="sh-mcq" class="hidden">
+        <p class="t2" style="margin:4px 0 6px">કઈ પરીક્ષાનો?</p><div class="seg"><button type="button" data-mq-exam="board">Board</button><button type="button" data-mq-exam="gujcet">GUJCET</button><button type="button" data-mq-exam="jee">JEE</button><button type="button" data-mq-exam="neet">NEET</button></div>
+        <p class="t2" style="margin:14px 0 6px">લેવલ</p><div class="seg"><button type="button" data-mq-level="easy"><i class="dot easy"></i>Easy</button><button type="button" data-mq-level="medium"><i class="dot medium"></i>Medium</button><button type="button" data-mq-level="hard"><i class="dot hard"></i>Hard</button></div>
+        <p id="mqWhere" class="hint num" style="margin-top:8px" aria-live="polite"></p>
+        <div id="mqForm">
+          <label class="lbl"><span>પ્રકરણ</span><select id="mqCh" class="field"></select></label>
+          <label class="lbl"><span>પ્રશ્ન</span><textarea id="mqQ" rows="3" class="field"></textarea></label>
+          <p class="hint" style="margin-top:4px">ઘાત માટે x^2, નીચે લખવા q_1, વર્ગમૂળ માટે √(2) અને અપૂર્ણાંક માટે 1/2 લખો.</p>
+          <div id="mqPrev" class="mq-prev hidden"></div>
+          <p class="t2" style="margin-top:14px">વિકલ્પ (સાચા જવાબ સામે ટીક કરો)</p>
+          <div class="ocr-q-item" style="border:0;padding:5px 0"><input type="radio" class="check" name="mqRight" value="0" aria-label="A સાચો જવાબ"><input class="field" data-mq-opt="0" placeholder="A" autocomplete="off" aria-label="વિકલ્પ A"></div><div class="ocr-q-item" style="border:0;padding:5px 0"><input type="radio" class="check" name="mqRight" value="1" aria-label="B સાચો જવાબ"><input class="field" data-mq-opt="1" placeholder="B" autocomplete="off" aria-label="વિકલ્પ B"></div><div class="ocr-q-item" style="border:0;padding:5px 0"><input type="radio" class="check" name="mqRight" value="2" aria-label="C સાચો જવાબ"><input class="field" data-mq-opt="2" placeholder="C" autocomplete="off" aria-label="વિકલ્પ C"></div><div class="ocr-q-item" style="border:0;padding:5px 0"><input type="radio" class="check" name="mqRight" value="3" aria-label="D સાચો જવાબ"><input class="field" data-mq-opt="3" placeholder="D" autocomplete="off" aria-label="વિકલ્પ D"></div>
+          <label class="lbl"><span>સમજૂતી (જરૂર હોય તો)</span><textarea id="mqExp" rows="2" class="field"></textarea></label>
+        </div>
+        <button id="mqDel" type="button" class="link-btn hidden" style="color:var(--danger);margin-top:8px">આ MCQ કાઢી નાખો</button>
+      </div>
       <div id="sh-edit" class="hidden">
         <p id="edMath" class="hint" style="margin-bottom:6px">[[ ]] વચ્ચેનું લખાણ ગણિતનું સૂત્ર છે. એના કૌંસ એમ જ રાખજો.</p>
         <label class="lbl" style="margin-top:0"><span>પ્રશ્ન</span><textarea id="edQ" rows="3" class="field"></textarea></label>
@@ -638,7 +665,7 @@
         <button id="edReset" type="button" class="link-btn hidden">મૂળ પ્રશ્ન પાછો લાવો</button>
       </div>
     </div>
-    <div id="sheetFoot" class="sheet-f hidden"><button id="saveEditBtn" type="button" class="btn btn-main wide">સાચવો</button><button id="sheetPdfBtn" type="button" class="btn btn-main wide">PDF બનાવો</button></div>
+    <div id="sheetFoot" class="sheet-f hidden"><button id="saveEditBtn" type="button" class="btn btn-main wide">સાચવો</button><button id="saveMcqBtn" type="button" class="btn btn-main wide">સાચવો</button><button id="sheetPdfBtn" type="button" class="btn btn-main wide">PDF બનાવો</button></div>
   </section>
 
   <div id="pdfImportModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="ocrModalTitle"><div class="modal-card">
@@ -646,6 +673,7 @@
     <div class="modal-body">
       <label class="lbl" style="margin-top:0"><span>ધોરણ</span><select id="ocrPackSelect" class="field"></select></label>
       <div class="two"><label class="lbl"><span>વિષય</span><select id="ocrSubjSelect" class="field"></select></label><label class="lbl"><span>પ્રકરણ</span><select id="ocrChSelect" class="field"></select></label></div>
+      <div class="two"><label class="lbl"><span>MCQ કઈ પરીક્ષાના?</span><select id="ocrExam" class="field"><option value="board">Board</option><option value="gujcet">GUJCET</option><option value="jee">JEE</option><option value="neet">NEET</option></select></label><label class="lbl"><span>MCQ નું લેવલ</span><select id="ocrLevel" class="field"><option value="easy">Easy</option><option value="medium">Medium</option><option value="hard">Hard</option></select></label></div>
       <label for="ocrPdfInput" class="ocr-dropzone"><span class="t2">PDF ફાઈલ પસંદ કરો</span><span class="hint">લખાણવાળી કે સ્કેન કરેલી, બંને ચાલશે</span><input id="ocrPdfInput" type="file" accept=".pdf,application/pdf" class="hidden" /></label>
       <label class="switch"><span>ફોટા જેવી સ્કેન PDF છે</span><input id="ocrForceImage" type="checkbox" role="switch" /></label>
       <div id="ocrProgressWrap" class="hidden" role="status" aria-live="polite"><div class="bar"><i id="ocrProgressBar" style="width:0%;"></i></div><p id="ocrStatusText" class="hint" style="margin-top:6px;"></p></div>
@@ -819,6 +847,7 @@
       autoSec: true,                               // sections follow the marks: 1, 2, 3, 4-5
       ans: 'full', sets: 1, omr: false, setIdx: 0, pvSet: 0,
       logo: '', logoRatio: 1,
+      bank: { exam: 'all', level: 'all', ch: 0, n: 60 }, mq: null,   // MCQ bank filters; the MCQ in the add/tag sheet
       openQ: new Set(), searchOpen: false, seen: new Set(), selQ: null, sheet: null,
       orderCounter: 1
     };
@@ -1056,13 +1085,13 @@
       __guard = false; closeTopLayer(); syncBackGuard();
     });
 
-    const SHEETS = { ch: 'કયા પ્રકરણ?', plan: 'પ્રશ્નોની ગોઠવણ', set: 'સેટિંગ', head: 'પેપરનું હેડિંગ', ins: 'Section ની સૂચના', look: 'પેપરનો દેખાવ', print: 'શું શું છાપવું છે?', edit: 'પ્રશ્ન સુધારો' };
+    const SHEETS = { ch: 'કયા પ્રકરણ?', plan: 'પ્રશ્નોની ગોઠવણ', set: 'સેટિંગ', head: 'પેપરનું હેડિંગ', ins: 'Section ની સૂચના', look: 'પેપરનો દેખાવ', print: 'શું શું છાપવું છે?', edit: 'પ્રશ્ન સુધારો', mcq: 'નવો MCQ' };
     function openSheet(name) {
       st.sheet = name;
       Object.keys(SHEETS).forEach(k => $('sh-' + k).classList.toggle('hidden', k !== name));
       $('sheetTitle').textContent = SHEETS[name];
-      $('sheetDone').textContent = name === 'edit' ? 'રદ કરો' : 'થઈ ગયું';
-      $('sheetFoot').classList.toggle('hidden', name !== 'edit' && name !== 'print');
+      $('sheetDone').textContent = name === 'edit' || name === 'mcq' ? 'રદ કરો' : 'થઈ ગયું';
+      $('sheetFoot').classList.toggle('hidden', name !== 'edit' && name !== 'print' && name !== 'mcq'); $('saveMcqBtn').classList.toggle('hidden', name !== 'mcq');
       $('saveEditBtn').classList.toggle('hidden', name !== 'edit'); $('sheetPdfBtn').classList.toggle('hidden', name !== 'print');
       $('sheetBody').scrollTop = 0;
       if (name === 'ch') renderChapters(); if (name === 'plan') renderPlan(); if (name === 'set') renderSettings(); if (name === 'ins') renderSecEditors(); if (name === 'print') renderPrintOpts();
@@ -1374,24 +1403,85 @@
     }
 
     // ==================== PICKER ====================
-    async function openPicker(fromHome) {
+    const EXAMS = { board: 'Board', gujcet: 'GUJCET', jee: 'JEE', neet: 'NEET' }, LEVELS = { easy: 'Easy', medium: 'Medium', hard: 'Hard' };
+    const examOf = q => EXAMS[q.exam] ? q.exam : (EXAMS[q.subject] ? q.subject : 'board'), levelOf = q => LEVELS[q.level] ? q.level : 'medium';
+    const bankOn = () => has('bank');
+    const bankQs = () => subjectQuestions().filter(q => q.cat === 'mcq' && (!st.bank.ch || q.ch === st.bank.ch));
+    async function openBank() {
+      if (!(await ensurePick()) || !activeSubject()) return;
+      const only = isMcqOnly(st.activePackId) && EXAMS[st.activeSubjectId];
+      st.bank = { exam: only ? st.activeSubjectId : 'all', level: 'all', ch: st.autoChs.size === 1 ? [...st.autoChs][0] : 0, n: 60 };
+      cls('bank', true); st.qFilter = 'mcq'; await openPicker(false, true);
+    }
+    // ---- add an MCQ, or change the exam/level of one ----
+    function openMcq(q) {
+      const own = !q || q.source === 'pdf-ocr', b = st.bank, sub = activeSubject();
+      st.mq = { id: q ? q.id : null, exam: q ? examOf(q) : (EXAMS[b.exam] ? b.exam : 'board'), level: q ? levelOf(q) : (LEVELS[b.level] ? b.level : 'easy') };
+      SHEETS.mcq = !q ? 'નવો MCQ' : own ? 'MCQ સુધારો' : 'પરીક્ષા અને લેવલ';
+      $('mqForm').classList.toggle('hidden', !own); $('mqDel').classList.toggle('hidden', !(q && own));
+      const ch = q ? q.ch : (bankOn() ? b.ch : st.chNum) || sub.chapters[0].num;
+      $('mqCh').innerHTML = sub.chapters.map(c => `<option value="${c.num}" ${c.num === ch ? 'selected' : ''}>${c.num}. ${esc(c.name)}</option>`).join('');
+      $('mqQ').value = q ? q.q : ''; $('mqExp').value = q ? q.exp || '' : '';
+      document.querySelectorAll('[data-mq-opt]').forEach((e, i) => { e.value = q && q.opts && q.opts[i] ? q.opts[i].replace(/^\s*\([A-D]\)\s*/, '') : ''; });
+      document.querySelectorAll('[name=mqRight]').forEach((e, i) => { e.checked = !!(q && q.opts && q.opts[i] === q.ans); });
+      syncMcqSheet(); openSheet('mcq');
+    }
+    function syncMcqSheet() {
+      press('[data-mq-exam]', 'mqExam', st.mq.exam); press('[data-mq-level]', 'mqLevel', st.mq.level);
+      $('mqWhere').textContent = `${EXAMS[st.mq.exam]} ના ${LEVELS[st.mq.level]} વિભાગમાં ગોઠવાશે`;
+      const t = $('mqQ').value, h = fmtMath(t); $('mqPrev').innerHTML = h; $('mqPrev').classList.toggle('hidden', !t.trim() || h === esc(t));
+    }
+    async function saveMcq() {
+      const m = st.mq, pack = activePack(), sub = activeSubject(); let q = m.id && qById(m.id); if (m.id && !q) return;
+      const isNew = !q;
+      if (isNew || q.source === 'pdf-ocr') {
+        const text = $('mqQ').value.trim(), o = [...document.querySelectorAll('[data-mq-opt]')].map(e => e.value.trim()), right = document.querySelector('[name=mqRight]:checked');
+        const key = s => String(s).replace(/[^\p{L}\p{M}\p{N}]+/gu, '').toLowerCase();
+        if (!text) { toast('પ્રશ્ન લખો.'); $('mqQ').focus(); return; }
+        if (o.some(x => !x)) { toast('ચારેય વિકલ્પ લખો.'); return; }
+        if (new Set(o.map(x => x.replace(/\s+/g, ''))).size < 4) { toast('બે વિકલ્પ સરખા છે. બદલો.'); return; }
+        if (!right) { toast('સાચા જવાબ સામે ટીક કરો.'); return; }
+        const ch = Number($('mqCh').value);
+        if (subjectQuestions().some(x => x !== q && x.cat === 'mcq' && x.ch === ch && key(x.q) === key(text) && key((x.opts || []).join()) === key(o.map((y, i) => `(${'ABCD'[i]}) ${y}`).join()))) { toast('આ MCQ પહેલેથી છે.'); return; }
+        if (isNew) { q = { id: `own_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`, subject: sub.id, cat: 'mcq', defaultMarks: 1, assignedSec: null, customMarks: null, addedOrder: 0, source: 'pdf-ocr', own: 1 }; pack.questions.push(q); }
+        q.ch = ch; q.q = text; q.opts = o.map((x, i) => `(${'ABCD'[i]}) ${x}`); q.ans = q.opts[Number(right.value)]; q.exp = $('mqExp').value.trim();
+      }
+      q.exam = m.exam; q.level = m.level; q._tag = 1;
+      try { await idbPut(STORE_PACKS, pack); } catch (_) { toast('ફોનમાં જગ્યા ઓછી છે. MCQ સચવાયો નથી.'); return; }
+      closeSheet();
+      if (bankOn()) { if (isNew) { st.bank = { exam: m.exam, level: m.level, ch: st.bank.ch ? q.ch : 0, n: 60 }; st.searchOpen = false; st.qSearch = ''; $('qSearchInput').value = ''; } st.openQ = new Set(isNew ? [q.id] : []); }
+      commitSelection();
+      if (isNew) { const e = document.querySelector(`[data-qid="${CSS.escape(q.id)}"]`); if (e) e.scrollIntoView({ block: 'center' }); }
+      toast(`${EXAMS[m.exam]}, ${LEVELS[m.level]} માં ${isNew ? 'ઉમેરાયો' : 'ગોઠવાયો'}.`, 3000);
+    }
+    async function deleteMcq() {
+      const q = qById(st.mq.id), pack = activePack(); if (!q || q.source !== 'pdf-ocr' || !confirm('આ MCQ કાયમ માટે કાઢી નાખવો છે?')) return;
+      pack.questions = pack.questions.filter(x => x !== q); await idbPut(STORE_PACKS, pack).catch(() => {}); closeSheet(); commitSelection(); toast('MCQ કાઢી નાખ્યો.', 2500);
+    }
+
+    async function openPicker(fromHome, bank) {
+      if (!bank) cls('bank', false);
       if (fromHome && !(await ensurePick())) return;
       if (!activeSubject()) return;
       if (fromHome && st.autoChs.size && !st.autoChs.has(st.chNum)) st.chNum = Math.min(...st.autoChs);
       st.selQ = null; renderQCard(); st.searchOpen = false; st.qSearch = ''; $('qSearchInput').value = ''; st.openQ = new Set();
       fixCat(); cls('show-picker', true); renderPicker(); $('pickList').scrollTop = 0; syncBackGuard();
     }
-    function closePicker() { cls('show-picker', false); if (!previewVisible()) renderHome(); else schedulePreview(true); syncBackGuard(); }
-    function fixCat() { const c = ALL_CATS.filter(k => chapterQs().some(q => q.cat === k)); if (c.length && !c.includes(st.qFilter)) st.qFilter = c[0]; }
+    function closePicker() { cls('show-picker', false); cls('bank', false); if (!previewVisible()) renderHome(); else schedulePreview(true); syncBackGuard(); }
+    function fixCat() { if (bankOn()) { st.qFilter = 'mcq'; return; } const c = ALL_CATS.filter(k => chapterQs().some(q => q.cat === k)); if (c.length && !c.includes(st.qFilter)) st.qFilter = c[0]; }
     function renderPicker() {
       if (!has('show-picker')) return;
       $('pickSub').textContent = `${activePack().stdLabel} ${activeSubject().name}`;
-      $('pickCh').innerHTML = activeSubject().chapters.map(c => { const n = subjectQuestions().filter(q => q.ch === c.num && q.assignedSec).length; return `<option value="${c.num}" ${c.num === st.chNum ? 'selected' : ''}>${c.num}. ${esc(c.name)}${n ? ` (${n} પસંદ)` : ''}</option>`; }).join('');
+      const bank = bankOn(), cur = bank ? st.bank.ch : st.chNum;
+      $('pickTitle').textContent = bank ? 'MCQ બેંક' : 'પ્રશ્નો પસંદ કરો';
+      $('pickCh').innerHTML = (bank ? '<option value="0">બધા પ્રકરણ</option>' : '') + activeSubject().chapters.map(c => { const n = subjectQuestions().filter(q => q.ch === c.num && q.assignedSec).length; return `<option value="${c.num}" ${c.num === cur ? 'selected' : ''}>${c.num}. ${esc(c.name)}${n ? ` (${n} પસંદ)` : ''}</option>`; }).join('');
       renderQuestionArea();
     }
+    const LV_ORDER = ['easy', 'medium', 'hard'];
     const pickerList = () => {
       const t = st.searchOpen ? st.qSearch.trim().toLowerCase() : '';
-      return chapterQs().filter(q => q.cat === st.qFilter && (!t || `${q.q || ''} ${q.ans || ''} ${q.exp || ''} ${(q.opts || []).join(' ')}`.toLowerCase().includes(t))).map((q, i) => [q, i]).sort((a, b) => (isVariableMark(st.qFilter) ? (a[0].defaultMarks || 2) - (b[0].defaultMarks || 2) : 0) || a[1] - b[1]).map(x => x[0]);
+      const bk = bankOn(), b = st.bank, src = bk ? bankQs().filter(q => (b.exam === 'all' || examOf(q) === b.exam) && (b.level === 'all' || levelOf(q) === b.level)) : chapterQs();
+      return src.filter(q => q.cat === st.qFilter && (!t || `${q.q || ''} ${q.ans || ''} ${q.exp || ''} ${(q.opts || []).join(' ')}`.toLowerCase().includes(t))).map((q, i) => [q, i]).sort((a, b) => (bk ? !!b[0].own - !!a[0].own || LV_ORDER.indexOf(levelOf(a[0])) - LV_ORDER.indexOf(levelOf(b[0])) || a[0].ch - b[0].ch : 0) || (isVariableMark(st.qFilter) ? (a[0].defaultMarks || 2) - (b[0].defaultMarks || 2) : 0) || a[1] - b[1]).map(x => x[0]);
     };
     function setPicked(it, on) {
       if (on) { it.assignedSec = 'sec_A'; it.addedOrder = st.orderCounter++; it.customMarks = isVariableMark(it.cat) ? st.brushMarks : null; } else { it.assignedSec = null; it.customMarks = null; }
@@ -1400,6 +1490,14 @@
       if (!has('show-picker')) return;
       const qs = chapterQs(), list = pickerList(), variable = isVariableMark(st.qFilter), nOn = list.filter(q => q.assignedSec).length;
       document.querySelectorAll('[data-qfilter]').forEach(b => { b.setAttribute('aria-pressed', b.dataset.qfilter === st.qFilter); b.firstElementChild.textContent = qs.filter(q => q.cat === b.dataset.qfilter).length; });
+      const bank = bankOn();
+      if (bank) {
+        const all = bankQs(), b = st.bank, inEx = all.filter(q => b.exam === 'all' || examOf(q) === b.exam);
+        document.querySelectorAll('[data-exam]').forEach(x => { x.setAttribute('aria-pressed', x.dataset.exam === b.exam); x.querySelector('b').textContent = x.dataset.exam === 'all' ? all.length : all.filter(q => examOf(q) === x.dataset.exam).length; });
+        document.querySelectorAll('[data-level]').forEach(x => { x.setAttribute('aria-pressed', x.dataset.level === b.level); x.querySelector('b').textContent = x.dataset.level === 'all' ? '' : inEx.filter(q => levelOf(q) === x.dataset.level).length; });
+      }
+      const shown = bank ? list.slice(0, st.bank.n) : list, rest = list.length - shown.length;
+      $('bankMore').classList.toggle('hidden', !rest); $('bankMore').textContent = `બીજા ${Math.min(60, rest)} બતાવો (${rest} બાકી)`;
       press('[data-brush]', 'brush', st.brushMarks);
       $('dockMarksWrap').classList.toggle('open', variable);
       $('qSearchWrap').classList.toggle('hidden', !st.searchOpen); $('qSearchToggle').setAttribute('aria-expanded', st.searchOpen);
@@ -1407,13 +1505,13 @@
       $('pickedSummary').textContent = `${all.reduce((a, q) => a + qMarks(q), 0)} ગુણ, ${all.length} પ્રશ્ન`;
       $('topScoreboard').textContent = ALL_CATS.map(c => [CAT_SHORT[c], all.filter(q => q.cat === c).length]).filter(x => x[1]).map(x => x.join(' ')).join('  ') || 'પ્રશ્ન પર ટેપ કરી ઉમેરો';
       $('pickDone').disabled = !all.length;
-      $('pickerMeta').textContent = nOn ? `${list.length} માંથી ${nOn} પસંદ` : 'ટેપ કરો, પેપરમાં ઉમેરાશે';
+      $('pickerMeta').textContent = nOn ? `${list.length} માંથી ${nOn} પસંદ` : bank ? `${list.length} MCQ` : 'ટેપ કરો, પેપરમાં ઉમેરાશે';
       $('brushHint').textContent = st.brushMarks ? `${st.brushMarks} ગુણ ચાલુ: હવે ટેપ કરેલો પ્રશ્ન ${st.brushMarks} ગુણમાં ઉમેરાશે. બંધ કરવા ${st.brushMarks} ફરી દબાવો.` : 'દરેક પ્રશ્ન પોતાના ગુણમાં ઉમેરાશે. ગુણ બદલવા હોય તો જ ઉપર દબાવો.';
-      $('clearSecBtn').textContent = nOn ? 'પસંદગી કાઢો' : 'બધા પસંદ કરો'; $('clearSecBtn').classList.toggle('hidden', !list.length);
-      $('questionPickerBody').innerHTML = !list.length ? `<p class="empty">${st.searchOpen && st.qSearch.trim() ? `"${esc(st.qSearch.trim())}" ${CAT_LABELS[st.qFilter]} માં મળ્યું નથી. બીજો શબ્દ કે બીજો પ્રકાર અજમાવો.` : `આ પ્રકરણમાં ${CAT_LABELS[st.qFilter]} નથી. બીજો પ્રકાર પસંદ કરો.`}</p>` : list.map((it, i) => {
+      $('clearSecBtn').textContent = nOn ? 'પસંદગી કાઢો' : 'બધા પસંદ કરો'; $('clearSecBtn').classList.toggle('hidden', !list.length || (bank && !nOn && list.length > 50));
+      $('questionPickerBody').innerHTML = !list.length ? `<p class="empty">${st.searchOpen && st.qSearch.trim() ? `"${esc(st.qSearch.trim())}" ${CAT_LABELS[st.qFilter]} માં મળ્યું નથી. બીજો શબ્દ કે બીજો પ્રકાર અજમાવો.` : bank ? 'આ પરીક્ષા અને લેવલના MCQ અહીં નથી. બીજું લેવલ કે પ્રકરણ પસંદ કરો, અથવા નવો MCQ ઉમેરો.' : `આ પ્રકરણમાં ${CAT_LABELS[st.qFilter]} નથી. બીજો પ્રકાર પસંદ કરો.`}</p>` : shown.map((it, i) => {
         const on = !!it.assignedSec, m = qMarks(it), open = st.openQ.has(it.id);
         const more = !open ? '' : `<div class="q-more">${it.opts ? it.opts.map(o => `<div class="${o === it.ans ? 'right' : ''}">${fmtMath(o)}</div>`).join('') : `<div class="${variable ? '' : 'right'}">${fmtMath(akLines(it.ans))}</div>`}${expForKey(it) ? `<div class="ex">${fmtMath(akLines(expForKey(it)))}</div>` : ''}${figHtml(it, 1)}</div>`;
-        return `<div class="q mark-${Math.min(5, m)} ${on ? 'on' : ''}"><button type="button" class="q-main" role="checkbox" aria-checked="${on}" data-qid="${esc(it.id)}"><span class="tick">${IC.tick}</span><span class="q-text"><b class="num">${i + 1}.</b> ${fmtMath(it.q)}${figHtml(it)}</span></button><div class="q-foot"><button type="button" class="link-btn" data-more="${esc(it.id)}" aria-expanded="${open}">${open ? 'જવાબ છુપાવો' : 'જવાબ જુઓ'}</button><span class="sp"></span>${__used[it.id] ? '<span>પહેલાં પૂછેલો</span>' : ''}${on && variable ? `<select data-qa-msel="${esc(it.id)}" aria-label="ગુણ બદલો">${[1, 2, 3, 4, 5].map(v => `<option value="${v}" ${v === m ? 'selected' : ''}>${v} ગુણ</option>`).join('')}</select>` : `<span class="num mk">${m} ગુણ</span>`}</div>${more}</div>`;
+        return `<div class="q mark-${Math.min(5, m)} ${on ? 'on' : ''}"><button type="button" class="q-main" role="checkbox" aria-checked="${on}" data-qid="${esc(it.id)}"><span class="tick">${IC.tick}</span><span class="q-text"><b class="num">${i + 1}.</b> ${fmtMath(it.q)}${figHtml(it)}</span></button><div class="q-foot"><button type="button" class="link-btn" data-more="${esc(it.id)}" aria-expanded="${open}">${open ? 'જવાબ છુપાવો' : 'જવાબ જુઓ'}</button>${it.cat === 'mcq' ? `<button type="button" class="tag-btn" data-tag="${esc(it.id)}" aria-label="પરીક્ષા અને લેવલ બદલો: ${EXAMS[examOf(it)]}, ${LEVELS[levelOf(it)]}"><span><i class="dot ${levelOf(it)}"></i>${EXAMS[examOf(it)]}, ${LEVELS[levelOf(it)]}</span></button>` : ''}<span class="sp"></span>${__used[it.id] ? '<span>પહેલાં પૂછેલો</span>' : ''}${on && variable ? `<select data-qa-msel="${esc(it.id)}" aria-label="ગુણ બદલો">${[1, 2, 3, 4, 5].map(v => `<option value="${v}" ${v === m ? 'selected' : ''}>${v} ગુણ</option>`).join('')}</select>` : `<span class="num mk">${m} ગુણ</span>`}</div>${more}</div>`;
       }).join('');
     }
 
@@ -1449,6 +1547,13 @@
       $('askNew').classList.add('hidden'); commitSelection(); openPicker(true);
     });
     on('resumeBtn', 'click', openPreview);
+    on('bankBtn', 'click', openBank); on('addMcqBtn', 'click', () => openMcq(null)); on('saveMcqBtn', 'click', saveMcq); on('mqDel', 'click', deleteMcq);
+    const bankSet = o => { Object.assign(st.bank, o, { n: 60 }); renderQuestionArea(); $('pickList').scrollTop = 0; };
+    delegate('picker', '[data-exam]', b => bankSet({ exam: b.dataset.exam })); delegate('picker', '[data-level]', b => bankSet({ level: b.dataset.level }));
+    on('bankMore', 'click', () => { st.bank.n += 60; renderQuestionArea(); });
+    delegate('questionPickerBody', '[data-tag]', b => { const q = qById(b.dataset.tag); if (q) openMcq(q); });
+    delegate('sh-mcq', '[data-mq-exam]', b => { st.mq.exam = b.dataset.mqExam; syncMcqSheet(); }); delegate('sh-mcq', '[data-mq-level]', b => { st.mq.level = b.dataset.mqLevel; syncMcqSheet(); });
+    on('mqQ', 'input', syncMcqSheet);
     on('newQsBtn', 'click', async () => {
       for (const p of packsWithUpdates()) { if (st.downloadingId) return; await downloadPack(p); if (st.localPacks[p.id].version !== p.version) break; }
       renderHome();
@@ -1512,14 +1617,14 @@
 
     on('closePickerBtn', 'click', closePicker);
     on('pickDone', 'click', () => { if (previewVisible()) closePicker(); else openPreview(); });
-    on('pickCh', 'change', e => { st.chNum = Number(e.target.value); st.openQ = new Set(); fixCat(); renderPicker(); $('pickList').scrollTop = 0; });
+    on('pickCh', 'change', e => { if (bankOn()) { st.bank.ch = Number(e.target.value); st.bank.n = 60; if (st.bank.ch) st.chNum = st.bank.ch; } else st.chNum = Number(e.target.value); st.openQ = new Set(); fixCat(); renderPicker(); $('pickList').scrollTop = 0; });
     document.querySelectorAll('[data-qfilter]').forEach(b => b.addEventListener('click', () => { st.qFilter = b.dataset.qfilter; renderQuestionArea(); $('pickList').scrollTop = 0; }));
     document.querySelectorAll('[data-brush]').forEach(b => b.addEventListener('click', () => { const v = Number(b.dataset.brush); st.brushMarks = st.brushMarks === v ? null : v; renderQuestionArea(); }));
     on('qSearchToggle', 'click', () => { st.searchOpen = !st.searchOpen; renderQuestionArea(); if (st.searchOpen) $('qSearchInput').focus(); });
     on('qSearchInput', 'input', e => { st.qSearch = e.target.value; renderQuestionArea(); });
     on('qSearchClear', 'click', () => { st.qSearch = ''; $('qSearchInput').value = ''; st.searchOpen = false; renderQuestionArea(); });
     on('clearSecBtn', 'click', () => { pushUndo(); const l = pickerList(), any = l.some(q => q.assignedSec); l.forEach(q => { if (any ? q.assignedSec : !q.assignedSec) setPicked(q, !any); }); commitSelection(); });
-    const inCh = id => chapterQs().find(q => q.id === id);
+    const inCh = qById;
     delegate('questionPickerBody', '[data-qid]', b => { const q = inCh(b.dataset.qid); if (!q) return; setPicked(q, !q.assignedSec); commitSelection(); document.querySelector(`[data-qid="${CSS.escape(q.id)}"]`)?.focus({ preventScroll: true }); });
     delegate('questionPickerBody', '[data-more]', b => { const id = b.dataset.more; st.openQ.has(id) ? st.openQ.delete(id) : st.openQ.add(id); renderQuestionArea(); });
     delegate('questionPickerBody', '[data-qa-msel]', s => { const q = inCh(s.dataset.qaMsel); if (q) { q.customMarks = Number(s.value); commitSelection(); } }, 'change');
@@ -1618,6 +1723,7 @@
         }
         // questions the teacher corrected stay corrected
         (prev ? prev.questions : []).filter(q => q._orig).forEach(q => { const n = (data.questions || []).find(x => x.id === q.id && x.cat === q.cat); if (n) { n._orig = { q: n.q, ans: n.ans, exp: n.exp, ...(n.opts ? { opts: n.opts } : {}) }; n.q = q.q; n.ans = q.ans; n.exp = q.exp; if (q.opts) n.opts = q.opts; } });
+        (prev ? prev.questions : []).filter(q => q._tag && q.source !== 'pdf-ocr').forEach(q => { const n = (data.questions || []).find(x => x.id === q.id); if (n) { n.exam = q.exam; n.level = q.level; n._tag = 1; } });
         const newIds = new Set((data.questions || []).map(q => q.id));
         const seenOcrIds = new Set(ocrQs.map(q => q.id));
         // Carry over matching-subject OCR questions from legacy combined std12_science & std11_science packs
@@ -1671,7 +1777,7 @@
         st.localPacks[data.id] = data;
         st.downloadPct = 100;
         st.downloadingId = null;
-        const ocrNote = ocrQs.length ? ` (${ocrQs.length} OCR પ્રશ્નો સુરક્ષિત રખાયા)` : '';
+        const ocrNote = ocrQs.length ? ` (તમે ઉમેરેલા ${ocrQs.length} પ્રશ્ન સુરક્ષિત છે)` : '';
         if (prev) showSyncMsg(`${data.title} અપડેટ થઈ ગયું${ocrNote}.`); else showSyncMsg('');
         renderHome();
         if (st.activePackId === data.id) commitSelection();
@@ -2900,7 +3006,8 @@
           assignedSec: null,
           customMarks: null,
           addedOrder: 0,
-          source: 'pdf-ocr'
+          source: 'pdf-ocr',
+          ...(item.cat === 'mcq' ? { exam: $('ocrExam').value, level: $('ocrLevel').value } : {})
         });
       });
       sub.chapters.sort((a, b) => a.num - b.num);
