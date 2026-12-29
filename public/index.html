@@ -54,6 +54,7 @@
     button { cursor: pointer; padding: 0; touch-action: manipulation; text-align: inherit; }
     button:disabled { cursor: not-allowed; }
     svg { display: block; flex-shrink: 0; }
+    .fig { display: block; white-space: normal; margin: 4px 0 6px; --fig-bg: #fff; } .q .fig, .qcard .fig { --fig-bg: var(--surface); } .q.on .fig { --fig-bg: var(--mkbg); } .fig-svg { max-width: 100%; height: auto; overflow: visible; font-family: 'Noto Sans', 'Noto Sans Gujarati', sans-serif; font-weight: 400; }
     .hidden { display: none !important; }
     .num { font-variant-numeric: tabular-nums; }
     :focus-visible { outline: 3px solid #3E8BFF; outline-offset: 2px; }
@@ -992,6 +993,11 @@
       }
       return s;
     }
+    // Figures: q.fig belongs to the question, q.figA to the answer. Only plain SVG from a pack is drawn.
+    function figHtml(it, ans) {
+      const f = String((ans ? it.figA : it.fig) || '');
+      return /^<svg[\s\S]*<\/svg>$/.test(f) && !/<script|<foreignObject|<image|<iframe|href|\son\w+\s*=/i.test(f) ? `<span class="fig">${f}</span>` : '';
+    }
     function optVisualLen(raw) {
       let s = normalizeMathTokens(String(raw));
       for (let pass = 0; pass < 6; pass++) {
@@ -1299,7 +1305,7 @@
       if (!q) return;
       $('qcardMeta').textContent = `${CAT_LABELS[q.cat]}, પ્રકરણ ${q.ch}`;
       $('qcardMarks').classList.toggle('hidden', !isVariableMark(q.cat)); $('qcardMarks').value = String(qMarks(q));
-      $('qcardText').innerHTML = `<div>${fmtMath(q.q)}</div>` + (q.opts ? q.opts.map(o => `<span class="o ${o === q.ans ? 'right' : ''}">${fmtMath(o)}</span>`).join('') : '');
+      $('qcardText').innerHTML = `<div>${fmtMath(q.q)}${figHtml(q)}</div>` + (q.opts ? q.opts.map(o => `<span class="o ${o === q.ans ? 'right' : ''}">${fmtMath(o)}</span>`).join('') : '');
     }
     // One tap: another question of the same type in the same place
     function swapQ() {
@@ -1406,8 +1412,8 @@
       $('clearSecBtn').textContent = nOn ? 'પસંદગી કાઢો' : 'બધા પસંદ કરો'; $('clearSecBtn').classList.toggle('hidden', !list.length);
       $('questionPickerBody').innerHTML = !list.length ? `<p class="empty">${st.searchOpen && st.qSearch.trim() ? `"${esc(st.qSearch.trim())}" ${CAT_LABELS[st.qFilter]} માં મળ્યું નથી. બીજો શબ્દ કે બીજો પ્રકાર અજમાવો.` : `આ પ્રકરણમાં ${CAT_LABELS[st.qFilter]} નથી. બીજો પ્રકાર પસંદ કરો.`}</p>` : list.map((it, i) => {
         const on = !!it.assignedSec, m = qMarks(it), open = st.openQ.has(it.id);
-        const more = !open ? '' : `<div class="q-more">${it.opts ? it.opts.map(o => `<div class="${o === it.ans ? 'right' : ''}">${fmtMath(o)}</div>`).join('') : `<div class="${variable ? '' : 'right'}">${fmtMath(akLines(it.ans))}</div>`}${expForKey(it) ? `<div class="ex">${fmtMath(akLines(expForKey(it)))}</div>` : ''}</div>`;
-        return `<div class="q mark-${Math.min(5, m)} ${on ? 'on' : ''}"><button type="button" class="q-main" role="checkbox" aria-checked="${on}" data-qid="${esc(it.id)}"><span class="tick">${IC.tick}</span><span class="q-text"><b class="num">${i + 1}.</b> ${fmtMath(it.q)}</span></button><div class="q-foot"><button type="button" class="link-btn" data-more="${esc(it.id)}" aria-expanded="${open}">${open ? 'જવાબ છુપાવો' : 'જવાબ જુઓ'}</button><span class="sp"></span>${__used[it.id] ? '<span>પહેલાં પૂછેલો</span>' : ''}${on && variable ? `<select data-qa-msel="${esc(it.id)}" aria-label="ગુણ બદલો">${[1, 2, 3, 4, 5].map(v => `<option value="${v}" ${v === m ? 'selected' : ''}>${v} ગુણ</option>`).join('')}</select>` : `<span class="num mk">${m} ગુણ</span>`}</div>${more}</div>`;
+        const more = !open ? '' : `<div class="q-more">${it.opts ? it.opts.map(o => `<div class="${o === it.ans ? 'right' : ''}">${fmtMath(o)}</div>`).join('') : `<div class="${variable ? '' : 'right'}">${fmtMath(akLines(it.ans))}</div>`}${expForKey(it) ? `<div class="ex">${fmtMath(akLines(expForKey(it)))}</div>` : ''}${figHtml(it, 1)}</div>`;
+        return `<div class="q mark-${Math.min(5, m)} ${on ? 'on' : ''}"><button type="button" class="q-main" role="checkbox" aria-checked="${on}" data-qid="${esc(it.id)}"><span class="tick">${IC.tick}</span><span class="q-text"><b class="num">${i + 1}.</b> ${fmtMath(it.q)}${figHtml(it)}</span></button><div class="q-foot"><button type="button" class="link-btn" data-more="${esc(it.id)}" aria-expanded="${open}">${open ? 'જવાબ છુપાવો' : 'જવાબ જુઓ'}</button><span class="sp"></span>${__used[it.id] ? '<span>પહેલાં પૂછેલો</span>' : ''}${on && variable ? `<select data-qa-msel="${esc(it.id)}" aria-label="ગુણ બદલો">${[1, 2, 3, 4, 5].map(v => `<option value="${v}" ${v === m ? 'selected' : ''}>${v} ગુણ</option>`).join('')}</select>` : `<span class="num mk">${m} ગુણ</span>`}</div>${more}</div>`;
       }).join('');
     }
 
@@ -1762,7 +1768,7 @@
       if (allShort && !(st.ans === 'full')) {
         return html + `<div class="ak-compact-grid">` + list.map((it, i) => `<div class="ak-compact-cell"><strong>${i + 1}.</strong> <span>${fmtMath(it.ans)}</span></div>`).join('') + '<div class="ak-compact-cell"></div>'.repeat((3 - list.length % 3) % 3) + `</div>`;
       }
-      return html + `<table class="ak-table"><thead><tr><th style="width:26pt;text-align:center;">ક્રમ</th><th>સાચો જવાબ${(st.ans === 'full') ? ' અને સંપૂર્ણ સમજૂતી / ગણતરી' : ''}</th><th style="width:34pt;text-align:center;">ગુણ</th></tr></thead><tbody>${list.map((it, i) => `<tr data-q="${esc(it.id)}"><td class="ak-no">${i + 1}</td><td class="ak-ans${isVariableMark(it.cat) ? ' ak-long' : ''}"><div>${fmtMath(akLines(it.ans))}</div>${(st.ans === 'full') && expForKey(it) ? `<div class="ak-exp"><strong>સમજૂતી :</strong> ${fmtMath(akLines(expForKey(it)))}</div>` : ''}</td><td class="ak-marks">${qMarks(it)}</td></tr>`).join('')}</tbody></table>`;
+      return html + `<table class="ak-table"><thead><tr><th style="width:26pt;text-align:center;">ક્રમ</th><th>સાચો જવાબ${(st.ans === 'full') ? ' અને સંપૂર્ણ સમજૂતી / ગણતરી' : ''}</th><th style="width:34pt;text-align:center;">ગુણ</th></tr></thead><tbody>${list.map((it, i) => `<tr data-q="${esc(it.id)}"><td class="ak-no">${i + 1}</td><td class="ak-ans${isVariableMark(it.cat) ? ' ak-long' : ''}"><div>${fmtMath(akLines(it.ans))}</div>${(st.ans === 'full') && expForKey(it) ? `<div class="ak-exp"><strong>સમજૂતી :</strong> ${fmtMath(akLines(expForKey(it)))}</div>` : ''}${figHtml(it, 1)}</td><td class="ak-marks">${qMarks(it)}</td></tr>`).join('')}</tbody></table>`;
     }
 
     function renderPaper() {
@@ -1843,7 +1849,7 @@
               const m = qMarks(it);
               const showIndMark = !uniform || isVariableMark(it.cat);
               const noSep = useTwoCol && rIdx >= lastRowStart ? ' mcq-no-sep' : '';
-              return `<div class="mcq-item${noSep}" data-q="${esc(it.id)}"><div class="mcq-qtext"><span><strong>${num}.</strong> ${fmtMath(it.q)}</span>${showIndMark ? `<span class="sec-marks">[${m}]</span>` : ''}</div><div class="mcq-opts ${getMcqOptsClass(it.opts, useTwoCol)}">${it.opts.map(mcqOptHtml).join('')}</div></div>`;
+              return `<div class="mcq-item${noSep}" data-q="${esc(it.id)}"><div class="mcq-qtext"><span><strong>${num}.</strong> ${fmtMath(it.q)}</span>${showIndMark ? `<span class="sec-marks">[${m}]</span>` : ''}</div>${figHtml(it)}<div class="mcq-opts ${getMcqOptsClass(it.opts, useTwoCol)}">${it.opts.map(mcqOptHtml).join('')}</div></div>`;
             }).join('');
             pHtml += useTwoCol ? `<div class="mcq-two-col">${itemsHtml}</div>` : itemsHtml;
           } else {
@@ -1852,7 +1858,7 @@
               const showIndMark = !uniform || isVariableMark(it.cat);
               const lastCls = rIdx === run.items.length - 1 ? ' qa-last' : '';
               const tfBox = it.cat === 'tf' ? ' &nbsp;[ &nbsp;&nbsp;&nbsp; ]' : '';
-              return `<div class="qa-item${lastCls}" data-q="${esc(it.id)}"><div><strong>${num}.</strong> ${fmtMath(it.q)}${tfBox}</div>${showIndMark ? `<span class="sec-marks">[${m}]</span>` : ''}</div>`;
+              return `<div class="qa-item${lastCls}" data-q="${esc(it.id)}"><div><strong>${num}.</strong> ${fmtMath(it.q)}${tfBox}${figHtml(it)}</div>${showIndMark ? `<span class="sec-marks">[${m}]</span>` : ''}</div>`;
             }).join('');
           }
         });

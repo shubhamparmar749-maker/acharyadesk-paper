@@ -74,6 +74,7 @@ jobs:
               if (stems.has(stem)) throw new Error(`${pm.id} duplicate question stem: ${q.id}`);
               stems.add(stem);
               if (q.cat === 'mcq' && (!Array.isArray(q.opts) || q.opts.length !== 4 || !q.opts.includes(q.ans))) throw new Error(`${pm.id} MCQ answer not in options: ${q.id}`);
+              for (const k of ['fig', 'figA']) if (q[k] !== undefined && (!/^<svg[\s\S]*<\/svg>$/.test(q[k]) || /<script|<foreignObject|<image|href|NaN|\son\w+\s*=/i.test(q[k]))) throw new Error(`${pm.id} bad figure ${k}: ${q.id}`);
               if (q.cat === 'tf' && q.ans !== 'ખરું' && q.ans !== 'ખોટું') throw new Error(`${pm.id} true/false answer must be ખરું or ખોટું: ${q.id}`);
             }
             totalQs += qs.length;
