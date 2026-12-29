@@ -8,9 +8,6 @@ It is NOT affiliated with, endorsed by, or an official app of GSEB, NCERT, or NT
 
 Bundled Assets (public/vendor/):
 --------------------------------
-1. Tailwind CSS (tailwindcss.min.js)
-   License: MIT License — Copyright (c) Tailwind Labs, Inc.
-
 2. html-to-image (html-to-image.js v1.11.11)
    License: MIT License — Copyright (c) bubkoo / html-to-image contributors
 

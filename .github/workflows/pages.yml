@@ -85,7 +85,6 @@ jobs:
             'vendor/fonts/noto-gu-400.woff2',
             'vendor/fonts/noto-gu-600.woff2',
             'vendor/fonts/noto-gu-700.woff2',
-            'vendor/tailwindcss.min.js',
             'vendor/html-to-image.js',
             'vendor/html2canvas.min.js',
             'vendor/jspdf.umd.min.js',
