@@ -476,6 +476,7 @@
     </div></header>
     <div class="mini-wrap" aria-hidden="true"><div id="mini" class="mini"></div></div>
     <main class="form"><div class="form-in">
+      <div id="newQs" class="notice between hidden"><span id="newQsText"></span><button id="newQsBtn" type="button" class="link-btn">ઉમેરો</button></div>
       <p id="syncStatusMsg" role="status" aria-live="polite" class="notice hidden"></p>
       <section class="fld"><h2 class="fld-l">ધોરણ</h2><div id="stdRow" class="scroller" role="group" aria-label="ધોરણ"></div></section>
       <section class="fld"><h2 class="fld-l">વિષય</h2><div id="subRow" class="wrap" role="group" aria-label="વિષય"></div></section>
@@ -1096,6 +1097,8 @@
       return p && sel.length ? { name: activeSubject().name, std: p.stdLabel, marks: sel.reduce((a, q) => a + qMarks(q), 0), n: sel.length } : null;
     }
 
+    // subjects on this phone that have a newer question set online
+    const packsWithUpdates = () => navigator.onLine ? manifestPacks().filter(p => st.localPacks[p.id] && st.localPacks[p.id].version !== p.version) : [];
     function renderHome() {
       const subs = subjectsOfStd();
       if (subs.length && !subs.some(x => x.id === st.pickPack && x.i === st.pickSub)) { st.pickPack = subs[0].id; st.pickSub = subs[0].i; st.autoChs = new Set(); }
@@ -1120,6 +1123,10 @@
       go.textContent = `${tot} ગુણનું બનાવો`;
       $('manualBtn').disabled = busy || !cur;
       $('manualText').textContent = busy ? `પ્રશ્નો ડાઉનલોડ થાય છે, ${st.downloadPct}%` : 'જાતે પેપર બનાવો';
+      const upd = packsWithUpdates();
+      $('newQs').classList.toggle('hidden', !upd.length);
+      if (upd.length) $('newQsText').textContent = busy ? 'નવા પ્રશ્નો ઉમેરાય છે…' : `${upd.map(p => `${p.stdLabel} ${p.subjectNames.length === 1 ? p.subjectNames[0] : ''}`.trim()).join(', ')}: નવા પ્રશ્નો આવ્યા છે`;
+      $('newQsBtn').disabled = busy;
       const info = openPaperInfo();
       $('resumeBtn').classList.toggle('hidden', !info);
       if (info) $('resumeBtn').textContent = `છેલ્લું પેપર ખોલો (${info.marks} ગુણ)`;
@@ -1426,6 +1433,10 @@
       $('askNew').classList.add('hidden'); commitSelection(); openPicker(true);
     });
     on('resumeBtn', 'click', openPreview);
+    on('newQsBtn', 'click', async () => {
+      for (const p of packsWithUpdates()) { if (st.downloadingId) return; await downloadPack(p); if (st.localPacks[p.id].version !== p.version) break; }
+      renderHome();
+    });
     on('setBtn', 'click', () => openSheet('set'));
     on('openHistBtn', 'click', () => openHistoryModal());
     on('openPdfScanBtn', 'click', () => openPdfModal());
@@ -2244,7 +2255,7 @@
         const p = makeA4PageShell(sheetEl, densityClass, pages.length === 0, pageTag);
         document.body.appendChild(p.wrap);
         pages.push(p);
-        p.maxH = computeMaxBodyHeight(p);
+        p.maxH = computeMaxBodyHeight(p) - 8;   // keep a little air above the footer line
         return p;
       };
 
