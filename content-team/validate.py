@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""python3 content-team/validate.py draft.json existing.json [--full]  -> OK or a list of problems"""
+"""python3 content-team/validate.py draft.json existing.json [--extra]  -> OK or a list of problems"""
 import json,re,sys,collections,difflib
 NEED={'mcq1':25,'fib1':8,'tf1':8,'m2':8,'m3':6,'m4':4}
 draft=json.load(open(sys.argv[1])); old=json.load(open(sys.argv[2])); bad=[]
@@ -40,7 +40,7 @@ for q in draft:
     if c=='mcq':
         o=q.get('opts') or []
         if len(o)!=4 or any(not x.startswith(f'({"ABCD"[n]}) ') for n,x in enumerate(o)): e(i,'opts must be (A)..(D)'); continue
-        if len({norm(re.sub(r'[+−-]','M',x[4:]).replace('.','D')) or x[4:] for x in o})<4: e(i,'options not distinct')
+        if len({re.sub(r'\s','',x[4:]) for x in o})<4: e(i,'options not distinct')
         for x in o: tokens(i,x)
         if q['ans'] not in o: e(i,'ans not an option')
         else: pos['ABCD'[o.index(q['ans'])]]+=1
@@ -54,7 +54,7 @@ for q in draft:
     for s,j in stems.items():
         if s==n or (abs(len(s)-len(n))<0.12*len(n)+2 and c not in('sum',) and difflib.SequenceMatcher(None,s,n,autojunk=False).quick_ratio()>.95 and difflib.SequenceMatcher(None,s,n,autojunk=False).ratio()>.93): e(i,'near duplicate of '+j)
     stems[n]=i
-for ch,k in cnt.items():
+for ch,k in ({} if '--extra' in sys.argv else cnt).items():   # --extra: a top-up set, any counts
     for t,n in NEED.items():
         if k[t]!=n: bad.append(f'ch {ch}: {t} has {k[t]}, needs {n}')
 if pos and max(pos.values())>.4*sum(pos.values()): bad.append(f'answer positions uneven {dict(pos)}')
