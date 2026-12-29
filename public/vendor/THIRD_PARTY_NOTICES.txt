@@ -23,6 +23,7 @@ Bundled Assets (public/vendor/):
 5. Noto Sans Gujarati (fonts/noto-gu-400.woff2, 600.woff2, 700.woff2)
    License: SIL Open Font License 1.1 (OFL-1.1) — Copyright (c) Google LLC / Noto Project
 
-Optional On-Demand OCR Libraries (loaded only when user runs PDF OCR while online):
-- pdf.js (Apache-2.0) — Mozilla Foundation
-- tesseract.js (Apache-2.0) — Naptha / tesseract.js contributors
+Bundled OCR Files (public/vendor/ocr/, loaded only when the PDF scanner is used):
+6. pdf.js v3.11.174 (pdf.min.js, pdf.worker.min.js) — Apache License 2.0 — Copyright Mozilla Foundation
+7. tesseract.js v5.1.1 and tesseract.js-core v5.1.1 — Apache License 2.0 — Copyright tesseract.js contributors
+8. Tesseract language data (guj, eng traineddata) — Apache License 2.0 — Copyright Google LLC / Tesseract OCR

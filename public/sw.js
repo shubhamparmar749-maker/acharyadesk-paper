@@ -1,4 +1,6 @@
-const SHELL_CACHE = 'acharyadesk-paper-shell-v5.0';
+const SHELL_CACHE = 'acharyadesk-paper-shell-v6.0';
+// Scanner files (13 MB) are kept only after the teacher first uses the PDF scanner, and survive app updates
+const OCR_CACHE = 'acharyadesk-paper-ocr-v1';
 const SHELL_FILES = [
   './',
   './index.html',
@@ -34,7 +36,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== SHELL_CACHE).map(k => caches.delete(k)))
+      Promise.all(keys.filter(k => k !== SHELL_CACHE && k !== OCR_CACHE).map(k => caches.delete(k)))
     )
   );
   self.clients.claim();
@@ -57,7 +59,8 @@ self.addEventListener('fetch', event => {
       caches.match(req).then(cached => cached || fetch(req).then(res => {
         if (res.ok) {
           const copy = res.clone();
-          caches.open(SHELL_CACHE).then(c => c.put(req, copy)).catch(() => {});
+          const name = url.pathname.includes('/vendor/ocr/') ? OCR_CACHE : SHELL_CACHE;
+          caches.open(name).then(c => c.put(req, copy)).catch(() => {});
         }
         return res;
       }))
@@ -80,9 +83,4 @@ self.addEventListener('fetch', event => {
     );
     return;
   }
-
-  // Optional external assets (e.g. OCR runtime when online): cache-first with network fallback
-  event.respondWith(
-    caches.match(req).then(cached => cached || fetch(req))
-  );
 });

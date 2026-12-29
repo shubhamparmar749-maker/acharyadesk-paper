@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>આચાર્ય ડેસ્ક પેપર — ઓફલાઇન A4 પેપર જનરેટર</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E1B4B'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif'%3EA%3C/text%3E%3C/svg%3E" />
-  <meta name="theme-color" content="#1E1B4B" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231E3A5F'/%3E%3Ctext x='32' y='44' font-size='34' font-weight='800' text-anchor='middle' fill='%23FFFFFF' font-family='sans-serif'%3EA%3C/text%3E%3C/svg%3E" />
+  <meta name="theme-color" content="#FFFFFF" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="AcharyaDesk" />
@@ -20,25 +20,14 @@
   <style>
     :root {
       color-scheme: light;
-      --ui-bg: #EEF2F6;
-      --ui-surface: #FFFFFF;
-      --ui-subtle: #F8FAFC;
-      --ui-ink: #0F172A;
-      --ui-muted: #475569;
-      --ui-border: #E2E8F0;
-      --ui-border-strong: #CBD5E1;
-      --ui-input-bg: #FFFFFF;
-      --ui-input-ink: #0F172A;
-      --ui-placeholder: #94A3B8;
-      --ui-primary: #1E1B4B;
-      --ui-primary-ink: #FFFFFF;
-      --ui-primary-soft: #EEF2FF;
-      --ui-primary-soft-ink: #312E81;
-      --ui-success: #047857;
-      --ui-success-soft: #ECFDF5;
-      --ui-danger: #DC2626;
-      --ui-warn: #B45309;
-      --ui-warn-soft: #FFFBEB;
+      --ui-bg: #F4F6F9; --ui-surface: #FFFFFF; --ui-subtle: #F8FAFC;
+      --ui-border: #E4E9F0; --ui-border-strong: #CBD5E1;
+      --ui-ink: #111827; --ui-muted: #5B6678; --ui-placeholder: #7B8698;
+      --ui-input-bg: #FFFFFF; --ui-input-ink: #111827;
+      --ui-primary: #1E3A5F; --ui-primary-ink: #FFFFFF;
+      --ui-primary-soft: #EDF3FB; --ui-primary-soft-ink: #1E3A5F;
+      --ui-accent: #047857; --ui-success: #047857; --ui-success-soft: #ECFDF5;
+      --ui-danger: #B91C1C; --ui-warn: #B45309; --ui-warn-soft: #FFFBEB;
 
       --m1-solid: #0F766E; --m1-bg: #F0FDFA; --m1-pill: #CCFBF1; --m1-ink: #115E59;
       --m2-solid: #1D4ED8; --m2-bg: #EFF6FF; --m2-pill: #DBEAFE; --m2-ink: #1E40AF;
@@ -46,31 +35,20 @@
       --m4-solid: #B45309; --m4-bg: #FFFBEB; --m4-pill: #FEF3C7; --m4-ink: #92400E;
       --m5-solid: #BE123C; --m5-bg: #FFF1F2; --m5-pill: #FFE4E6; --m5-ink: #9F1239;
 
-      --hdr-h: 108px;
+      --hdr-h: 81px;
     }
 
     body.dark-mode,
     html.dark body:not(.light-mode) {
       color-scheme: dark;
-      --ui-bg: #0B1120;
-      --ui-surface: #111827;
-      --ui-subtle: #1A2332;
-      --ui-ink: #F8FAFC;
-      --ui-muted: #94A3B8;
-      --ui-border: #263244;
-      --ui-border-strong: #37475F;
-      --ui-input-bg: #1E293B;
-      --ui-input-ink: #F8FAFC;
-      --ui-placeholder: #64748B;
-      --ui-primary: #4F46E5;
-      --ui-primary-ink: #FFFFFF;
-      --ui-primary-soft: #1E1B4B;
-      --ui-primary-soft-ink: #E0E7FF;
-      --ui-success: #059669;
-      --ui-success-soft: #064E3B;
-      --ui-danger: #F87171;
-      --ui-warn: #FBBF24;
-      --ui-warn-soft: #451A03;
+      --ui-bg: #0F141C; --ui-surface: #171E29; --ui-subtle: #1F2837;
+      --ui-border: #2A3446; --ui-border-strong: #3B4860;
+      --ui-ink: #EEF2F7; --ui-muted: #CBD5E1; --ui-placeholder: #94A3B8;
+      --ui-input-bg: #1F2837; --ui-input-ink: #EEF2F7;
+      --ui-primary: #5B8DEF; --ui-primary-ink: #0B1220;
+      --ui-primary-soft: #1D2B45; --ui-primary-soft-ink: #CFE0FF;
+      --ui-accent: #047857; --ui-success: #34D399; --ui-success-soft: #12342B;
+      --ui-danger: #FCA5A5; --ui-warn: #FBBF24; --ui-warn-soft: #3A2A0C;
 
       --m1-solid: #0D9488; --m1-bg: #0D2E2A; --m1-pill: #115E59; --m1-ink: #99F6E4;
       --m2-solid: #2563EB; --m2-bg: #10244D; --m2-pill: #1E40AF; --m2-ink: #BFDBFE;
@@ -94,7 +72,7 @@
       -webkit-font-smoothing: antialiased;
     }
     body {
-      padding-top: calc(var(--hdr-h, 108px) + var(--tabs-h, 49px));
+      padding-top: calc(var(--hdr-h, 81px) + var(--tabs-h, 45px));
     }
     @media (min-width: 1080px) {
       body { padding-top: var(--hdr-h, 66px); }
@@ -102,94 +80,67 @@
 
     button, select, input, label, a { touch-action: manipulation; }
 
-    /* ===== FIXED HEADER (NEVER SCROLLS) ===== */
+    /* ===== FIXED HEADER: 1 row + 1-line scoreboard ===== */
     .app-header {
-      position: fixed;
-      top: 0;
-      left: 0;
-      right: 0;
-      z-index: 40;
-      width: 100%;
-      background: var(--ui-surface);
-      border-bottom: 1px solid var(--ui-border);
-      padding: max(6px, env(safe-area-inset-top, 0px)) max(10px, env(safe-area-inset-right, 0px)) 8px max(10px, env(safe-area-inset-left, 0px));
+      position: fixed; top: 0; left: 0; right: 0; z-index: 40; width: 100%;
+      background: var(--ui-surface); border-bottom: 1px solid var(--ui-border);
+      padding: env(safe-area-inset-top, 0px) max(12px, env(safe-area-inset-right, 0px)) 0 max(12px, env(safe-area-inset-left, 0px));
     }
-    .hdr-inner { width: 100%; display: flex; flex-direction: column; gap: 7px; }
-    .hdr-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
-    .brand-row { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .hdr-inner { width: 100%; display: flex; flex-direction: column; }
+    .hdr-top { height: 54px; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+    .brand-row { display: flex; align-items: center; gap: 10px; min-width: 0; }
     .brand-logo {
-      width: 36px; height: 36px; border-radius: 10px;
-      background: var(--ui-primary); color: #FFFFFF;
+      position: relative; width: 36px; height: 36px; border-radius: 10px;
+      background: #1E3A5F; color: #FFFFFF;
       display: flex; align-items: center; justify-content: center;
-      font-weight: 900; font-size: 16px; flex-shrink: 0;
+      font-weight: 700; font-size: 16px; line-height: 1.4; flex-shrink: 0;
     }
-    .brand-title { font-size: 14px; font-weight: 800; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .net-pill {
-      display: inline-flex; align-items: center; gap: 4px;
-      font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 999px;
-      background: var(--ui-success-soft); color: var(--ui-success); margin-top: 1px;
+    .net-dot {
+      position: absolute; right: -3px; bottom: -3px; width: 12px; height: 12px; border-radius: 50%;
+      background: #10B981; border: 2px solid var(--ui-surface);
     }
-    .net-pill.offline { background: var(--ui-warn-soft); color: var(--ui-warn); }
+    .net-dot.offline { background: #F59E0B; }
+    .brand-title { font-size: 16px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
     .hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
-    .hdr-right-group { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; }
-
+    .hdr-right-group { width: 100%; min-width: 0; }
+    .pdf-btn { min-height: 44px; min-width: 56px; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
     .scoreboard-wrap {
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr)) minmax(52px, 1.18fr);
-      gap: 4px;
+      width: 100%; height: 26px; display: flex; align-items: center; justify-content: space-between;
+      border-top: 1px solid var(--ui-border); font-size: 11.5px; line-height: 1.5; color: var(--ui-muted);
     }
-    .sb-col, .sb-total {
-      min-width: 0; padding: 4px 3px; border-radius: 9px;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      line-height: 1.12; text-align: center;
-    }
-    .sb-col { border: 1px solid var(--ui-border); background: var(--ui-subtle); }
-    .sb-col .sb-lbl { font-size: 9px; font-weight: 800; color: var(--ui-muted); white-space: nowrap; }
-    .sb-col .sb-cnt { font-size: 13px; font-weight: 900; color: var(--ui-ink); margin-top: 1px; }
-    .sb-col .sb-mrk { font-size: 8.5px; font-weight: 700; color: var(--ui-muted); white-space: nowrap; }
-    .sb-col.has-val { border-color: var(--ui-primary); background: var(--ui-primary-soft); }
-    .sb-col.has-val .sb-cnt, .sb-col.has-val .sb-lbl { color: var(--ui-primary-soft-ink); }
-    .sb-total { background: var(--ui-primary); color: #FFFFFF; border: 1px solid var(--ui-primary); }
-    .sb-total .sb-lbl { font-size: 9px; font-weight: 700; opacity: 0.92; }
-    .sb-total .sb-cnt { font-size: 15px; font-weight: 900; margin-top: 1px; }
-    .sb-total .sb-mrk { font-size: 8.5px; font-weight: 700; opacity: 0.92; }
+    .sb-col, .sb-total { flex: 1 1 auto; text-align: center; white-space: nowrap; font-weight: 600; }
+    .sb-col + .sb-col, .sb-total { border-left: 1px solid var(--ui-border); }
+    .sb-col b, .sb-total b { font-weight: 700; color: var(--ui-ink); }
+    .sb-col.has-val { color: var(--ui-primary-soft-ink); }
+    .sb-total { color: var(--ui-success); }
+    .sb-total b { color: var(--ui-success); }
 
     .hdr-actions-desk { display: none; align-items: center; gap: 8px; flex-shrink: 0; }
     @media (min-width: 900px) {
-      .app-header { padding: 8px 16px; }
-      .hdr-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; }
+      .app-header { padding: 0 16px; }
+      .hdr-inner { flex-direction: row; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
       .hdr-top { flex: 0 0 auto; }
-      .brand-logo { width: 40px; height: 40px; }
-      .brand-title { font-size: 15px; }
       .hdr-actions-mob { display: none !important; }
       .hdr-actions-desk { display: flex; }
-      .hdr-right-group { width: auto; flex: 1; justify-content: flex-end; gap: 10px; }
-      .scoreboard-wrap { width: auto; min-width: 390px; max-width: 500px; gap: 6px; }
-      .sb-col { padding: 5px 8px; }
-      .sb-col .sb-lbl { font-size: 10px; }
-      .sb-col .sb-mrk { font-size: 9.5px; }
-      .sb-total { padding: 5px 10px; }
+      .hdr-right-group { display: flex; align-items: center; justify-content: flex-end; gap: 14px; width: auto; flex: 1; }
+      .scoreboard-wrap { width: 470px; height: 32px; border: 1px solid var(--ui-border); border-radius: 8px; font-size: 12.5px; }
     }
 
     /* ===== RESPONSIVE APP SHELL ===== */
     .app-shell {
-      width: 100%; display: grid; grid-template-columns: 1fr; gap: 12px;
-      padding: 0 max(6px, env(safe-area-inset-right, 0px)) 24px max(6px, env(safe-area-inset-left, 0px));
+      width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px;
+      padding: 0 0 24px;
     }
 
     .control-pane {
-      width: 100%; display: flex; flex-direction: column;
-      background: var(--ui-surface); border: 1px solid var(--ui-border);
-      border-top: none;
-      border-radius: 0 0 14px 14px; overflow: visible;
+      width: 100%; min-width: 0; display: flex; flex-direction: column;
+      background: var(--ui-surface); overflow: visible;
     }
-    .preview-pane { width: 100%; min-width: 0; }
-    .sheets-grid { width: 100%; display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .preview-pane { width: 100%; min-width: 0; padding: 0 10px; }
+    .sheets-grid { width: 100%; display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; }
 
     @media (min-width: 640px) {
-      .app-shell { padding: 0 12px 28px; gap: 16px; }
-      .control-pane { border-radius: 0 0 16px 16px; }
+      .app-shell { padding: 0 0 28px; gap: 16px; }
     }
     @media (min-width: 1080px) {
       .app-shell {
@@ -226,7 +177,7 @@
       font-size: 15px; font-weight: 600; outline: none; line-height: 1.3;
     }
     .ui-field::placeholder { color: var(--ui-placeholder) !important; font-weight: 400; opacity: 1; }
-    .ui-field:focus { border-color: var(--ui-primary) !important; box-shadow: 0 0 0 2px rgba(79,70,229,0.22); }
+    .ui-field:focus { border-color: var(--ui-primary) !important; box-shadow: 0 0 0 2px rgba(91,141,239,0.28); }
     .ui-field option { background-color: var(--ui-input-bg); color: var(--ui-input-ink); }
 
     .ui-btn {
@@ -239,12 +190,12 @@
     .ui-btn:active { opacity: 0.85; }
     .ui-btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .ui-btn-primary { background: var(--ui-primary); color: var(--ui-primary-ink); border-color: var(--ui-primary); }
-    .ui-btn-success { background: var(--ui-success); color: #FFFFFF; border-color: var(--ui-success); }
+    .ui-btn-success { background: var(--ui-accent); color: #FFFFFF; border-color: var(--ui-accent); }
     .ui-btn-subtle { background: var(--ui-subtle); color: var(--ui-ink); border-color: var(--ui-border); }
     .ui-btn-danger { background: transparent; color: var(--ui-danger); border-color: var(--ui-danger); }
 
     .ui-icon-btn {
-      min-width: 42px; min-height: 42px;
+      min-width: 44px; min-height: 44px;
       display: inline-flex; align-items: center; justify-content: center;
       padding: 0 9px; border-radius: 10px;
       border: 1px solid var(--ui-border); background: var(--ui-subtle);
@@ -253,38 +204,54 @@
 
     .step-tabs {
       position: fixed;
-      top: var(--hdr-h, 108px);
+      top: var(--hdr-h, 81px);
       left: 0;
       right: 0;
       z-index: 38;
       background: var(--ui-surface);
       display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
       border-bottom: 1px solid var(--ui-border); flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
     }
     @media (min-width: 1080px) {
       .step-tabs { position: static; box-shadow: none; }
     }
     .tab-btn {
-      min-height: 48px; padding: 4px 6px; border: none;
-      display: flex; align-items: center; justify-content: center; gap: 5px;
-      font-size: 13px; font-weight: 800; cursor: pointer;
+      position: relative; min-height: 44px; padding: 0 6px; border: none;
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      font-size: 14px; font-weight: 600; line-height: 1.5; cursor: pointer;
       background: var(--ui-surface); color: var(--ui-muted);
     }
-    .tab-btn + .tab-btn { border-left: 1px solid var(--ui-border); }
+    .tab-btn::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: transparent; transition: background-color 160ms ease; }
+    .tab-btn.active { color: var(--ui-primary-soft-ink); font-weight: 700; }
+    .tab-btn.active::after { background: var(--ui-primary); }
+    .ui-btn.seg-on { background: var(--ui-primary-soft); color: var(--ui-primary-soft-ink); border-color: var(--ui-primary); }
+    :focus-visible { outline: 2px solid var(--ui-primary); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
     /* ===== PACK CARDS (ON-DEMAND DOWNLOAD MANAGER) ===== */
-    .pack-card {
-      border: 1.5px solid var(--ui-border-strong);
-      border-radius: 14px;
-      background: var(--ui-surface);
-      padding: 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+    .chip-strip { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; padding: 2px 0; }
+    .chip-strip::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      min-height: 44px; padding: 0 13px; border-radius: 10px; flex-shrink: 0; white-space: nowrap; cursor: pointer;
+      border: 1px solid var(--ui-border); background: var(--ui-surface); color: var(--ui-muted);
+      font-size: 13px; font-weight: 600; line-height: 1.5;
     }
-    .pack-card.downloaded { border-color: var(--ui-success); }
-    .pack-card.has-update { border-color: var(--ui-warn); }
+    .filter-chip.active { background: var(--ui-primary-soft); border-color: var(--ui-primary); color: var(--ui-primary-soft-ink); font-weight: 700; }
+    .pack-card {
+      position: relative; min-height: 68px; display: flex; align-items: center; gap: 4px; padding-right: 6px;
+      border: 1px solid var(--ui-border); border-radius: 12px; background: var(--ui-surface);
+    }
+    .pack-main { flex: 1; min-width: 0; min-height: 66px; display: flex; align-items: center; gap: 11px; padding: 6px 4px 6px 10px; border: none; background: transparent; color: inherit; text-align: left; cursor: pointer; border-radius: 12px; }
+    .pack-main:disabled { cursor: progress; }
+    .pack-tile { width: 44px; height: 44px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; background: var(--ui-subtle); border: 1px solid var(--ui-border); color: var(--ui-muted); font-size: 14px; font-weight: 700; line-height: 1.4; }
+    .pack-card.downloaded .pack-tile { background: var(--ui-success-soft); border-color: transparent; color: var(--ui-success); }
+    .pack-name { font-size: 14.5px; font-weight: 700; line-height: 1.5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pack-meta { font-size: 12px; font-weight: 400; line-height: 1.5; color: var(--ui-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pack-meta .rdy { color: var(--ui-success); font-weight: 600; }
+    .pack-meta .upd { color: var(--ui-warn); font-weight: 600; }
+    .pack-act { width: 44px; height: 44px; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; border: none; background: transparent; color: var(--ui-muted); border-radius: 10px; cursor: pointer; }
+    .pack-act.upd { color: var(--ui-warn); }
+    .pack-card .pack-progress-track { position: absolute; left: 10px; right: 10px; bottom: 3px; width: auto; height: 4px; }
     .pack-progress-track {
       width: 100%; height: 8px; border-radius: 999px;
       background: var(--ui-border); overflow: hidden;
@@ -294,47 +261,18 @@
       background: var(--ui-primary); transition: width 180ms ease;
     }
 
-    /* Scrollable Standards List */
-    .pack-scroll-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-height: 58vh;
-      max-height: 58dvh;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-      padding: 2px 2px 6px;
-    }
-    .pack-scroll-list > .pack-card { flex-shrink: 0; }
-    @media (min-width: 1080px) {
-      .pack-scroll-list { max-height: none; overflow-y: visible; }
-    }
+    .pack-scroll-list { display: flex; flex-direction: column; gap: 8px; }
 
-    /* Sticky Pinned Navigation Bar (Back + Subject / Chapter Tab stays ALWAYS visible while scrolling!) */
+    #tab-qs { padding-top: 4px; }
+
+    /* Sticky chapter / subject bar */
     .sticky-subnav {
-      position: sticky;
-      top: calc(var(--hdr-h, 108px) + var(--tabs-h, 49px));
-      z-index: 26;
-      background: var(--ui-surface);
-      margin: -12px -12px 0;
-      padding: 10px 12px 8px;
-      border-radius: 0;
-      border-bottom: 1px solid var(--ui-border);
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
-      min-width: 0;
-      width: auto;
-      max-width: calc(100% + 24px);
+      position: sticky; top: calc(var(--hdr-h, 81px) + var(--tabs-h, 45px)); z-index: 26;
+      width: 100%; margin: 0; padding: 2px 0 4px; min-width: 0;
+      background: var(--ui-surface); border-bottom: 1px solid var(--ui-border);
+      display: flex; flex-direction: column; gap: 2px;
     }
-    @media (min-width: 640px) {
-      .sticky-subnav { margin: -16px -16px 0; padding: 12px 16px 9px; border-radius: 0; }
-    }
-    @media (min-width: 1080px) {
-      .sticky-subnav { top: 0; border-radius: 0; }
-    }
+    @media (min-width: 1080px) { .sticky-subnav { top: 0; } }
 
     /* Smooth Horizontally Scrollable Subject Strip */
     .subj-strip {
@@ -348,51 +286,28 @@
       scrollbar-width: thin;
     }
     .subj-chip {
-      min-height: 40px; padding: 0 14px; border-radius: 999px;
+      min-height: 44px; padding: 0 14px; border-radius: 10px;
       border: 1.5px solid var(--ui-border-strong);
       background: var(--ui-subtle); color: var(--ui-ink);
       font-size: 12.5px; font-weight: 800; cursor: pointer;
       display: inline-flex; align-items: center; gap: 6px;
       flex-shrink: 0; white-space: nowrap; scroll-snap-align: start;
     }
-    .subj-chip.active { background: var(--ui-primary); border-color: var(--ui-primary); color: #FFFFFF; }
+    .subj-chip.active { background: var(--ui-primary-soft); border-color: var(--ui-primary); color: var(--ui-primary-soft-ink); }
 
     /* Selected Chapters Linked Banner (e.g. "પ્રકરણ : 1, 2") */
-    .linked-ch-bar {
-      padding: 8px 10px;
-      border-radius: 11px;
-      background: var(--ui-primary-soft);
-      border: 1px solid var(--ui-primary);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--ui-primary-soft-ink);
-    }
-    .linked-ch-pill {
-      min-height: 28px; padding: 0 9px; border-radius: 999px;
-      background: var(--ui-primary); color: #FFFFFF;
-      font-size: 11.5px; font-weight: 800; border: none; cursor: pointer;
-      display: inline-flex; align-items: center; gap: 4px;
-    }
+    .linked-ch-bar { display: flex; align-items: center; gap: 6px; min-width: 0; font-size: 12.5px; font-weight: 600; color: var(--ui-muted); overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+    .linked-ch-bar.hidden { display: none; }
+    .linked-ch-bar::-webkit-scrollbar { display: none; }
+    .linked-ch-pill { min-width: 44px; min-height: 44px; border-radius: 10px; flex-shrink: 0; background: var(--ui-primary-soft); color: var(--ui-primary-soft-ink); font-size: 13.5px; font-weight: 700; border: none; cursor: pointer; }
 
     /* Line-by-Line Chapter List */
     .ch-list {
       display: flex; flex-direction: column;
       border: 1px solid var(--ui-border); border-radius: 13px;
-      overflow-x: hidden; overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-      max-height: max(260px, calc(100vh - 340px));
-      max-height: max(260px, calc(100dvh - 340px));
       background: var(--ui-surface);
     }
     .ch-list > .ch-row { flex-shrink: 0; }
-    @media (min-width: 1080px) {
-      .ch-list { max-height: none; overflow-y: visible; }
-    }
     .ch-row {
       width: 100%; min-height: 54px; padding: 10px 12px;
       border: none; border-bottom: 1px solid var(--ui-border);
@@ -405,24 +320,19 @@
     .ch-row.active-ch { background: var(--ui-primary-soft); }
     .ch-num-badge {
       min-width: 38px; height: 38px; border-radius: 10px;
-      background: var(--ui-primary); color: #FFFFFF;
+      background: var(--ui-primary-soft); color: var(--ui-primary-soft-ink);
       display: inline-flex; align-items: center; justify-content: center;
       font-size: 14px; font-weight: 900; flex-shrink: 0;
     }
-    .ch-title { font-size: 13.5px; font-weight: 800; line-height: 1.25; }
-    .ch-meta { font-size: 11px; font-weight: 600; color: var(--ui-muted); margin-top: 1px; }
+    .ch-title { font-size: 14px; font-weight: 700; line-height: 1.5; }
+    .ch-meta { font-size: 12px; font-weight: 400; line-height: 1.5; color: var(--ui-muted); }
 
-    .ch-open-bar {
-      display: flex; align-items: center; gap: 8px;
-      padding: 8px 10px; border-radius: 12px;
-      background: var(--ui-primary-soft); border: 1px solid var(--ui-primary);
-    }
+    .ch-open-bar { display: flex; align-items: center; gap: 6px; min-height: 44px; }
+    .ch-open-bar .bar-title { font-size: 14.5px; font-weight: 700; line-height: 1.45; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .ch-open-bar .bar-sub { font-size: 11.5px; line-height: 1.4; color: var(--ui-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ch-back-btn {
-      min-height: 36px; padding: 0 10px; border-radius: 9px;
-      border: 1px solid var(--ui-primary); background: var(--ui-surface);
-      color: var(--ui-primary-soft-ink); font-size: 12px; font-weight: 800;
-      display: inline-flex; align-items: center; gap: 4px;
-      cursor: pointer; flex-shrink: 0; white-space: nowrap;
+      width: 44px; height: 44px; margin-left: -10px; border: none; background: transparent; color: var(--ui-ink);
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
     }
 
     /* Section Strip */
@@ -434,15 +344,14 @@
       display: inline-flex; align-items: center; gap: 7px;
       font-size: 13.5px; font-weight: 800; white-space: nowrap; cursor: pointer;
     }
-    .sec-tab.active { background: var(--ui-primary); border-color: var(--ui-primary); color: #FFFFFF; }
+    .sec-tab.active { background: var(--ui-primary-soft); border-color: var(--ui-primary); color: var(--ui-primary-soft-ink); }
     .sec-tab .badge-count {
       min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px;
       background: var(--ui-surface); color: var(--ui-ink);
       font-size: 11.5px; font-weight: 800;
       display: inline-flex; align-items: center; justify-content: center;
     }
-    .sec-tab.active .badge-count { background: rgba(255,255,255,0.22); color: #FFFFFF; }
-    .sec-tab-add { border-style: dashed; background: transparent; color: var(--ui-muted); }
+        .sec-tab-add { border-style: dashed; background: transparent; color: var(--ui-muted); }
 
     .auto-instr-bar {
       padding: 7px 10px; border-radius: 10px;
@@ -451,59 +360,12 @@
     }
 
     /* 1-Tap Auto-Paper Generator Bar & Question Search */
-    .auto-paper-bar {
-      border: 1px solid var(--ui-border-strong);
-      background: var(--ui-subtle);
-      border-radius: 13px;
-      padding: 9px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-    .auto-preset-strip {
-      display: flex;
-      flex-wrap: nowrap;
-      gap: 5px;
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-    }
-    .auto-preset-strip::-webkit-scrollbar { display: none; }
-    .auto-preset-pill {
-      min-height: 36px;
-      padding: 0 11px;
-      border-radius: 999px;
-      border: 1.5px solid var(--ui-border-strong);
-      background: var(--ui-surface);
-      color: var(--ui-ink);
-      font-size: 12px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-      flex-shrink: 0;
-    }
-    .auto-preset-pill.active {
-      background: var(--ui-primary);
-      border-color: var(--ui-primary);
-      color: #FFFFFF;
-    }
-    .auto-scope-btn {
-      min-height: 34px;
-      padding: 0 9px;
-      border-radius: 9px;
-      border: 1px solid var(--ui-border-strong);
-      background: var(--ui-surface);
-      color: var(--ui-muted);
-      font-size: 11px;
-      font-weight: 800;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .auto-scope-btn.active {
-      background: var(--ui-primary-soft);
-      border-color: var(--ui-primary);
-      color: var(--ui-primary-soft-ink);
-    }
+    .auto-paper-bar { display: flex; align-items: center; gap: 5px; padding: 6px; border: 1px solid var(--ui-border); background: var(--ui-subtle); border-radius: 12px; }
+    .auto-paper-bar > * { min-height: 44px; border-radius: 9px; font-size: 12.5px; line-height: 1.5; white-space: nowrap; }
+    .auto-sel, .auto-scope-btn { border: 1px solid var(--ui-border-strong); background: var(--ui-surface); color: var(--ui-ink); font-weight: 600; cursor: pointer; }
+    .auto-sel { width: 80px; padding: 0 4px 0 7px; flex-shrink: 0; }
+    .auto-scope-btn { flex: 1 1 0; min-width: 0; padding: 0 5px; }
+    .auto-scope-btn.active { background: var(--ui-primary-soft); border-color: var(--ui-primary); color: var(--ui-primary-soft-ink); }
     .q-search-wrap {
       position: relative;
       display: flex;
@@ -519,8 +381,8 @@
     }
     .q-search-input {
       width: 100%;
-      min-height: 40px;
-      padding: 0 36px 0 34px;
+      min-height: 44px;
+      padding: 0 44px 0 34px;
       border-radius: 10px;
       border: 1.5px solid var(--ui-border-strong);
       background: var(--ui-surface);
@@ -535,14 +397,14 @@
     }
     .q-search-clear {
       position: absolute;
-      right: 6px;
-      width: 28px;
-      height: 28px;
+      right: 0;
+      width: 44px;
+      height: 44px;
       border-radius: 999px;
       border: none;
-      background: var(--ui-subtle);
+      background: transparent;
       color: var(--ui-muted);
-      font-size: 15px;
+      font-size: 18px;
       font-weight: 900;
       line-height: 1;
       display: inline-flex;
@@ -554,17 +416,9 @@
     /* Question List */
     .q-list {
       border: 1px solid var(--ui-border); border-radius: 12px;
-      overflow-x: hidden; overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior: contain;
-      max-height: max(260px, calc(100vh - 360px));
-      max-height: max(260px, calc(100dvh - 360px));
       background: var(--ui-surface);
       display: grid; grid-template-columns: 1fr;
       align-content: start;
-    }
-    @media (min-width: 1080px) {
-      .q-list { max-height: none; overflow-y: visible; }
     }
     @media (min-width: 640px) and (max-width: 1079px) {
       .q-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -588,7 +442,7 @@
       font-size: 11px; font-weight: 800; background: var(--ui-subtle); color: var(--ui-muted);
       border: 1px solid var(--ui-border); white-space: nowrap;
     }
-    .mini-pill.sec-own { background: var(--ui-primary); color: #FFFFFF; border-color: transparent; }
+    .mini-pill.sec-own { background: var(--ui-primary-soft); color: var(--ui-primary-soft-ink); border-color: var(--ui-primary); }
     .mini-pill.ok { background: var(--ui-success-soft); color: var(--ui-success); border-color: var(--ui-success); }
     .mini-pill.warn { background: var(--ui-warn-soft); color: var(--ui-warn); border-color: var(--ui-warn); }
     .mini-pill.m-pill-1 { background: var(--m1-pill); color: var(--m1-ink); border-color: var(--m1-solid); }
@@ -598,7 +452,7 @@
     .mini-pill.m-pill-5 { background: var(--m5-pill); color: var(--m5-ink); border-color: var(--m5-solid); }
 
     .qa-mark-select {
-      min-height: 36px; border-radius: 999px; padding: 2px 8px;
+      min-height: 44px; border-radius: 10px; padding: 2px 8px;
       font-size: 12px; font-weight: 800; border: 1.5px solid var(--ui-border-strong) !important;
       cursor: pointer; outline: none;
     }
@@ -614,29 +468,20 @@
       position: static;
       width: 100%;
       background: var(--ui-surface);
-      border-top: 1px solid var(--ui-border);
-      padding: 6px 0 0;
+      padding: 0;
       display: flex; flex-direction: column;
-      gap: 4px;
     }
     .dock-cat-bar { display: flex; align-items: center; justify-content: space-between; gap: 4px; width: 100%; }
     .dock-cat-btn {
-      flex: 0.94 1 0; min-width: 0; min-height: 44px; padding: 3px 2px;
-      border-radius: 11px; border: 1.5px solid transparent;
-      background: transparent; color: var(--ui-muted);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-      cursor: pointer; transform: scale(0.89); opacity: 0.74;
-      transform-origin: center bottom;
-      transition: transform 210ms cubic-bezier(0.22, 1, 0.36, 1), flex-grow 210ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, color 180ms ease, opacity 180ms ease;
+      flex: 1 1 0; min-width: 0; min-height: 44px; padding: 2px;
+      border-radius: 10px; border: 1px solid transparent; background: transparent; color: var(--ui-muted);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; cursor: pointer;
+      transition: flex-grow 210ms cubic-bezier(0.22, 1, 0.36, 1), background-color 180ms ease, color 180ms ease;
     }
-    .dock-cat-btn svg { width: 18px; height: 18px; transition: width 200ms ease, height 200ms ease; flex-shrink: 0; }
-    .dock-cat-btn .dc-lbl { font-size: 10.5px; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
-    .dock-cat-btn.active {
-      flex: 1.38 1 0; transform: scale(1.06) translateY(-1px); opacity: 1;
-      background: var(--ui-primary); color: #FFFFFF; border-color: var(--ui-primary);
-      box-shadow: 0 3px 10px rgba(30,27,75,0.24); z-index: 2;
-    }
-    .dock-cat-btn.active svg { width: 20px; height: 20px; }
+    .dock-cat-btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+    .dock-cat-btn .dc-lbl { font-size: 11.5px; font-weight: 600; line-height: 1.45; white-space: nowrap; }
+    .dock-cat-btn.active { flex-grow: 1.3; background: var(--ui-primary-soft); color: var(--ui-primary-soft-ink); border-color: var(--ui-primary); }
+    .dock-cat-btn.active .dc-lbl { font-weight: 700; }
 
     .dock-marks-collapse {
       display: grid; grid-template-rows: 0fr; opacity: 0; margin-top: 0;
@@ -644,14 +489,14 @@
     }
     .dock-marks-collapse.open { grid-template-rows: 1fr; opacity: 1; margin-top: 5px; }
     .dock-marks-inner { overflow: hidden; }
-    .dock-marks-content { padding-top: 5px; border-top: 1px dashed var(--ui-border-strong); display: flex; flex-direction: column; gap: 4px; }
+    .dock-marks-content { padding-top: 0; display: flex; flex-direction: column; gap: 4px; }
     .dock-marks-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 10.5px; font-weight: 800; color: var(--ui-muted); }
     .dock-marks-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
 
     .mark-brush-btn {
-      min-height: 36px; border-radius: 9px; border: 2px solid transparent;
+      min-height: 44px; border-radius: 9px; border: 2px solid transparent;
       font-weight: 800; display: flex; align-items: center; justify-content: center; gap: 3px;
-      line-height: 1; cursor: pointer; transition: transform 140ms ease;
+      height: 44px; line-height: 1.4; cursor: pointer; transition: transform 140ms ease;
     }
     .mark-brush-btn .mb-num { font-size: 14px; font-weight: 900; }
     .mark-brush-btn .mb-lbl { font-size: 9.5px; opacity: 0.92; }
@@ -660,11 +505,11 @@
     .mb-3 { background: var(--m3-pill); color: var(--m3-ink); border-color: var(--m3-solid); }
     .mb-4 { background: var(--m4-pill); color: var(--m4-ink); border-color: var(--m4-solid); }
     .mb-5 { background: var(--m5-pill); color: var(--m5-ink); border-color: var(--m5-solid); }
-    .mb-1.active { background: var(--m1-solid); color: #FFFFFF; transform: scale(1.04); }
-    .mb-2.active { background: var(--m2-solid); color: #FFFFFF; transform: scale(1.04); }
-    .mb-3.active { background: var(--m3-solid); color: #FFFFFF; transform: scale(1.04); }
-    .mb-4.active { background: var(--m4-solid); color: #FFFFFF; transform: scale(1.04); }
-    .mb-5.active { background: var(--m5-solid); color: #FFFFFF; transform: scale(1.04); }
+    .mb-1.active { background: var(--m1-solid); color: #FFFFFF; }
+    .mb-2.active { background: var(--m2-solid); color: #FFFFFF; }
+    .mb-3.active { background: var(--m3-solid); color: #FFFFFF; }
+    .mb-4.active { background: var(--m4-solid); color: #FFFFFF; }
+    .mb-5.active { background: var(--m5-solid); color: #FFFFFF; }
 
     input[type="range"].ui-slider { height: 34px; accent-color: var(--ui-primary); cursor: pointer; }
 
@@ -772,9 +617,9 @@
       gap: 6px; font-size: 12px; font-weight: 700; color: var(--ui-muted);
     }
     .zoom-pill {
-      min-height: 32px; padding: 0 10px; border-radius: 999px;
+      min-height: 44px; padding: 0 12px; border-radius: 10px;
       border: 1px solid var(--ui-border-strong); background: var(--ui-surface);
-      color: var(--ui-ink); font-size: 11.5px; font-weight: 800; cursor: pointer;
+      color: var(--ui-ink); font-size: 11.5px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0;
     }
     .a4-viewport { width: 100%; overflow-x: hidden; display: flex; justify-content: center; }
     .a4-viewport.allow-pan { overflow-x: auto; -webkit-overflow-scrolling: touch; justify-content: flex-start; }
@@ -782,7 +627,7 @@
     .a4-sheet {
       width: 210mm; min-height: 297mm; transform-origin: top left;
       background: #FFFFFF !important; color: #000000 !important; font-family: 'Noto Sans Gujarati', 'Kohinoor Gujarati', 'Nirmala UI', 'Shruti', 'DejaVu Sans', sans-serif;
-      padding: 7.5mm; box-shadow: 0 4px 18px rgba(0,0,0,0.18);
+      padding: 8.5mm; box-shadow: 0 4px 18px rgba(0,0,0,0.18);
       position: relative; display: flex; flex-direction: column; box-sizing: border-box;
     }
     .a4-border-frame {
@@ -790,12 +635,14 @@
       flex: 1 1 auto;
       display: flex;
       flex-direction: column;
-      border: 1.2pt solid #000000;
+      border: 1.5pt solid #000000;
+      outline: 0.5pt solid #000000;
+      outline-offset: -3.6pt;
       padding: 5.5mm 6.5mm 5mm;
       background: #FFFFFF !important;
       overflow: hidden;
       box-sizing: border-box;
-      min-height: calc(297mm - 15mm);
+      min-height: calc(297mm - 17mm);
     }
     .a4-watermark {
       position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
@@ -810,12 +657,12 @@
     .density-large .print-body { font-size: 10.8pt; line-height: 1.88; }
 
     .exam-header { border-bottom: 1.5pt solid #000000; padding-bottom: 4pt; margin-bottom: 6pt; }
-    .exam-school { text-align: center; font-size: 14pt; font-weight: 800; line-height: 1.25; color: #000000; }
+    .exam-school { text-align: center; font-size: 14.5pt; font-weight: 700; line-height: 1.45; color: #000000; }
     .exam-stdsub { text-align: center; font-size: 10.5pt; font-weight: 700; margin-top: 1pt; color: #000000; }
     .exam-meta {
-      display: grid; grid-template-columns: 1fr 1fr;
+      display: grid; grid-template-columns: 1.35fr 0.65fr; column-gap: 8pt;
       margin-top: 4pt; padding-top: 3pt; border-top: 0.75pt solid #000000;
-      font-size: 9.2pt; font-weight: 600; line-height: 1.4; color: #000000;
+      font-size: 9.2pt; font-weight: 600; line-height: 1.6; color: #000000;
     }
     .exam-note { margin-top: 3pt; padding-top: 2.5pt; border-top: 0.5pt dashed #444444; text-align: center; font-size: 8.8pt; font-weight: 600; color: #000000; }
     .sec-head {
@@ -828,21 +675,18 @@
     .mcq-two-col {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: 14pt;
-      row-gap: 4pt;
-      align-items: start;
+      gap: 0;
+      align-items: stretch;
       margin-bottom: 4pt;
-      background-image: linear-gradient(#999999, #999999);
-      background-size: 0.6pt 100%;
-      background-position: 50% 0;
-      background-repeat: no-repeat;
     }
-    .mcq-two-col.no-midline { background-image: none; }
+    .mcq-two-col .mcq-item:nth-child(odd) { border-right: 0.5pt solid #777777; padding-right: 7pt; }
+    .mcq-two-col .mcq-item:nth-child(even) { padding-left: 7pt; }
+    .mcq-two-col.no-midline .mcq-item { border-right: none; }
     .mcq-item { break-inside: avoid; margin-bottom: 5pt; min-width: 0; }
     .mcq-two-col .mcq-item {
       margin-bottom: 0;
-      padding: 2pt 0 4pt;
-      border-bottom: 0.45pt dotted #C0C0C0;
+      padding-top: 3pt; padding-bottom: 4pt;
+      border-bottom: 0.45pt dotted #B0B0B0;
     }
     .mcq-two-col .mcq-item.mcq-no-sep { border-bottom: none; }
     .mcq-qtext { display: flex; justify-content: space-between; align-items: flex-start; gap: 6pt; margin-bottom: 2.5pt; line-height: 1.72; word-break: break-word; overflow-wrap: anywhere; }
@@ -851,7 +695,10 @@
     .mcq-opts.opts-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 4pt; }
     .mcq-opts.opts-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .mcq-opts.opts-1 { grid-template-columns: minmax(0, 1fr); }
-    .mcq-opt { display: block; line-height: 1.65; padding: 0.5pt 0; word-break: break-word; overflow-wrap: anywhere; }
+    .mcq-opt { display: flex; align-items: center; gap: 3pt; line-height: 1.8; min-width: 0; }
+    .mcq-opt > .ol { flex-shrink: 0; }
+    .mcq-opt > .ot { min-width: 0; overflow-wrap: anywhere; }
+    .qa-item > div, .ak-ans > div { white-space: pre-line; }
     .qa-item {
       display: flex; justify-content: space-between; align-items: flex-start; gap: 8pt;
       margin-bottom: 0; padding: 4.5pt 0;
@@ -873,10 +720,12 @@
     .ak-split-table td.ak-opt { width: 34pt; padding: 3pt 3pt; }
     .ak-split-table td.ak-val { padding: 3pt 5pt; word-break: break-word; overflow-wrap: anywhere; font-weight: 600; }
     .ak-split-table th { text-align: center; padding: 3.5pt 4pt; font-size: 8.2pt; }
-    .ak-exp { font-weight: 400; font-size: 0.93em; margin-top: 3pt; color: #1F2937; line-height: 1.85; }
+    .ak-table td.ak-ans { line-height: 2.05; }
+    .ak-table td.ak-long { font-weight: 400; }
+    .ak-exp { font-weight: 400; margin-top: 2pt; color: #000000; line-height: 2.05; }
     .ak-compact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 0.6pt solid #000000; border-left: 0.6pt solid #000000; margin-top: 3pt; margin-bottom: 6pt; }
     .ak-compact-cell { border-right: 0.6pt solid #000000; border-bottom: 0.6pt solid #000000; padding: 4.5pt 6pt; display: block; line-height: 1.72; color: #000000; }
-    .exam-footer { margin-top: auto; padding-top: 4pt; border-top: 0.6pt solid #000000; display: flex; justify-content: space-between; font-size: 8pt; color: #222222; }
+    .exam-footer { white-space: nowrap; margin-top: auto; padding-top: 4pt; border-top: 0.6pt solid #000000; display: flex; justify-content: space-between; font-size: 8pt; color: #222222; }
 
     @page { size: A4 portrait; margin: 0; }
     @media print {
@@ -889,19 +738,19 @@
       .a4-scale-box { width: auto !important; height: auto !important; }
       .a4-sheet {
         transform: none !important; box-shadow: none !important; margin: 0 !important;
-        padding: 7.5mm !important; box-sizing: border-box !important;
+        padding: 8.5mm !important; box-sizing: border-box !important;
         width: 210mm !important; min-height: 297mm !important; page-break-after: always;
       }
-      .a4-border-frame { min-height: calc(297mm - 15mm) !important; border: 1.2pt solid #000000 !important; }
+      .a4-border-frame { min-height: calc(297mm - 17mm) !important; border: 1.5pt solid #000000 !important; }
       .a4-sheet:last-child { page-break-after: auto; }
     }
     /* ===== TOP "+" PDF OCR SCANNER MODAL ===== */
     .hdr-plus-btn {
-      background: var(--ui-primary) !important;
-      color: #FFFFFF !important;
-      border-color: var(--ui-primary) !important;
-      min-width: 42px;
-      min-height: 42px;
+      background: var(--ui-subtle);
+      color: var(--ui-ink);
+      border: 1px solid var(--ui-border);
+      min-width: 44px;
+      min-height: 44px;
       padding: 0 11px;
       border-radius: 10px;
       display: inline-flex;
@@ -1009,18 +858,15 @@
     <div class="hdr-inner">
       <div class="hdr-top">
         <div class="brand-row">
-          <div class="brand-logo">આ</div>
-          <div style="min-width:0;">
-            <div class="brand-title">આચાર્ય ડેસ્ક પેપર</div>
-            <span id="netStatusPill" class="net-pill">● ઓનલાઇન • ઓફલાઇન રેડી</span>
-          </div>
+          <div class="brand-logo">આ<span id="netStatusPill" class="net-dot" role="img" aria-label="ઓનલાઇન"></span></div>
+          <div class="brand-title">આચાર્ય ડેસ્ક</div>
         </div>
         <div class="hdr-actions hdr-actions-mob">
           <button id="openPdfScanBtnMob" type="button" aria-label="PDF OCR સ્કેન" title="PDF ઉમેરો (OCR)" class="hdr-plus-btn">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
           </button>
           <button id="themeBtnMob" type="button" aria-label="લાઇટ / ડાર્ક મોડ" class="ui-icon-btn"></button>
-          <button id="printBtnMob" type="button" class="ui-btn ui-btn-success" title="ટેપ: PDF બનાવો • દબાવી રાખો: હિસ્ટ્રી" aria-label="PDF બનાવો અથવા દબાવી રાખીને હિસ્ટ્રી જુઓ" style="min-height:42px;padding:0 12px;font-size:13px;touch-action:manipulation;user-select:none;-webkit-user-select:none;">PDF</button>
+          <button id="printBtnMob" type="button" class="ui-btn ui-btn-success pdf-btn" title="ટેપ: PDF બનાવો • દબાવી રાખો: હિસ્ટ્રી" aria-label="PDF બનાવો અથવા દબાવી રાખીને હિસ્ટ્રી જુઓ">PDF</button>
         </div>
       </div>
 
@@ -1032,7 +878,7 @@
             <span>PDF સ્કેન</span>
           </button>
           <button id="themeBtn" type="button" aria-label="લાઇટ / ડાર્ક મોડ" title="લાઇટ / ડાર્ક મોડ" class="ui-icon-btn"></button>
-          <button id="printBtn" type="button" class="ui-btn ui-btn-success" title="ટેપ: ડાયરેક્ટ PDF • દબાવી રાખો: હિસ્ટ્રી" aria-label="PDF બનાવો અથવા દબાવી રાખીને હિસ્ટ્રી જુઓ" style="min-height:44px;padding:0 14px;touch-action:manipulation;user-select:none;-webkit-user-select:none;">
+          <button id="printBtn" type="button" class="ui-btn ui-btn-success pdf-btn" title="ટેપ: ડાયરેક્ટ PDF • દબાવી રાખો: હિસ્ટ્રી" aria-label="PDF બનાવો અથવા દબાવી રાખીને હિસ્ટ્રી જુઓ">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="18" x2="12" y2="12"/><polyline points="9 15 12 18 15 15"/></svg>
             <span>PDF બનાવો</span>
           </button>
@@ -1046,15 +892,12 @@
     <aside class="no-print control-pane shadow-sm">
       <div id="appStepTabs" class="step-tabs">
         <button data-tab="qs" type="button" class="tab-btn">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
           <span>1. પ્રશ્નો</span>
         </button>
         <button data-tab="ins" type="button" class="tab-btn">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
           <span>2. સૂચનાઓ</span>
         </button>
         <button data-tab="head" type="button" class="tab-btn">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><line x1="7" y1="9" x2="17" y2="9"/><line x1="7" y1="14" x2="13" y2="14"/></svg>
           <span>3. હેડિંગ</span>
         </button>
       </div>
@@ -1065,24 +908,19 @@
 
           <!-- VIEW 1: ON-DEMAND STANDARD PACKS (Download only when user selects!) -->
           <div id="packListView" class="space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <div class="text-sm font-extrabold">ધોરણ પસંદ કરો</div>
-                <div class="text-[11px] font-semibold" style="color: var(--ui-muted);">જે ધોરણ પસંદ કરશો તે જ ડાઉનલોડ થશે — પછી 100% ઓફલાઇન ચાલશે.</div>
-              </div>
+            <div class="flex items-center justify-between gap-2" style="min-height:44px;">
+              <div class="font-bold" style="font-size:16px;line-height:1.5;">ધોરણ પસંદ કરો</div>
               <div class="flex items-center gap-1.5">
-                <button id="installAppBtn" type="button" class="hidden ui-btn ui-btn-primary" style="min-height:38px;font-size:12px;padding:0 10px;">
-                  <span>📲 એપ ઇન્સ્ટોલ</span>
-                </button>
-                <button id="checkUpdatesBtn" type="button" class="ui-btn ui-btn-subtle" style="min-height:38px;font-size:12px;padding:0 10px;">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
-                  <span>અપડેટ તપાસો</span>
+                <button id="installAppBtn" type="button" class="hidden ui-btn ui-btn-subtle" style="font-size:12.5px;padding:0 10px;">📲 એપ ઇન્સ્ટોલ</button>
+                <button id="checkUpdatesBtn" type="button" class="ui-icon-btn" aria-label="અપડેટ તપાસો" title="અપડેટ તપાસો">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg>
                 </button>
               </div>
             </div>
+            <div id="packFilterStrip" class="chip-strip" style="margin-top:4px;" role="group" aria-label="ધોરણ ફિલ્ટર"></div>
             <div id="syncStatusMsg" role="status" aria-live="polite" class="hidden text-xs font-bold rounded-xl px-3 py-2 border" style="background: var(--ui-primary-soft); color: var(--ui-primary-soft-ink); border-color: var(--ui-primary);"></div>
             <div id="packCardsBody" class="pack-scroll-list"></div>
-            <div class="text-[10.5px] font-semibold text-center px-2 pt-1 pb-2" style="color:var(--ui-muted);opacity:0.85;">
+            <div class="text-[11.5px] text-center px-2 pt-1 pb-2" style="color:var(--ui-muted);line-height:1.6;">
               અસ્વીકરણ: આ સ્વતંત્ર શૈક્ષણિક સાધન છે — GSEB / NCERT / NTA ની સત્તાવાર એપ નથી.
             </div>
           </div>
@@ -1091,54 +929,34 @@
           <div id="chListView" class="hidden space-y-3" style="min-width:0;max-width:100%;">
             <div class="sticky-subnav">
               <div class="ch-open-bar">
-                <button id="backToPacksBtn" type="button" class="ch-back-btn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-                  <span>ધોરણો</span>
-                </button>
+                <button id="backToPacksBtn" type="button" class="ch-back-btn" aria-label="ધોરણોની યાદી પર પાછા"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
                 <div class="min-w-0 flex-1">
-                  <div id="activePackTitle" class="text-sm font-extrabold truncate" style="color: var(--ui-primary-soft-ink);"></div>
-                  <div id="activePackSub" class="text-[11px] font-semibold" style="color: var(--ui-muted);"></div>
+                  <div id="activePackTitle" class="bar-title"></div>
+                  <div id="activePackSub" class="bar-sub"></div>
                 </div>
               </div>
 
               <!-- Horizontally Scrollable Subject Chips -->
-              <div class="space-y-1">
-                <div class="text-[11px] font-extrabold" style="color: var(--ui-muted);">વિષય પસંદ કરો (ડાબે-જમણે સ્ક્રોલ કરો)</div>
-                <div id="subjectChipStrip" class="subj-strip"></div>
-              </div>
+              <div id="subjectChipStrip" class="subj-strip" role="group" aria-label="વિષય પસંદ કરો"></div>
             </div>
 
             <!-- Linked Selected Chapters Bar (shows e.g. 1, 2 together!) -->
             <div id="linkedChaptersBarList" class="hidden linked-ch-bar"></div>
 
             <!-- 1-Tap Auto-Paper Generator Bar -->
-            <div id="autoPaperBar" class="auto-paper-bar">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-[11.5px] font-extrabold" style="color: var(--ui-ink);">⚡ 1-ટેપ ઓટો પેપર</span>
-                <div class="flex items-center gap-1">
-                  <button type="button" data-auto-scope="all" class="auto-scope-btn active">બધા પ્રકરણ</button>
-                  <button type="button" data-auto-scope="selected" class="auto-scope-btn">પસંદ કરેલા</button>
-                </div>
-              </div>
-              <div class="auto-preset-strip">
-                <button type="button" data-auto-preset="20" class="auto-preset-pill">20 ગુણ</button>
-                <button type="button" data-auto-preset="25" class="auto-preset-pill">25 ગુણ</button>
-                <button type="button" data-auto-preset="50" class="auto-preset-pill active">50 ગુણ</button>
-                <button type="button" data-auto-preset="80" class="auto-preset-pill">80 ગુણ</button>
-                <button type="button" data-auto-preset="100" class="auto-preset-pill">100 ગુણ</button>
-              </div>
-              <div class="flex items-center gap-2">
-                <button type="button" id="autoBuildBtn" class="ui-btn ui-btn-primary flex-1" style="min-height:40px;font-size:12.5px;">ઓટો બનાવો</button>
-                <button type="button" id="shufflePaperBtn" class="ui-btn ui-btn-subtle" style="min-height:40px;font-size:12.5px;padding:0 12px;" title="દરેક Section માં પ્રશ્નોનો ક્રમ બદલો">શફલ</button>
-              </div>
+            <div id="autoPaperBar" class="auto-paper-bar" role="group" aria-label="1-ટેપ ઓટો પેપર">
+              <select id="autoPresetSel" class="auto-sel" aria-label="કુલ ગુણ">
+                <option value="20">20 ગુણ</option><option value="25">25 ગુણ</option><option value="50" selected>50 ગુણ</option><option value="80">80 ગુણ</option><option value="100">100 ગુણ</option>
+              </select>
+              <button type="button" id="autoScopeBtn" class="auto-scope-btn" aria-pressed="false">બધા પ્રકરણ</button>
+              <button type="button" id="autoBuildBtn" class="ui-btn ui-btn-primary" style="padding:0 10px;">ઓટો બનાવો</button>
+              <button type="button" id="shufflePaperBtn" class="ui-btn ui-btn-subtle" style="padding:0;width:44px;" title="શફલ" aria-label="શફલ: દરેક Section માં પ્રશ્નોનો ક્રમ બદલો">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5"/><path d="M4 20 21 3"/><path d="M21 16v5h-5"/><path d="m15 15 6 6"/><path d="m4 4 5 5"/></svg>
+              </button>
             </div>
 
             <!-- Line-by-Line Chapter List -->
             <div class="space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-extrabold" style="color: var(--ui-muted);">પ્રકરણ પસંદ કરો (ટચ કરી અંદર જાઓ)</span>
-                <span class="text-[11px] font-bold" style="color: var(--ui-muted);">બહુવિધ પ્રકરણ જોડાશે</span>
-              </div>
               <div id="chapterListBody" class="ch-list"></div>
             </div>
           </div>
@@ -1147,18 +965,12 @@
           <div id="chDetailView" class="hidden space-y-3" style="min-width:0;max-width:100%;">
             <div class="sticky-subnav">
               <div class="ch-open-bar">
-                <button id="backToChaptersBtn" type="button" class="ch-back-btn">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-                  <span>પ્રકરણો</span>
-                </button>
+                <button id="backToChaptersBtn" type="button" class="ch-back-btn" aria-label="પ્રકરણોની યાદી પર પાછા"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg></button>
                 <div class="min-w-0 flex-1">
-                  <div id="openChTitle" class="text-sm font-extrabold truncate" style="color: var(--ui-primary-soft-ink);"></div>
-                  <div id="openChMeta" class="text-[11px] font-semibold" style="color: var(--ui-muted);"></div>
+                  <div id="openChTitle" class="bar-title"></div>
+                  <div id="openChMeta" class="bar-sub"></div>
                 </div>
               </div>
-
-              <!-- Linked Selected Chapters Bar stays visible right under chapter tab! -->
-              <div id="linkedChaptersBarDetail" class="hidden linked-ch-bar"></div>
 
               <!-- 5-TAB QUESTION-TYPE BAR (MOVED RIGHT BELOW CHAPTER TITLE!) -->
               <nav id="bottomDock" class="no-print bottom-dock hidden" aria-label="પ્રશ્ન પ્રકાર અને ગુણ પસંદગી">
@@ -1188,10 +1000,7 @@
                 <div id="dockMarksWrap" class="dock-marks-collapse">
                   <div class="dock-marks-inner">
                     <div class="dock-marks-content">
-                      <div class="dock-marks-head">
-                        <span>કેટલા ગુણમાં સેટ કરવા છે?</span>
-                        <span id="activeBrushText" class="mini-pill m-pill-2">2 ગુણ ચાલુ</span>
-                      </div>
+                      <span id="activeBrushText" class="hidden"></span>
                       <div class="dock-marks-grid">
                         <button type="button" data-brush="1" class="mark-brush-btn mb-1"><span class="mb-num">1</span><span class="mb-lbl">ગુણ</span></button>
                         <button type="button" data-brush="2" class="mark-brush-btn mb-2 active"><span class="mb-num">2</span><span class="mb-lbl">ગુણ</span></button>
@@ -1204,6 +1013,8 @@
                 </div>
               </nav>
             </div>
+
+            <div id="linkedChaptersBarDetail" class="hidden linked-ch-bar"></div>
 
             <!-- Section Strip -->
             <div class="space-y-1.5">
@@ -1226,14 +1037,14 @@
               </div>
               <div class="flex flex-wrap items-center justify-between gap-1.5">
                 <span id="pickerMeta" class="text-[11.5px] font-bold" style="color: var(--ui-muted);"></span>
-                <button id="clearSecBtn" type="button" class="text-[11.5px] font-extrabold cursor-pointer py-1" style="color: var(--ui-muted);">આ Section ખાલી કરો</button>
+                <button id="clearSecBtn" type="button" class="text-[12px] font-bold cursor-pointer" style="min-height:44px;color: var(--ui-muted);">આ Section ખાલી કરો</button>
               </div>
               <div id="questionPickerBody" class="q-list"></div>
             </div>
 
             <div class="flex items-center justify-between gap-2 pt-2.5 border-t" style="border-color: var(--ui-border);">
               <div id="pickedSummary" class="text-xs sm:text-sm font-extrabold">0 પ્રશ્ન • કુલ 0 ગુણ</div>
-              <button data-tab="ins" type="button" class="ui-btn ui-btn-primary" style="min-height:42px;">આગળ: સૂચનાઓ →</button>
+              <button data-tab="ins" type="button" class="ui-btn ui-btn-primary" style="min-height:44px;">આગળ: સૂચનાઓ →</button>
             </div>
           </div>
         </div>
@@ -1245,15 +1056,11 @@
               <div class="text-sm font-extrabold">દરેક Section ની સૂચના</div>
               <div class="text-[11.5px] font-semibold" style="color: var(--ui-muted);">પસંદ કરેલા પ્રશ્ન પ્રકાર મુજબ સૂચના ઓટો બને છે.</div>
             </div>
-            <button id="resetSecBtn" type="button" class="ui-btn ui-btn-subtle" style="min-height:40px;font-size:12px;">બધા ઓટો કરો</button>
+            <button id="resetSecBtn" type="button" class="ui-btn ui-btn-subtle" style="min-height:44px;font-size:12px;">બધા ઓટો કરો</button>
           </div>
           <div id="secEditList" class="space-y-2.5"></div>
-          <div class="flex flex-wrap items-center justify-between gap-2 pt-2.5 border-t" style="border-color: var(--ui-border);">
-            <label class="inline-flex items-center gap-2.5 min-h-[44px] text-xs sm:text-sm font-bold cursor-pointer">
-              <input id="inShowExplain" type="checkbox" checked class="ui-check" />
-              <span>આન્સર કી માં સમજૂતી / ગણતરી બતાવો</span>
-            </label>
-            <button data-tab="head" type="button" class="ui-btn ui-btn-primary" style="min-height:42px;">આગળ: હેડિંગ →</button>
+          <div class="flex items-center justify-end gap-2 pt-2.5 border-t" style="border-color: var(--ui-border);">
+            <button data-tab="head" type="button" class="ui-btn ui-btn-primary" style="min-height:44px;">આગળ: હેડિંગ →</button>
           </div>
         </div>
 
@@ -1266,7 +1073,7 @@
           <div class="grid grid-cols-2 gap-2.5">
             <label class="block space-y-1">
               <span class="text-[11px] font-extrabold" style="color: var(--ui-muted);">તારીખ</span>
-              <input id="inDate" type="text" value="27/12/2026" class="ui-field" />
+              <input id="inDate" type="text" value="" class="ui-field" />
             </label>
             <label class="block space-y-1">
               <span class="text-[11px] font-extrabold" style="color: var(--ui-muted);">સમય</span>
@@ -1283,13 +1090,19 @@
 
           <!-- Font Size -->
           <div class="space-y-1 pt-2 border-t" style="border-color: var(--ui-border);">
-            <div class="text-[11px] font-extrabold" style="color: var(--ui-muted);">ફોન્ટ સાઈઝ</div>
+            <div class="text-[11px] font-extrabold" style="color: var(--ui-muted);">પ્રિન્ટ સાઈઝ</div>
             <div class="grid grid-cols-3 gap-2">
-              <button data-density="compact" type="button" class="den-btn ui-btn" style="padding:0 6px;">9pt</button>
-              <button data-density="standard" type="button" class="den-btn ui-btn" style="padding:0 6px;">9.8pt</button>
-              <button data-density="large" type="button" class="den-btn ui-btn" style="padding:0 6px;">10.8pt</button>
+              <button data-density="compact" type="button" class="den-btn ui-btn" style="padding:0 6px;">Compact</button>
+              <button data-density="standard" type="button" class="den-btn ui-btn" style="padding:0 6px;">Standard</button>
+              <button data-density="large" type="button" class="den-btn ui-btn" style="padding:0 6px;">Large</button>
             </div>
           </div>
+
+          <!-- Answer explanation -->
+          <label class="inline-flex items-center gap-2.5 min-h-[44px] text-xs sm:text-sm font-bold cursor-pointer">
+            <input id="inShowExplain" type="checkbox" checked class="ui-check" />
+            <span>આન્સર કી માં સમજૂતી / ગણતરી બતાવો</span>
+          </label>
 
           <!-- Full Watermark Customization -->
           <div class="rounded-xl p-2.5 space-y-2.5 border" style="background:var(--ui-subtle);border-color:var(--ui-border);">
@@ -1298,7 +1111,7 @@
                 <input id="inWmEnabled" type="checkbox" checked class="ui-check" />
                 <span>વોટરમાર્ક ચાલુ રાખો</span>
               </label>
-              <span id="wmReadout" class="text-[11px] font-extrabold tabular-nums" style="color: var(--ui-muted);">4%</span>
+              <span id="wmReadout" class="text-[11px] font-extrabold tabular-nums" style="color: var(--ui-muted);">3.5%</span>
             </div>
             <div id="wmControlsBody" class="space-y-2">
               <label class="block space-y-1">
@@ -1306,13 +1119,13 @@
                 <input id="inWmText" type="text" placeholder="દા.ત. શુભમ સ્કૂલ / તમારી સ્કૂલનું નામ" class="ui-field" />
               </label>
               <div class="grid grid-cols-3 gap-1.5">
-                <button data-wm-size="28" type="button" class="wm-size-btn ui-btn" style="min-height:38px;padding:0 6px;font-size:12px;">નાનો</button>
-                <button data-wm-size="38" type="button" class="wm-size-btn ui-btn" style="min-height:38px;padding:0 6px;font-size:12px;">મધ્યમ</button>
-                <button data-wm-size="48" type="button" class="wm-size-btn ui-btn" style="min-height:38px;padding:0 6px;font-size:12px;">મોટો</button>
+                <button data-wm-size="28" type="button" class="wm-size-btn ui-btn" style="min-height:44px;padding:0 6px;font-size:12px;">નાનો</button>
+                <button data-wm-size="38" type="button" class="wm-size-btn ui-btn" style="min-height:44px;padding:0 6px;font-size:12px;">મધ્યમ</button>
+                <button data-wm-size="48" type="button" class="wm-size-btn ui-btn" style="min-height:44px;padding:0 6px;font-size:12px;">મોટો</button>
               </div>
               <div class="flex items-center gap-2">
                 <span class="text-[11px] font-bold shrink-0" style="color: var(--ui-muted);">ઘાટ્ટાપણું</span>
-                <input id="inWm" type="range" min="0" max="20" value="4" class="ui-slider w-full" />
+                <input id="inWm" type="range" min="0" max="20" step="0.5" value="3.5" class="ui-slider w-full" />
               </div>
             </div>
           </div>
@@ -1326,7 +1139,7 @@
       <div class="sheets-grid">
         <div class="sheet-wrap">
           <div class="no-print sheet-caption">
-            <span>પેજ 1 / 2 — પ્રશ્નપત્ર (A4)</span>
+            <span>પ્રશ્નપત્ર (A4)</span>
             <div class="flex items-center gap-2">
               <span id="p1CapMarks">પ્રકરણ : — • કુલ ગુણ : 0</span>
               <button type="button" id="zoomToggleBtn" class="zoom-pill">100% ઝૂમ</button>
@@ -1336,7 +1149,7 @@
             <div class="a4-scale-box" id="sb1">
               <article class="a4-sheet" id="sheet1">
                 <div class="a4-border-frame">
-                  <div class="a4-watermark" id="wm1" style="opacity: 0.04;">શુભમ સ્કૂલ</div>
+                  <div class="a4-watermark" id="wm1" style="opacity: 0.035;">શુભમ સ્કૂલ</div>
                   <div class="a4-content print-body">
                     <header class="exam-header">
                       <div class="exam-school" id="outSchool">શુભમ સ્કૂલ</div>
@@ -1347,7 +1160,7 @@
                           <div>વિષય : <span id="outSubMeta">ભૌતિક વિજ્ઞાન</span></div>
                         </div>
                         <div style="text-align:right;">
-                          <div>તારીખ : <span id="outDate">27/12/2026</span></div>
+                          <div>તારીખ : <span id="outDate"></span></div>
                           <div>સમય : <span id="outTime">1 કલાક</span> &nbsp;|&nbsp; કુલ ગુણ : <strong id="outMarks">0</strong></div>
                         </div>
                       </div>
@@ -1368,14 +1181,14 @@
 
         <div class="sheet-wrap">
           <div class="no-print sheet-caption">
-            <span>પેજ 2 / 2 — સંપૂર્ણ આન્સર કી (નવું પેજ)</span>
+            <span>સંપૂર્ણ આન્સર કી</span>
             <span>પ્રિન્ટમાં અલગ પેજ</span>
           </div>
           <div class="a4-viewport" id="vp2">
             <div class="a4-scale-box" id="sb2">
               <article class="a4-sheet" id="sheet2">
                 <div class="a4-border-frame">
-                  <div class="a4-watermark" id="wm2" style="opacity: 0.04;">શુભમ સ્કૂલ</div>
+                  <div class="a4-watermark" id="wm2" style="opacity: 0.035;">શુભમ સ્કૂલ</div>
                   <div class="a4-content print-body">
                     <header class="exam-header">
                       <div class="exam-school" id="outSchool2">શુભમ સ્કૂલ</div>
@@ -1386,7 +1199,7 @@
                           <div>વિષય : <span id="outSubMeta2">ભૌતિક વિજ્ઞાન</span></div>
                         </div>
                         <div style="text-align:right;">
-                          <div>તારીખ : <span id="outDate2">27/12/2026</span></div>
+                          <div>તારીખ : <span id="outDate2"></span></div>
                           <div>કુલ ગુણ : <strong id="outMarks2">0</strong></div>
                         </div>
                       </div>
@@ -1423,15 +1236,15 @@
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
           <label class="block space-y-1">
             <span class="text-[11px] font-extrabold" style="color: var(--ui-muted);">ધોરણ</span>
-            <select id="ocrPackSelect" class="ui-field" style="min-height:42px;font-size:13px;"></select>
+            <select id="ocrPackSelect" class="ui-field" style="min-height:44px;font-size:13px;"></select>
           </label>
           <label class="block space-y-1">
             <span class="text-[11px] font-extrabold" style="color: var(--ui-muted);">વિષય</span>
-            <select id="ocrSubjSelect" class="ui-field" style="min-height:42px;font-size:13px;"></select>
+            <select id="ocrSubjSelect" class="ui-field" style="min-height:44px;font-size:13px;"></select>
           </label>
           <label class="block space-y-1 col-span-2 sm:col-span-1">
             <span class="text-[11px] font-extrabold" style="color: var(--ui-muted);">પ્રકરણ ક્રમ</span>
-            <select id="ocrChSelect" class="ui-field" style="min-height:42px;font-size:13px;"></select>
+            <select id="ocrChSelect" class="ui-field" style="min-height:44px;font-size:13px;"></select>
           </label>
         </div>
 
@@ -1469,8 +1282,8 @@
       </div>
 
       <div class="ocr-modal-foot">
-        <button id="ocrCancelBtn" type="button" class="ui-btn ui-btn-subtle" style="min-height:42px;">રદ કરો</button>
-        <button id="ocrImportBtn" type="button" class="ui-btn ui-btn-primary" style="min-height:42px;" disabled>પ્રકરણમાં ઉમેરો (0)</button>
+        <button id="ocrCancelBtn" type="button" class="ui-btn ui-btn-subtle" style="min-height:44px;">રદ કરો</button>
+        <button id="ocrImportBtn" type="button" class="ui-btn ui-btn-primary" style="min-height:44px;" disabled>પ્રકરણમાં ઉમેરો (0)</button>
       </div>
     </div>
   </div>
@@ -1483,15 +1296,15 @@
           <h3 id="histModalTitle" class="text-base font-extrabold" style="color: var(--ui-ink);">જનરેટ કરેલા પેપર હિસ્ટ્રી</h3>
           <p class="text-[11px] font-semibold" style="color: var(--ui-muted);">કુલ પેપર: <span id="histCountLbl">0</span> • PDF બટન દબાવી રાખવાથી આ હિસ્ટ્રી ખુલે છે</p>
         </div>
-        <button id="closeHistModalBtn" type="button" aria-label="બંધ કરો" class="ui-icon-btn" style="min-width:38px;min-height:38px;">✕</button>
+        <button id="closeHistModalBtn" type="button" aria-label="બંધ કરો" class="ui-icon-btn" style="min-width:44px;min-height:44px;">✕</button>
       </div>
       <div class="ocr-modal-body">
         <div id="histList" class="ocr-preview-list" style="max-height:55vh;"></div>
         <div id="histEmpty" class="hidden text-center py-8 text-xs font-bold" style="color: var(--ui-muted);">હજી સુધી કોઈ પેપર PDF જનરેટ કરવામાં આવ્યું નથી.</div>
       </div>
       <div class="ocr-modal-foot">
-        <button id="clearHistBtn" type="button" class="ui-btn ui-btn-subtle" style="min-height:40px;color:#dc2626;">બધું સાફ કરો</button>
-        <button id="doneHistBtn" type="button" class="ui-btn ui-btn-primary" style="min-height:40px;">બંધ કરો</button>
+        <button id="clearHistBtn" type="button" class="ui-btn ui-btn-subtle" style="min-height:44px;color:#dc2626;">બધું સાફ કરો</button>
+        <button id="doneHistBtn" type="button" class="ui-btn ui-btn-primary" style="min-height:44px;">બંધ કરો</button>
       </div>
     </div>
   </div>
@@ -1629,11 +1442,11 @@
       qFilter: 'mcq',
       brushMarks: 2,
       school: 'શુભમ સ્કૂલ',
-      date: '27/12/2026',
+      date: new Date().toLocaleDateString('en-GB'),
       time: '1 કલાક',
       extraNote: '',
       density: 'compact',
-      wm: 4,
+      wm: 3.5,
       wmOn: true,
       wmText: '',
       wmSize: 38,
@@ -1641,6 +1454,7 @@
       dark: false,
       zoom100: false,
       qSearch: '',
+      packFilter: 'all',
       autoPreset: 50,
       autoScope: 'all',
       orderCounter: 1
@@ -1860,7 +1674,8 @@
       const el = $('netStatusPill');
       if (!el) return;
       el.classList.toggle('offline', !online);
-      el.textContent = online ? '● ઓનલાઇન • ઓફલાઇન રેડી' : '● ઓફલાઇન મોડ';
+      el.setAttribute('aria-label', online ? 'ઓનલાઇન' : 'ઓફલાઇન મોડ');
+      el.title = online ? 'ઓનલાઇન' : 'ઓફલાઇન મોડ';
     }
 
     function showSyncMsg(text) {
@@ -2045,6 +1860,16 @@
     }
 
     // ==================== UI RENDERERS ====================
+    const PACK_GROUPS = [
+      { id: 'all', label: 'બધા' }, { id: 'primary', label: 'પ્રાથમિક' }, { id: 'secondary', label: 'માધ્યમિક' },
+      { id: 's11', label: '11 સાયન્સ' }, { id: 's12', label: '12 સાયન્સ' }, { id: 'comm', label: 'કોમર્સ & સ્પર્ધાત્મક' }
+    ];
+    function packGroup(id) {
+      if (id === 'std1_4' || id === 'std5_8') return 'primary';
+      if (id === 'std9_10') return 'secondary';
+      if (id === 'std11_12_commerce' || id === 'gujcet_neet') return 'comm';
+      return id.startsWith('std12') ? 's12' : 's11';
+    }
     function renderPackCards() {
       const manifestPacks = (st.manifest && st.manifest.packs) ? st.manifest.packs : [];
       const allIds = [...new Set([...manifestPacks.map(p => p.id), ...Object.keys(st.localPacks)])]
@@ -2063,72 +1888,66 @@
         return 0;
       });
       const cards = [];
+      const counts = {};
+      allIds.forEach(id => { const g = packGroup(id); counts[g] = (counts[g] || 0) + 1; });
+      $('packFilterStrip').innerHTML = PACK_GROUPS.map(g =>
+        `<button type="button" data-pack-filter="${g.id}" aria-pressed="${st.packFilter === g.id}" class="filter-chip ${st.packFilter === g.id ? 'active' : ''}">${g.label}${g.id === 'all' ? ` (${allIds.length})` : ''}</button>`).join('');
 
-      allIds.forEach(id => {
+      allIds.filter(id => st.packFilter === 'all' || packGroup(id) === st.packFilter).forEach(id => {
         const mp = manifestPacks.find(x => x.id === id);
         const lp = st.localPacks[id];
-        const isDownloaded = !!lp;
         const isLegacy = (id === 'std12_science' || id === 'std11_science') && !mp;
-        const hasUpdate = isDownloaded && mp && lp.version !== mp.version;
+        const hasUpdate = lp && mp && lp.version !== mp.version;
         const isBusy = st.downloadingId === id;
-        const title = (mp && mp.title) || (lp && lp.title) || id;
-        const ver = isDownloaded ? lp.version : (mp ? mp.version : '1.0.0');
-        const subjects = mp ? mp.subjectNames.join(' • ') : lp.subjects.map(s => s.name).join(' • ');
-        const qCount = mp ? mp.questionsCount : lp.questions.length;
+        const full = (mp && mp.title) || (lp && lp.title) || id;
+        const [std, subj] = full.split(' — ');
+        const isExam = id === 'gujcet_neet';
+        const name = isExam ? std : (subj || std);
+        const qCount = lp ? lp.questions.length : mp.questionsCount;
         const chCount = mp ? mp.chaptersCount : lp.subjects.reduce((a, s) => a + s.chapters.length, 0);
-        const sizeKB = mp ? mp.sizeKB : 0;
-
-        let statusBadge = `<span class="mini-pill">ડાઉનલોડ બાકી</span>`;
-        if (isLegacy) statusBadge = `<span class="mini-pill warn">જૂનું પેક</span>`;
-        else if (hasUpdate) statusBadge = `<span class="mini-pill warn">અપડેટ v${esc(mp.version)}</span>`;
-        else if (isDownloaded) statusBadge = `<span class="mini-pill ok">✓ ઓફલાઇન રેડી</span>`;
-
+        const tile = isExam ? 'MCQ' : ((full.match(/\d+\s*(?:થી|–|-)\s*\d+|\d+/) || ['•'])[0].replace(/\s*(?:થી|-)\s*/, '–'));
+        let status = mp && mp.sizeKB ? `${mp.sizeKB} KB` : '';
+        if (isBusy) status = `<span class="rdy">ડાઉનલોડ ${st.downloadPct}%</span>`;
+        else if (isLegacy) status = '<span class="upd">જૂનું પેક</span>';
+        else if (hasUpdate) status = '<span class="upd">નવું અપડેટ</span>';
+        else if (lp) status = '<span class="rdy">ઓફલાઇન રેડી</span>';
+        const lead = !isExam && subj ? `${std.replace('ધોરણ ', 'ધો. ')} • ` : '';
         cards.push(`
-          <div class="pack-card ${isDownloaded ? 'downloaded' : ''} ${hasUpdate ? 'has-update' : ''}">
-            <div class="flex items-start justify-between gap-2">
-              <div class="min-w-0">
-                <div class="text-sm font-extrabold">${esc(title)}</div>
-                <div class="text-[11px] font-semibold mt-0.5" style="color: var(--ui-muted);">${esc(subjects)}</div>
-              </div>
-              ${statusBadge}
-            </div>
-            <div class="flex flex-wrap items-center gap-2 text-[11px] font-bold" style="color: var(--ui-muted);">
-              <span>${chCount} પ્રકરણ</span>•<span>${qCount} પ્રશ્નો</span>${sizeKB ? `•<span>~${sizeKB} KB</span>` : ''}•<span>v${esc(ver)}</span>
-            </div>
-            ${isBusy ? `
-              <div class="space-y-1">
-                <div class="pack-progress-track"><div class="pack-progress-fill" style="width:${st.downloadPct}%"></div></div>
-                <div class="text-[11px] font-bold" style="color: var(--ui-primary-soft-ink);">ડાઉનલોડ થઈ રહ્યું છે... ${st.downloadPct}%</div>
-              </div>` : `
-              <div class="flex flex-wrap items-center gap-2 pt-0.5">
-                ${isDownloaded ? `
-                  <button type="button" data-open-pack="${esc(id)}" class="ui-btn ui-btn-primary flex-1" style="min-height:42px;">ખોલો →</button>
-                  ${hasUpdate ? `<button type="button" data-dl-pack="${esc(id)}" class="ui-btn ui-btn-success" style="min-height:42px;">અપડેટ</button>` : ''}
-                  <button type="button" data-del-pack="${esc(id)}" class="ui-btn ui-btn-danger" style="min-height:42px;padding:0 10px;font-size:12px;">હટાવો</button>
-                ` : `
-                  <button type="button" data-dl-pack="${esc(id)}" class="ui-btn ui-btn-primary flex-1" style="min-height:42px;">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                    <span>ડાઉનલોડ કરી ખોલો</span>
-                  </button>
-                `}
-              </div>`}
+          <div class="pack-card ${lp ? 'downloaded' : ''}">
+            <button type="button" class="pack-main" ${lp ? 'data-open-pack' : 'data-dl-pack'}="${esc(id)}" ${isBusy ? 'disabled' : ''} aria-label="${esc(full)} ${lp ? 'ખોલો' : 'ડાઉનલોડ કરી ખોલો'}">
+              <span class="pack-tile">${tile}</span>
+              <span class="min-w-0 flex-1" style="display:block;">
+                <span class="pack-name" style="display:block;">${esc(name)}</span>
+                <span class="pack-meta" style="display:block;">${status}${status ? ' • ' : ''}${esc(lead)}${chCount} પ્રકરણ • ${qCount} પ્રશ્નો</span>
+              </span>
+              ${lp ? '' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--ui-muted);flex-shrink:0;margin-right:8px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>'}
+            </button>
+            ${hasUpdate && !isBusy ? `<button type="button" data-dl-pack="${esc(id)}" class="pack-act upd" aria-label="${esc(full)} અપડેટ કરો" title="અપડેટ કરો"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>` : ''}
+            ${lp && !isBusy ? `<button type="button" data-del-pack="${esc(id)}" class="pack-act" aria-label="${esc(full)} ફોનમાંથી હટાવો" title="ફોનમાંથી હટાવો"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg></button>` : ''}
+            ${isBusy ? `<div class="pack-progress-track"><div class="pack-progress-fill" style="width:${st.downloadPct}%"></div></div>` : ''}
           </div>`);
       });
 
-      $('packCardsBody').innerHTML = cards.join('') || `<div class="pack-card text-center text-xs font-bold" style="color:var(--ui-muted);">ડેટા પેક લોડ થઈ રહ્યા છે...</div>`;
-
-      $('packCardsBody').querySelectorAll('[data-dl-pack]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const mp = (st.manifest.packs || []).find(x => x.id === btn.dataset.dlPack);
-          if (mp) downloadPack(mp);
-        });
-      });
-      $('packCardsBody').querySelectorAll('[data-open-pack]').forEach(btn => {
-        btn.addEventListener('click', () => openPack(btn.dataset.openPack));
-      });
-      $('packCardsBody').querySelectorAll('[data-del-pack]').forEach(btn => {
-        btn.addEventListener('click', () => deletePack(btn.dataset.delPack));
-      });
+      const box = $('packCardsBody');
+      box.innerHTML = cards.join('') || '<div class="text-center text-xs" style="color:var(--ui-muted);padding:24px 8px;line-height:1.6;">અહીં હજી કોઈ પેક નથી.</div>';
+      $('packFilterStrip').querySelectorAll('[data-pack-filter]').forEach(b => b.addEventListener('click', () => {
+        const x = $('packFilterStrip').scrollLeft;
+        st.packFilter = b.dataset.packFilter; renderPackCards();
+        $('packFilterStrip').scrollLeft = x;
+      }));
+      box.querySelectorAll('[data-dl-pack]').forEach(btn => btn.addEventListener('click', async () => {
+        const mp = manifestPacks.find(x => x.id === btn.dataset.dlPack);
+        if (!mp || st.downloadingId) return;
+        const isNew = !st.localPacks[mp.id];
+        await downloadPack(mp);
+        if (isNew && st.localPacks[mp.id] && st.view === 'packs') openPack(mp.id);
+      }));
+      box.querySelectorAll('[data-open-pack]').forEach(btn => btn.addEventListener('click', () => openPack(btn.dataset.openPack)));
+      box.querySelectorAll('[data-del-pack]').forEach(btn => btn.addEventListener('click', () => {
+        const p = st.localPacks[btn.dataset.delPack];
+        const own = p.questions.filter(q => q.source === 'pdf-ocr').length;
+        if (confirm(`"${p.title}" ફોનમાંથી હટાવવું છે?${own ? `\nતમારા PDF માંથી ઉમેરેલા ${own} પ્રશ્નો પણ કાયમ માટે જતા રહેશે.` : ''}`)) deletePack(p.id);
+      }));
     }
 
     function renderLinkedChaptersBar(containerId) {
@@ -2137,8 +1956,8 @@
       const chNums = selectedChapterNumbers();
       if (!chNums.length) { el.classList.add('hidden'); return; }
       el.classList.remove('hidden');
-      el.innerHTML = `<span>પસંદ કરેલા પ્રકરણો (${chNums.length}) :</span>` +
-        chNums.map(n => `<button type="button" data-jump-ch="${n}" class="linked-ch-pill">પ્રકરણ ${n}</button>`).join('');
+      el.innerHTML = `<span>પસંદ પ્રકરણ :</span>` +
+        chNums.map(n => `<button type="button" data-jump-ch="${n}" class="linked-ch-pill" aria-label="પ્રકરણ ${n} ખોલો">${n}</button>`).join('');
       el.querySelectorAll('[data-jump-ch]').forEach(b => {
         b.addEventListener('click', () => {
           st.chNum = Number(b.dataset.jumpCh);
@@ -2155,7 +1974,8 @@
       const p = activePack(), sub = activeSubject();
       if (!p || !sub) return;
       $('activePackTitle').textContent = p.title;
-      $('activePackSub').textContent = `ઓફલાઇન v${p.version} • ${p.subjects.length} વિષય`;
+      $('activePackSub').textContent = `${sub.chapters.length} પ્રકરણ • ${subjectQuestions().length} પ્રશ્નો • v${p.version}`;
+      $('subjectChipStrip').classList.toggle('hidden', p.subjects.length < 2);
       $('subjectChipStrip').innerHTML = p.subjects.map(s =>
         `<button type="button" data-pick-sub="${esc(s.id)}" class="subj-chip ${s.id === sub.id ? 'active' : ''}">${esc(s.name)}</button>`
       ).join('');
@@ -2236,14 +2056,9 @@
         const items = selected.filter(q => q.cat === c);
         const cnt = items.length;
         const mrk = items.reduce((s, q) => s + qMarks(q), 0);
-        return `
-          <div class="sb-col ${cnt > 0 ? 'has-val' : ''}">
-            <span class="sb-lbl">${CAT_SHORT[c]}</span>
-            <span class="sb-cnt tabular-nums">${cnt}</span>
-            <span class="sb-mrk tabular-nums">${mrk} ગુણ</span>
-          </div>`;
+        return `<span class="sb-col ${cnt > 0 ? 'has-val' : ''}" title="${CAT_LABELS[c]}: ${cnt} પ્રશ્ન, ${mrk} ગુણ">${CAT_SHORT[c]} <b class="tabular-nums">${cnt}</b></span>`;
       }).join('');
-      html += `<div class="sb-total"><span class="sb-lbl">કુલ</span><span class="sb-cnt tabular-nums">${totalM}</span><span class="sb-mrk">ગુણ</span></div>`;
+      html += `<span class="sb-total" title="કુલ ગુણ">કુલ <b class="tabular-nums">${totalM}</b></span>`;
 
       $('topScoreboard').innerHTML = html;
       $('pickedSummary').textContent = `${selected.length} પ્રશ્ન • કુલ ${totalM} ગુણ`;
@@ -2263,7 +2078,7 @@
 
       const activeBadge = $('activeBrushText');
       activeBadge.textContent = `${st.brushMarks} ગુણ ચાલુ`;
-      activeBadge.className = `mini-pill m-pill-${st.brushMarks}`;
+      activeBadge.className = 'hidden';
     }
 
     function switchTab(name) {
@@ -2272,8 +2087,8 @@
       $('tab-' + name).classList.remove('hidden');
       document.querySelectorAll('.tab-btn').forEach(b => {
         const on = b.dataset.tab === name;
-        b.style.background = on ? 'var(--ui-primary)' : 'var(--ui-surface)';
-        b.style.color = on ? '#FFFFFF' : 'var(--ui-muted)';
+        b.classList.toggle('active', on);
+        if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
       });
       syncBottomDock();
     }
@@ -2395,8 +2210,8 @@
               <span class="mini-pill">${sec.manualTitle ? 'જાતે' : 'ઓટો'}</span>
             </div>
             <div class="flex items-center gap-1.5">
-              ${sec.manualTitle ? `<button data-auto-sec="${sec.id}" type="button" class="ui-btn ui-btn-subtle" style="min-height:36px;font-size:11.5px;padding:0 10px;">ઓટો કરો</button>` : ''}
-              ${SECTIONS.length > 1 ? `<button data-del-sec="${sec.id}" type="button" class="ui-btn ui-btn-danger" style="min-height:36px;font-size:11.5px;padding:0 10px;">કાઢો</button>` : ''}
+              ${sec.manualTitle ? `<button data-auto-sec="${sec.id}" type="button" class="ui-btn ui-btn-subtle" style="min-height:44px;font-size:11.5px;padding:0 10px;">ઓટો કરો</button>` : ''}
+              ${SECTIONS.length > 1 ? `<button data-del-sec="${sec.id}" type="button" class="ui-btn ui-btn-danger" style="min-height:44px;font-size:11.5px;padding:0 10px;">કાઢો</button>` : ''}
             </div>
           </div>
           <input type="text" data-sec-in="${sec.id}" value="${esc(sec.title)}" class="ui-field" />
@@ -2436,6 +2251,27 @@
       return { opt: '—', val: s };
     }
 
+    function mcqOptHtml(o) {
+      const m = String(o).match(/^\s*(\([A-D]\))\s*([\s\S]*)$/);
+      return m ? `<span class="mcq-opt"><span class="ol">${m[1]}</span><span class="ot">${fmtMath(m[2])}</span></span>` : `<span class="mcq-opt"><span class="ot">${fmtMath(o)}</span></span>`;
+    }
+    // One step per line in the answer key: given -> formula -> calculation -> answer
+    function akLines(raw) {
+      return String(raw || '')
+        .replace(/([.;।)\]])\s+(?=(?:પગલું\s*\d+|આપેલ(?:\s+માહિતી)?|સૂત્ર|ગણતરી|ચકાસણી)\s*[:(])/g, '$1\n')
+        .replace(/([.;।])\s+(?=(?:જવાબ|તેથી)\s*[:,])/g, '$1\n')
+        .replace(/([.;:])\s+(?=\([1-9a-e]\)\s)/g, '$1\n')
+        .replace(/\n\s*\n+/g, '\n').trim();
+    }
+    // Some packs repeat the whole answer inside the explanation; print it once only
+    function expForKey(it) {
+      const plain = t => String(t || '').replace(/[\s.।]+/g, '');
+      let e = String(it.exp || '').replace(/^\s*સાચો જવાબ\s*:\s*/, '').trim();
+      const a = String(it.ans || '').trim();
+      if (!e || plain(a).includes(plain(e))) return '';
+      if (a.length > 40 && e.startsWith(a)) e = e.slice(a.length).replace(/^[\s.।]+/, '');
+      return e;
+    }
     function renderAnswerBlock(list, sec) {
       const allShort = list.every(it => !isVariableMark(it.cat));
       const allMcq = list.every(it => it.cat === 'mcq');
@@ -2458,9 +2294,9 @@
         return html + `<table class="ak-table ak-split-table"><thead><tr><th style="width:24pt;">ક્રમ</th><th style="width:34pt;">વિકલ્પ</th><th>જવાબ</th><th class="ak-mid-div" style="width:24pt;">ક્રમ</th><th style="width:34pt;">વિકલ્પ</th><th>જવાબ</th></tr></thead><tbody>${rows}</tbody></table>`;
       }
       if (allShort && !st.showExplain) {
-        return html + `<div class="ak-compact-grid">` + list.map((it, i) => `<div class="ak-compact-cell"><strong>${i + 1}.</strong><span>${fmtMath(it.ans)}</span></div>`).join('') + `</div>`;
+        return html + `<div class="ak-compact-grid">` + list.map((it, i) => `<div class="ak-compact-cell"><strong>${i + 1}.</strong> <span>${fmtMath(it.ans)}</span></div>`).join('') + '<div class="ak-compact-cell"></div>'.repeat((3 - list.length % 3) % 3) + `</div>`;
       }
-      return html + `<table class="ak-table"><thead><tr><th style="width:26pt;text-align:center;">ક્રમ</th><th>સાચો જવાબ${st.showExplain ? ' અને સંપૂર્ણ સમજૂતી / ગણતરી' : ''}</th><th style="width:34pt;text-align:center;">ગુણ</th></tr></thead><tbody>${list.map((it, i) => `<tr><td class="ak-no">${i + 1}</td><td class="ak-ans"><div>${fmtMath(it.ans)}</div>${st.showExplain && it.exp ? `<div class="ak-exp"><strong>સમજૂતી :</strong> ${fmtMath(it.exp)}</div>` : ''}</td><td class="ak-marks">${qMarks(it)}</td></tr>`).join('')}</tbody></table>`;
+      return html + `<table class="ak-table"><thead><tr><th style="width:26pt;text-align:center;">ક્રમ</th><th>સાચો જવાબ${st.showExplain ? ' અને સંપૂર્ણ સમજૂતી / ગણતરી' : ''}</th><th style="width:34pt;text-align:center;">ગુણ</th></tr></thead><tbody>${list.map((it, i) => `<tr><td class="ak-no">${i + 1}</td><td class="ak-ans${isVariableMark(it.cat) ? ' ak-long' : ''}"><div>${fmtMath(akLines(it.ans))}</div>${st.showExplain && expForKey(it) ? `<div class="ak-exp"><strong>સમજૂતી :</strong> ${fmtMath(akLines(expForKey(it)))}</div>` : ''}</td><td class="ak-marks">${qMarks(it)}</td></tr>`).join('')}</tbody></table>`;
     }
 
     function renderPaper() {
@@ -2489,10 +2325,10 @@
       $('outMarks').textContent = totalM;
       $('outMarks2').textContent = totalM;
       $('footLeft1').textContent = `${st.school} — ${stdLabel} ${subLabel}`;
-      $('footLeft2').textContent = `આન્સર કી • ${st.school}`;
+      $('footLeft2').textContent = `${st.school} — ${stdLabel} ${subLabel}`;
 
       const wmText = (st.wmText || '').trim() || (st.school || '').split(',')[0];
-      const wmOpacity = st.wmOn ? (st.wm / 100).toFixed(2) : '0';
+      const wmOpacity = st.wmOn ? (st.wm / 100).toFixed(3) : '0';
       $('wm1').textContent = wmText; $('wm2').textContent = wmText;
       $('wm1').style.opacity = wmOpacity; $('wm2').style.opacity = wmOpacity;
       $('wm1').style.fontSize = st.wmSize + 'pt'; $('wm2').style.fontSize = st.wmSize + 'pt';
@@ -2500,9 +2336,7 @@
       $('wmReadout').textContent = st.wmOn ? (st.wm + '%') : 'બંધ';
       document.querySelectorAll('.wm-size-btn').forEach(b => {
         const on = Number(b.dataset.wmSize) === st.wmSize;
-        b.style.background = on ? 'var(--ui-primary)' : 'var(--ui-surface)';
-        b.style.color = on ? '#FFFFFF' : 'var(--ui-ink)';
-        b.style.borderColor = on ? 'var(--ui-primary)' : 'var(--ui-border-strong)';
+        b.classList.toggle('seg-on', on);
       });
 
       if (st.extraNote.trim()) {
@@ -2517,9 +2351,7 @@
       pc.classList.add('density-' + st.density);
       document.querySelectorAll('.den-btn').forEach(b => {
         const on = b.dataset.density === st.density;
-        b.style.background = on ? 'var(--ui-primary)' : 'var(--ui-surface)';
-        b.style.color = on ? '#FFFFFF' : 'var(--ui-ink)';
-        b.style.borderColor = on ? 'var(--ui-primary)' : 'var(--ui-border-strong)';
+        b.classList.toggle('seg-on', on);
       });
 
       let pHtml = '', aHtml = '';
@@ -2551,7 +2383,7 @@
               const m = qMarks(it);
               const showIndMark = !uniform || isVariableMark(it.cat);
               const noSep = useTwoCol && rIdx >= lastRowStart ? ' mcq-no-sep' : '';
-              return `<div class="mcq-item${noSep}"><div class="mcq-qtext"><span><strong>${num}.</strong> ${fmtMath(it.q)}</span>${showIndMark ? `<span class="sec-marks">[${m}]</span>` : ''}</div><div class="mcq-opts ${getMcqOptsClass(it.opts, useTwoCol)}">${it.opts.map(o => `<span class="mcq-opt">${fmtMath(o)}</span>`).join('')}</div></div>`;
+              return `<div class="mcq-item${noSep}"><div class="mcq-qtext"><span><strong>${num}.</strong> ${fmtMath(it.q)}</span>${showIndMark ? `<span class="sec-marks">[${m}]</span>` : ''}</div><div class="mcq-opts ${getMcqOptsClass(it.opts, useTwoCol)}">${it.opts.map(mcqOptHtml).join('')}</div></div>`;
             }).join('');
             pHtml += useTwoCol ? `<div class="mcq-two-col">${itemsHtml}</div>` : itemsHtml;
           } else {
@@ -2579,10 +2411,11 @@
       const icon = st.dark ? SUN_SVG : MOON_SVG;
       $('themeBtn').innerHTML = icon;
       $('themeBtnMob').innerHTML = icon;
+      document.querySelector('meta[name="theme-color"]').content = st.dark ? '#171E29' : '#FFFFFF';
     }
 
     // ==================== EVENT BINDINGS ====================
-    document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { switchTab(b.dataset.tab); resetTopScroll(); }));
     $('checkUpdatesBtn').addEventListener('click', () => loadManifest(true));
     $('backToPacksBtn').addEventListener('click', () => { st.view = 'packs'; renderViewState(); resetTopScroll(); });
     $('backToChaptersBtn').addEventListener('click', () => { st.view = 'chapters'; renderViewState(); resetTopScroll(); });
@@ -2656,12 +2489,11 @@
     }
 
     function syncAutoPaperBar() {
-      document.querySelectorAll('[data-auto-preset]').forEach(b => {
-        b.classList.toggle('active', Number(b.dataset.autoPreset) === st.autoPreset);
-      });
-      document.querySelectorAll('[data-auto-scope]').forEach(b => {
-        b.classList.toggle('active', b.dataset.autoScope === st.autoScope);
-      });
+      $('autoPresetSel').value = String(st.autoPreset);
+      const sel = st.autoScope === 'selected';
+      $('autoScopeBtn').textContent = sel ? 'પસંદ કરેલા' : 'બધા પ્રકરણ';
+      $('autoScopeBtn').classList.toggle('active', sel);
+      $('autoScopeBtn').setAttribute('aria-pressed', String(sel));
     }
 
     const AUTO_BLUEPRINTS = {
@@ -2713,8 +2545,8 @@
       const tfPool = interleaveByChapter(pool.filter(q => q.cat === 'tf'));
       const secA = [];
       secA.push(...pickFrom(mcqPool, Math.max(1, Math.round(bp.obj * 0.7))));
-      secA.push(...pickFrom(fibPool, Math.round(bp.obj * 0.15)));
-      secA.push(...pickFrom(tfPool, Math.round(bp.obj * 0.15)));
+      secA.push(...pickFrom(fibPool, Math.min(bp.obj - secA.length, Math.round(bp.obj * 0.15))));
+      secA.push(...pickFrom(tfPool, Math.min(bp.obj - secA.length, Math.round(bp.obj * 0.15))));
       if (secA.length < bp.obj) {
         secA.push(...pickFrom([...mcqPool, ...fibPool, ...tfPool], bp.obj - secA.length));
       }
@@ -2734,6 +2566,8 @@
       const secD = pickSubjForMark(bp.m4, 4);
 
       const assign = (items, secId, markVal) => {
+        // keep each question type together so its instruction prints once
+        items.sort((a, b) => ALL_CATS.indexOf(a.cat) - ALL_CATS.indexOf(b.cat));
         items.forEach(q => {
           q.assignedSec = secId;
           q.customMarks = isVariableMark(q.cat) ? markVal : null;
@@ -2808,14 +2642,8 @@
       showPdfToast('✓ દરેક Section માં પ્રશ્નોનો ક્રમ શફલ થઈ ગયો!', null, false, 3500);
     }
 
-    document.querySelectorAll('[data-auto-preset]').forEach(btn => btn.addEventListener('click', () => {
-      st.autoPreset = Number(btn.dataset.autoPreset) || 50;
-      syncAutoPaperBar();
-    }));
-    document.querySelectorAll('[data-auto-scope]').forEach(btn => btn.addEventListener('click', () => {
-      st.autoScope = btn.dataset.autoScope || 'all';
-      syncAutoPaperBar();
-    }));
+    $('autoPresetSel').addEventListener('change', e => { st.autoPreset = Number(e.target.value) || 50; });
+    $('autoScopeBtn').addEventListener('click', () => { st.autoScope = st.autoScope === 'all' ? 'selected' : 'all'; syncAutoPaperBar(); });
     if ($('autoBuildBtn')) $('autoBuildBtn').addEventListener('click', generateAutoPaper);
     if ($('shufflePaperBtn')) $('shufflePaperBtn').addEventListener('click', shuffleCurrentPaper);
     if ($('qSearchInput')) {
@@ -2947,7 +2775,7 @@
         if (snap.qFilter) st.qFilter = snap.qFilter;
         if (snap.brushMarks) st.brushMarks = snap.brushMarks;
         if (typeof snap.school === 'string') { st.school = snap.school; if ($('inSchool')) $('inSchool').value = st.school; }
-        if (typeof snap.date === 'string') { st.date = snap.date; if ($('inDate')) $('inDate').value = st.date; }
+        if (typeof snap.date === 'string' && snap.date && Object.keys(selMap).length) { st.date = snap.date; if ($('inDate')) $('inDate').value = st.date; }
         if (typeof snap.time === 'string') { st.time = snap.time; if ($('inTime')) $('inTime').value = st.time; }
         if (typeof snap.extraNote === 'string') { st.extraNote = snap.extraNote; if ($('inExtraNote')) $('inExtraNote').value = st.extraNote; }
         if (snap.density) st.density = snap.density;
@@ -2971,6 +2799,13 @@
         } catch (_) {}
       }, 450);
     }
+
+    // Low-end phones may kill a hidden tab: save at once when the app goes to the background
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState !== 'hidden' || !window.__draftReady || __restoringDraft) return;
+      clearTimeout(__draftSaveTimer);
+      idbPut(STORE_META, { key: 'draftPaper', value: buildPaperSnapshot() }).catch(() => {});
+    });
 
     async function getPaperHistory() {
       try {
@@ -3024,8 +2859,8 @@
             </div>
           </div>
           <div class="flex items-center gap-1.5" style="flex-shrink:0;">
-            ${hasSnap ? `<button type="button" data-hist-open="${idx}" class="ui-btn ui-btn-primary" title="પેપર ફરી ખોલો" style="min-height:34px;padding:0 9px;font-size:11px;white-space:nowrap;">ફરી ખોલો</button>` : ''}
-            <button type="button" data-hist-del="${idx}" class="ui-icon-btn" title="ડિલીટ કરો" style="min-width:34px;min-height:34px;font-size:13px;color:#dc2626;">🗑</button>
+            ${hasSnap ? `<button type="button" data-hist-open="${idx}" class="ui-btn ui-btn-primary" title="પેપર ફરી ખોલો" style="min-height:44px;padding:0 9px;font-size:11px;white-space:nowrap;">ફરી ખોલો</button>` : ''}
+            <button type="button" data-hist-del="${idx}" class="ui-icon-btn" title="ડિલીટ કરો" style="min-width:44px;min-height:44px;font-size:13px;color:#dc2626;">🗑</button>
           </div>
         `;
         const openBtn = row.querySelector('[data-hist-open]');
@@ -3082,11 +2917,11 @@
 
       const page = document.createElement('article');
       page.className = 'a4-sheet';
-      page.style.cssText = 'transform:none !important;margin:0 !important;box-shadow:none !important;padding:7.5mm !important;box-sizing:border-box !important;width:794px !important;height:1123px !important;min-height:1123px !important;max-height:1123px !important;background:#ffffff !important;color:#000000 !important;position:relative !important;overflow:hidden !important;display:flex !important;flex-direction:column !important;font-family:"Noto Sans Gujarati","Kohinoor Gujarati","Nirmala UI","Shruti","DejaVu Sans",sans-serif !important;';
+      page.style.cssText = 'transform:none !important;margin:0 !important;box-shadow:none !important;padding:8.5mm !important;box-sizing:border-box !important;width:794px !important;height:1123px !important;min-height:1123px !important;max-height:1123px !important;background:#ffffff !important;color:#000000 !important;position:relative !important;overflow:hidden !important;display:flex !important;flex-direction:column !important;font-family:"Noto Sans Gujarati","Kohinoor Gujarati","Nirmala UI","Shruti","DejaVu Sans",sans-serif !important;';
 
       const frame = document.createElement('div');
       frame.className = 'a4-border-frame';
-      frame.style.cssText = 'position:relative;flex:1 1 auto;width:100%;height:100%;min-height:0;border:1.2pt solid #000000;padding:5.5mm 6.5mm 5mm;background:#ffffff !important;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;';
+      frame.style.cssText = 'position:relative;flex:1 1 auto;width:100%;height:100%;min-height:0;border:1.5pt solid #000000;outline:0.5pt solid #000000;outline-offset:-3.6pt;padding:5.5mm 6.5mm 5mm;background:#ffffff !important;box-sizing:border-box;display:flex;flex-direction:column;overflow:hidden;';
 
       const wmOrig = sheetEl.querySelector('.a4-watermark');
       if (wmOrig) {
@@ -3305,6 +3140,26 @@
       return pages;
     }
 
+    // The page is drawn inside an SVG image that cannot see the app's web fonts. Without the font
+    // data in it the text is re-wrapped in another font and lines overlap, so embed the local files.
+    let __fontCssPromise = null;
+    function getEmbeddedFontCss() {
+      if (!__fontCssPromise) {
+        __fontCssPromise = (async () => {
+          const base = new URL('./vendor/fonts.css', location.href);
+          let css = await (await fetch(base)).text();
+          const urls = [...new Set([...css.matchAll(/url\(["']?([^"')]+)["']?\)/g)].map(m => m[1]))];
+          for (const u of urls) {
+            const blob = await (await fetch(new URL(u, base))).blob();
+            const data = await new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = no; f.readAsDataURL(blob); });
+            css = css.split(u).join(data);
+          }
+          return css;
+        })().catch(e => { __fontCssPromise = null; throw e; });
+      }
+      return __fontCssPromise;
+    }
+
     async function renderSinglePageElToCanvas(pageEl) {
       const realW = 794;
       const realH = 1123;
@@ -3317,6 +3172,7 @@
             pixelRatio: 2,
             backgroundColor: '#ffffff',
             skipFonts: true,
+            fontEmbedCSS: await getEmbeddedFontCss(),
             cacheBust: false,
             style: {
               transform: 'none',
@@ -3509,7 +3365,7 @@
     }
     bindPdfButton($('printBtn'));
     bindPdfButton($('printBtnMob'));
-    const toggleTheme = () => { st.dark = !st.dark; applyThemeUI(); switchTab(st.tab); renderPaper(); };
+    const toggleTheme = () => { st.dark = !st.dark; try { localStorage.setItem('adp-theme', st.dark ? 'dark' : 'light'); } catch (_) {} applyThemeUI(); switchTab(st.tab); renderPaper(); };
     $('themeBtn').addEventListener('click', toggleTheme);
     $('themeBtnMob').addEventListener('click', toggleTheme);
 
@@ -3743,9 +3599,9 @@
 
       try {
         setOcrProgress(12, 'PDF રીડર લોડ થઈ રહ્યું છે...');
-        await loadExtScript('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js');
+        await loadExtScript('./vendor/ocr/pdf.min.js');
         const pdfjsLib = window.pdfjsLib;
-        pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+        pdfjsLib.GlobalWorkerOptions.workerSrc = new URL('./vendor/ocr/pdf.worker.min.js', location.href).href;
 
         const buf = await file.arrayBuffer();
         const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
@@ -3763,7 +3619,12 @@
         // If scanned PDF (almost no text) OR user enabled Deep OCR -> run Tesseract.js (guj+eng)
         if (forceOcr || fullText.replace(/\s+/g, '').length < 60) {
           setOcrProgress(58, 'સ્કેન PDF ઓળખાઈ — OCR (guj+eng) લોડ થઈ રહ્યું છે...');
-          await loadExtScript('https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js');
+          await loadExtScript('./vendor/ocr/tesseract.min.js');
+          const ocrBase = new URL('./vendor/ocr/', location.href).href;
+          const ocrWorker = await window.Tesseract.createWorker(['guj', 'eng'], 1, {
+            workerPath: ocrBase + 'tesseract.worker.min.js', corePath: ocrBase, langPath: ocrBase, workerBlobURL: false
+          });
+          try {
           const ocrPages = Math.min(pdf.numPages, 8);
           fullText = '';
           for (let p = 1; p <= ocrPages; p++) {
@@ -3773,9 +3634,10 @@
             const canvas = document.createElement('canvas');
             canvas.width = vp.width; canvas.height = vp.height;
             await page.render({ canvasContext: canvas.getContext('2d'), viewport: vp }).promise;
-            const res = await window.Tesseract.recognize(canvas, 'guj+eng');
+            const res = await ocrWorker.recognize(canvas);
             fullText += '\n' + (res.data && res.data.text ? res.data.text : '');
           }
+          } finally { await ocrWorker.terminate(); }
         }
 
         ocrState.items = parseQuestionsFromText(fullText, fallbackCh);
@@ -3787,7 +3649,7 @@
           : 'કોઈ નંબરવાળા પ્રશ્નો ન મળ્યા. Deep OCR (guj+eng) ચાલુ કરી ફરી ટ્રાય કરો.');
         renderOcrPreview();
       } catch (err) {
-        setOcrProgress(0, 'PDF સ્કેન કરવામાં ભૂલ આવી. ઇન્ટરનેટ અથવા PDF ફાઈલ ચકાસો.');
+        setOcrProgress(0, 'PDF સ્કેન ન થઈ શકી. PDF ફાઈલ ચકાસો. પહેલી વાર સ્કેન કરવા ઇન્ટરનેટ જોઈશે, પછી ઓફલાઇન ચાલશે.');
       }
     }
 
@@ -3910,7 +3772,8 @@
 
     // ==================== BOOT ====================
     async function boot() {
-      st.dark = document.documentElement.classList.contains('dark');
+      try { st.dark = localStorage.getItem('adp-theme') === 'dark'; } catch (_) {}
+      $('inDate').value = st.date;
       applyThemeUI();
       updateNetBadge();
       switchTab('qs');

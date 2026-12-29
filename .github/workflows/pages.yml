@@ -70,9 +70,11 @@ jobs:
             for (const q of qs) {
               if (!q.id || ids.has(q.id)) throw new Error(`${pm.id} duplicate/missing id: ${q.id}`);
               ids.add(q.id);
-              const stem = `${q.subject}|${q.ch}|${q.cat}|${String(q.q || '').trim().toLowerCase()}`;
+              const stem = `${q.subject}|${q.ch}|${q.cat}|${String(q.q || '').replace(/[^\p{L}\p{M}\p{N}]+/gu, '').toLowerCase()}`;
               if (stems.has(stem)) throw new Error(`${pm.id} duplicate question stem: ${q.id}`);
               stems.add(stem);
+              if (q.cat === 'mcq' && (!Array.isArray(q.opts) || q.opts.length !== 4 || !q.opts.includes(q.ans))) throw new Error(`${pm.id} MCQ answer not in options: ${q.id}`);
+              if (q.cat === 'tf' && q.ans !== 'ખરું' && q.ans !== 'ખોટું') throw new Error(`${pm.id} true/false answer must be ખરું or ખોટું: ${q.id}`);
             }
             totalQs += qs.length;
           }
@@ -86,7 +88,15 @@ jobs:
             'vendor/tailwindcss.min.js',
             'vendor/html-to-image.js',
             'vendor/html2canvas.min.js',
-            'vendor/jspdf.umd.min.js'
+            'vendor/jspdf.umd.min.js',
+            'vendor/ocr/pdf.min.js',
+            'vendor/ocr/pdf.worker.min.js',
+            'vendor/ocr/tesseract.min.js',
+            'vendor/ocr/tesseract.worker.min.js',
+            'vendor/ocr/tesseract-core-lstm.wasm.js',
+            'vendor/ocr/tesseract-core-simd-lstm.wasm.js',
+            'vendor/ocr/guj.traineddata.gz',
+            'vendor/ocr/eng.traineddata.gz'
           ];
           for (const v of reqVendor) {
             if (!fs.existsSync(path.join(pub, v))) throw new Error(`Missing vendor file: ${v}`);
@@ -94,6 +104,7 @@ jobs:
 
           // 4. Syntax-check inline <script> inside public/index.html
           const html = fs.readFileSync(path.join(pub, 'index.html'), 'utf8');
+          if (/(?:src|href)="https?:|loadExtScript\('https?:/i.test(html)) throw new Error('index.html loads an external URL!');
           const matches = [...html.matchAll(/<script(?:\s[^>]*)?>([\s\S]*?)<\/script>/gi)];
           let checked = 0;
           for (const m of matches) {
