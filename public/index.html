@@ -87,7 +87,7 @@
     .mini .m-meta { display: flex; justify-content: space-between; gap: 10px; border: solid #111; border-width: 1px 0; margin: 4px 0 6px; padding: 2px 0; font-weight: 600; white-space: nowrap; }
     .mini .m-meta span:first-child { overflow: hidden; text-overflow: ellipsis; }
     .mini .m-sec { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; white-space: nowrap; }
-    .form { flex: 1; background: var(--bg); border-radius: 24px 24px 0 0; padding: 18px 0 calc(150px + env(safe-area-inset-bottom, 0px)); position: relative; }
+    .form { flex: 1; background: var(--bg); border-radius: 24px 24px 0 0; padding: 18px 0 calc(170px + env(safe-area-inset-bottom, 0px)); position: relative; }
     .form-in { max-width: 640px; margin: 0 auto; }
     .fld { padding: 0 18px; } .fld + .fld { margin-top: 18px; }
     .fld-l { font-size: 15px; font-weight: 600; line-height: 1.5; margin-bottom: 7px; color: var(--muted); }
@@ -107,9 +107,10 @@
     .go-bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--bg); padding: 10px 18px calc(12px + env(safe-area-inset-bottom, 0px)); }
     .go-in { max-width: 604px; margin: 0 auto; }
     .go-bar .btn-main { min-height: 58px; font-size: 19px; }
-    .go-2 { display: flex; justify-content: center; gap: 8px; }
+    .go-bar .btn-line { min-height: 58px; font-size: 19px; font-weight: 700; margin-top: 8px; border: 2px solid var(--pick); }
+    .go-bar .btn-line svg { color: var(--link); }
     .notice { margin: 0 18px 16px; padding: 10px 14px; border-radius: 12px; background: var(--ok-soft); font-size: 15px; }
-    .disc { margin: 22px 18px 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
+    .disc { margin: 12px 18px 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
 
     /* ===== STUDIO: the paper itself is the editor ===== */
     .full { position: fixed; inset: 0; display: none; flex-direction: column; background: var(--bg); }
@@ -245,7 +246,7 @@
     @media (max-width: 599px) {
       .mini-wrap { height: 98px; } .form { padding-top: 14px; } .fld + .fld { margin-top: 12px; } .fld-l { margin-bottom: 4px; }
       .wrap { gap: 7px; } .wrap .opt { min-height: 44px; padding: 0 11px; font-size: 15.5px; gap: 5px; } .wrap .opt svg { width: 13px; height: 13px; }
-      .row-btn { min-height: 48px; padding-top: 4px; padding-bottom: 4px; } .marks .opt { min-height: 48px; } .go-bar .btn-main { min-height: 54px; } .go-bar { padding-bottom: calc(4px + env(safe-area-inset-bottom, 0px)); }
+      .row-btn { min-height: 48px; padding-top: 4px; padding-bottom: 4px; } .marks .opt { min-height: 48px; } .go-bar .btn { min-height: 54px; } .go-bar { padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
     }
     @media (max-height: 700px) and (max-width: 899px) { .mini-wrap { height: 0; padding: 0; } }
     @media (min-width: 900px) { #stdRow { flex-wrap: wrap; } }
@@ -475,11 +476,12 @@
       <section class="fld"><h2 class="fld-l">વિષય</h2><div id="subRow" class="wrap" role="group" aria-label="વિષય"></div></section>
       <section class="fld"><h2 class="fld-l">પ્રકરણ</h2><button id="chBtn" type="button" class="row-btn"><span id="chText"></span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></section>
       <section class="fld"><h2 class="fld-l">કુલ ગુણ</h2><div id="marksRow" class="marks" role="group" aria-label="કુલ ગુણ"><button type="button" class="opt num" data-marks="20">20</button><button type="button" class="opt num" data-marks="25">25</button><button type="button" class="opt num" data-marks="50">50</button><button type="button" class="opt num" data-marks="80">80</button><button type="button" class="opt num" data-marks="100">100</button><button type="button" class="opt txt" data-marks="custom">મારી રીતે</button></div></section>
+      <div class="fld"><button id="resumeBtn" type="button" class="link-btn num hidden"></button></div>
       <p class="disc">અસ્વીકરણ: આ સ્વતંત્ર શૈક્ષણિક સાધન છે — GSEB / NCERT / NTA ની સત્તાવાર એપ નથી.</p>
     </div></main>
     <div class="go-bar"><div class="go-in">
       <button id="makeBtn" type="button" class="btn btn-main wide num"></button>
-      <div class="go-2"><button id="manualBtn" type="button" class="link-btn">પ્રશ્નો જાતે પસંદ કરો</button><button id="resumeBtn" type="button" class="link-btn num hidden"></button></div>
+      <button id="manualBtn" type="button" class="btn btn-line wide"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 2 2 4-4M3 17l2 2 4-4M13 7h8M13 17h8"/></svg>જાતે પેપર બનાવો</button>
     </div></div>
   </div>
 
