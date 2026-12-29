@@ -1,7 +1,7 @@
 {
   "app": "AcharyaDesk Paper App",
   "manifestVersion": "6.0.0",
-  "updatedAt": "2026-12-29T02:00:00Z",
+  "updatedAt": "2026-12-29T14:33:46Z",
   "packs": [
     {
       "id": "std1_4",
@@ -41,15 +41,31 @@
       "dataUrl": "./packs/std5_8.json"
     },
     {
+      "id": "std10_science",
+      "version": "1.0.0",
+      "updatedAt": "2026-12-29T14:33:46Z",
+      "title": "ધોરણ 10 — વિજ્ઞાન",
+      "shortTitle": "Std 10 Science",
+      "stdLabel": "ધોરણ 10",
+      "subjectsCount": 1,
+      "subjectNames": [
+        "વિજ્ઞાન (ધોરણ 10)"
+      ],
+      "chaptersCount": 13,
+      "questionsCount": 1244,
+      "sizeKB": 970,
+      "dataUrl": "./packs/std10_science.json"
+    },
+    {
       "id": "std9_10",
-      "version": "3.1.0",
-      "updatedAt": "2026-12-29T02:00:00Z",
+      "version": "3.2.0",
+      "updatedAt": "2026-12-29T14:33:46Z",
       "title": "ધોરણ 9–10 (માધ્યમિક / SSC)",
       "shortTitle": "Std 9–10",
       "stdLabel": "ધોરણ 9–10",
       "subjectsCount": 8,
       "subjectNames": [
-        "વિજ્ઞાન",
+        "વિજ્ઞાન (ધોરણ 9)",
         "ગણિત",
         "સામાજિક વિજ્ઞાન",
         "અંગ્રેજી",
@@ -58,9 +74,9 @@
         "સંસ્કૃત",
         "કમ્પ્યુટર અધ્યયન"
       ],
-      "chaptersCount": 49,
-      "questionsCount": 191,
-      "sizeKB": 105,
+      "chaptersCount": 39,
+      "questionsCount": 150,
+      "sizeKB": 79,
       "dataUrl": "./packs/std9_10.json"
     },
     {
