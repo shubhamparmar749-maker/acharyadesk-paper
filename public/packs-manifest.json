@@ -1,7 +1,7 @@
 {
   "app": "AcharyaDesk Paper App",
   "manifestVersion": "6.0.0",
-  "updatedAt": "2026-12-29T14:33:46Z",
+  "updatedAt": "2026-12-29T14:34:23Z",
   "packs": [
     {
       "id": "std1_4",
@@ -43,13 +43,13 @@
     {
       "id": "std10_science",
       "version": "1.0.0",
-      "updatedAt": "2026-12-29T14:33:46Z",
+      "updatedAt": "2026-12-29T14:34:23Z",
       "title": "ધોરણ 10 — વિજ્ઞાન",
       "shortTitle": "Std 10 Science",
       "stdLabel": "ધોરણ 10",
       "subjectsCount": 1,
       "subjectNames": [
-        "વિજ્ઞાન (ધોરણ 10)"
+        "વિજ્ઞાન"
       ],
       "chaptersCount": 13,
       "questionsCount": 1244,
@@ -59,7 +59,7 @@
     {
       "id": "std9_10",
       "version": "3.2.0",
-      "updatedAt": "2026-12-29T14:33:46Z",
+      "updatedAt": "2026-12-29T14:34:23Z",
       "title": "ધોરણ 9–10 (માધ્યમિક / SSC)",
       "shortTitle": "Std 9–10",
       "stdLabel": "ધોરણ 9–10",

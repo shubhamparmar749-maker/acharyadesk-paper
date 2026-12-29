@@ -1079,7 +1079,7 @@
         .filter(id => !(id === 'std12_science' && !packMeta(id) && hasMigratedAllStd12Subjects()))
         .filter(id => !(id === 'std11_science' && !packMeta(id) && hasMigratedAllStd11Subjects()));
     }
-    const subjectNamesOf = id => st.localPacks[id] ? st.localPacks[id].subjects.map(s => s.name) : (packMeta(id)?.subjectNames || []);
+    const subjectNamesOf = id => (st.localPacks[id] ? st.localPacks[id].subjects.map(s => s.name) : (packMeta(id)?.subjectNames || [])).map(n => id === 'std10_science' ? `${n} (ધોરણ 10)` : n);
     function subjectsOfStd() {
       const s = STDS.find(x => x.id === st.std) || STDS[3];
       // subjects already on the phone come first, last used at the top
