@@ -58,7 +58,7 @@
     :focus-visible { outline: 3px solid #5B8DEF; outline-offset: 2px; }
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; } }
 
-    /* ===== TOP BAR + STEPS ===== */
+    /* ===== TOP BAR ===== */
     .topbar { position: sticky; top: 0; z-index: 40; background: var(--bar); color: var(--on-bar); padding-top: env(safe-area-inset-top, 0px); }
     .bar-row { height: 56px; display: flex; align-items: center; gap: 4px; padding: 0 8px 0 16px; }
     .brand { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
@@ -67,11 +67,6 @@
     .bar-btn { min-width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; border-radius: 10px; color: var(--on-bar); }
     .bar-btn:active { background: var(--bar-2); }
     .bar-btn.pdf { padding: 0 14px; margin-left: 4px; background: #047857; color: #fff; font-weight: 700; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 8px; }
-    .step { position: relative; height: 44px; text-align: center; font-size: 14.5px; font-weight: 600; color: var(--on-bar-2); }
-    .step::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: 0; height: 3px; border-radius: 3px 3px 0 0; background: transparent; transition: background-color .16s; }
-    .step.active { color: var(--on-bar); font-weight: 700; }
-    .step.active::after { background: #34D399; }
 
     /* ===== SHELL ===== */
     .workspace { max-width: 720px; margin: 0 auto; padding: 0 16px 24px; }
@@ -204,42 +199,51 @@
 
     /* ===== BOTTOM DOCK ===== */
     .dock { position: fixed; left: 0; right: 0; bottom: 0; z-index: 38; background: var(--surface); border-top: 1px solid var(--line); padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; gap: 12px; }
-    .dock-sum { flex: 1; min-width: 0; min-height: 48px; }
+    .dock-sum { flex: 1; min-width: 0; }
+    .dock > * { max-width: 100%; }
+    .dock-in { width: 100%; max-width: 688px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
     .dock-sum .big { display: block; font-size: 17px; font-weight: 700; line-height: 1.45; white-space: nowrap; }
     .dock-sum .brk { display: block; font-size: 12px; line-height: 1.5; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .brk span + span { margin-left: 6px; }
 
-    /* ===== PREVIEW ===== */
-    .preview { display: none; }
-    .pv-bar { position: sticky; top: 0; z-index: 2; height: 56px; padding: 0 12px 0 4px; display: flex; align-items: center; gap: 4px; background: var(--bar); color: var(--on-bar); }
-    .pv-bar .t { flex: 1; min-width: 0; font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .pv-bar .icon-btn { color: var(--on-bar); }
-    .pv-pages { padding: 14px 10px 40px; overflow-x: auto; }
-    .pv-page { position: relative; margin: 0 auto 14px; background: #fff; overflow: hidden; box-shadow: 0 1px 3px rgba(17, 24, 39, .22); }
-    .pv-page > div { transform-origin: top left; }
-    .pv-empty { max-width: 340px; margin: 18vh auto 0; text-align: center; color: var(--muted); }
-    body.show-preview { overflow: hidden; }
-    body.show-preview .preview { display: block; position: fixed; inset: 0; z-index: 50; background: var(--bg); overflow-y: auto; padding-top: env(safe-area-inset-top, 0px); }
-    body.show-preview .dock { display: none; }
+    /* ===== PREVIEW + EDITING ===== */
     #srcSheets { display: none; }
-    @media (min-width: 1080px) {
-      .shell { display: grid; grid-template-columns: 460px minmax(0, 1fr); }
-      .controls { position: sticky; top: var(--hdr-h, 56px); height: calc(100vh - var(--hdr-h, 56px)); display: flex; flex-direction: column; border-right: 1px solid var(--line); background: var(--bg); }
-      .workspace { flex: 1; min-height: 0; width: 100%; overflow-y: auto; padding: 0 20px 24px !important; }
-      .chips { margin: 0 -20px; padding-left: 20px; padding-right: 20px; }
-      .sticky-subnav { top: 0; }
-      .dock { position: static; }
-      .bar-inner { display: flex; align-items: center; height: 56px; gap: 4px; padding: 0 20px; }
-      .bar-row { display: contents; }
-      .steps { order: 1; width: 440px; align-self: stretch; } .step { height: 56px; }
-      .bar-row .bar-btn { order: 2; } .bar-btn.pdf { order: 3 !important; }
-      .preview { display: block; }
-      .pv-bar { background: var(--bg); color: var(--ink); position: static; padding: 0 20px; }
-      .pv-bar .only-m { display: none; } .pv-bar .icon-btn { color: var(--muted); }
-      body.show-preview { overflow: visible; }
-      body.show-preview .preview { position: static; padding-top: 0; }
-      body.show-preview .dock { display: flex; }
-      #peekLbl { display: none; }
+    .preview { display: none; }
+    body.show-preview { overflow: hidden; }
+    body.show-preview .preview { display: flex; flex-direction: column; position: fixed; inset: 0; z-index: 50; background: var(--bg); padding-top: env(safe-area-inset-top, 0px); }
+    .pv-bar { height: 56px; padding: 0 12px 0 4px; display: flex; align-items: center; gap: 4px; background: var(--bar); color: var(--on-bar); flex-shrink: 0; }
+    .pv-bar .t { flex: 1; min-width: 0; font-weight: 700; font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .pv-bar .icon-btn { color: var(--on-bar); } .pv-bar .icon-btn:active { background: var(--bar-2); }
+    .pdf-go { min-height: 44px; padding: 0 16px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+    .pv-main { flex: 1; min-height: 0; display: flex; position: relative; }
+    .pv-scroll { flex: 1; min-width: 0; overflow: auto; overscroll-behavior: contain; }
+    .pv-hint { padding: 12px 16px 0; text-align: center; font-size: 13px; color: var(--muted); }
+    .pv-pages { padding: 12px 10px 32px; }
+    .pv-page { position: relative; margin: 0 auto 14px; background: #fff; overflow: hidden; box-shadow: 0 1px 3px rgba(17, 24, 39, .22); }
+    .pv-page > div { transform-origin: top left; pointer-events: auto !important; }
+    .pv-page .exam-school, .pv-page .exam-meta > div:last-child, .pv-page .exam-note, .pv-page .sec-head { cursor: pointer; }
+    /* what can be changed by tapping is tinted here only, never in the PDF */
+    .pv-page .exam-school, .pv-page .exam-meta > div:last-child, .pv-page .exam-note, .pv-page .sec-head > span:first-child { background: #E3EDFA; box-shadow: 0 0 0 2px #E3EDFA; border-radius: 1px; }
+    .pv-page .exam-school { width: fit-content; min-width: 220px; margin: 0 auto 6px; padding: 0 14px; }
+    .pv-page .exam-meta { row-gap: 8px; } .pv-page .exam-meta > div { width: fit-content; } .pv-page .exam-meta > div:last-child { justify-self: end; }
+    .pv-empty { max-width: 340px; margin: 18vh auto 0; text-align: center; color: var(--muted); }
+    .pv-tools { display: grid; grid-template-columns: repeat(3, 1fr); background: var(--surface); border-top: 1px solid var(--line); padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px)); flex-shrink: 0; }
+    .pv-tools button { min-height: 54px; border-radius: 10px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 13px; font-weight: 600; line-height: 1.5; }
+    .pv-tools button:active { background: var(--subtle); }
+    .pv-tools svg { color: var(--soft-ink); }
+    .edit { position: absolute; left: 0; right: 0; bottom: var(--kb, 0px); z-index: 3; max-height: min(62vh, 480px); display: none; flex-direction: column; background: var(--surface); border-radius: 18px 18px 0 0; box-shadow: 0 -6px 28px rgba(12, 20, 32, .22); }
+    body.editing .edit { display: flex; }
+    body.editing .pv-tools { display: none; }
+    body.editing .pv-pages { padding-bottom: min(64vh, 500px); }
+    .edit-head { padding: 8px 10px 0 18px; display: flex; align-items: center; justify-content: space-between; }
+    .edit-tabs { display: none; }
+    .edit-body { overflow-y: auto; overscroll-behavior: contain; padding: 0 18px 22px; }
+    .edit-body .lbl { margin-top: 12px; }
+    @media (min-width: 900px) {
+      .edit { position: static; display: flex; width: 400px; max-height: none; border-radius: 0; box-shadow: none; border-right: 1px solid var(--line); flex-shrink: 0; }
+      .edit-head, .pv-tools { display: none !important; }
+      .edit-tabs { display: grid; margin: 16px 18px 4px; }
+      body.editing .pv-pages { padding-bottom: 32px; }
     }
 
     /* ===== SHEETS / TOAST ===== */
@@ -468,20 +472,14 @@
         <div class="brand"><span>આચાર્ય ડેસ્ક</span><span id="netStatusPill" class="net-dot" role="img" aria-label="ઓનલાઇન"></span></div>
         <button id="openPdfScanBtn" type="button" class="bar-btn" aria-label="તમારી PDF માંથી પ્રશ્નો ઉમેરો" title="તમારી PDF માંથી પ્રશ્નો ઉમેરો"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
         <button id="themeBtn" type="button" class="bar-btn" aria-label="લાઇટ / ડાર્ક મોડ"></button>
-        <button id="printBtn" type="button" class="bar-btn pdf" title="ટેપ: PDF બનાવો. દબાવી રાખો: જૂના પેપર" aria-label="PDF બનાવો. દબાવી રાખો તો જૂના પેપર ખુલશે">PDF</button>
       </div>
-      <nav id="appStepTabs" class="steps hidden" aria-label="પેપર બનાવવાના પગલાં">
-        <button data-tab="qs" type="button" class="step">1. પ્રશ્નો</button>
-        <button data-tab="ins" type="button" class="step">2. સૂચનાઓ</button>
-        <button data-tab="head" type="button" class="step">3. હેડિંગ</button>
-      </nav>
     </div>
   </header>
 
   <div class="shell">
     <div class="controls">
       <main class="workspace" id="workspace">
-        <div id="tab-qs" class="tab-panel">
+        <div>
 
           <section id="packListView">
             <div id="resumeWrap"></div>
@@ -547,14 +545,27 @@
           </section>
         </div>
 
-        <div id="tab-ins" class="tab-panel hidden">
-          <div class="row-between" style="margin-top:14px;"><h1 class="h1">Section ની સૂચના</h1><button id="resetSecBtn" type="button" class="txt-btn">મૂળ સૂચના</button></div>
-          <p class="hint">સૂચના પ્રશ્નો પ્રમાણે જાતે લખાય છે. બદલવી હોય તો જ અહીં બદલો.</p>
-          <div id="secEditList"></div>
-        </div>
+      </main>
 
-        <div id="tab-head" class="tab-panel hidden">
-          <h1 class="h1" style="margin-top:18px;">પેપરનું હેડિંગ</h1>
+      <div id="dock" class="dock hidden"><div class="dock-in">
+        <div class="dock-sum" role="status"><span class="big num" id="pickedSummary"></span><span class="brk num" id="topScoreboard"></span></div>
+        <button type="button" id="makeBtn" class="btn btn-primary"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>પેપર બનાવો</button>
+      </div></div>
+    </div>
+
+    <aside id="printContainer" class="preview density-compact" aria-label="પેપરનું પ્રિવ્યૂ">
+      <div class="pv-bar">
+        <button type="button" id="closePreviewBtn" class="icon-btn" aria-label="પ્રશ્નો પર પાછા"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
+        <div class="t" id="pvTitle">પેપર</div>
+        <button type="button" id="zoomToggleBtn" class="icon-btn" aria-label="મોટું કરો" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg></button>
+        <button type="button" id="printBtn" class="btn btn-ok pdf-go" title="ટેપ: PDF બનાવો. દબાવી રાખો: જૂના પેપર" aria-label="PDF બનાવો. દબાવી રાખો તો જૂના પેપર ખુલશે">PDF</button>
+      </div>
+      <div class="pv-main">
+        <div id="editPanel" class="edit" role="region" aria-label="પેપરમાં ફેરફાર">
+          <div class="edit-head"><h2 id="editTitle" class="h2"></h2><button type="button" id="editDone" class="txt-btn" style="padding:0 10px;font-size:15px;">થઈ ગયું</button></div>
+          <div class="seg edit-tabs" role="group" aria-label="શું બદલવું છે?"><button type="button" data-edit="head">હેડિંગ</button><button type="button" data-edit="ins">સૂચનાઓ</button><button type="button" data-edit="look">દેખાવ</button></div>
+          <div class="edit-body">
+            <div id="ed-head">
           <label class="lbl"><span>સ્કૂલનું નામ</span><input id="inSchool" type="text" value="શુભમ સ્કૂલ" class="field" /></label>
           <div class="two">
             <label class="lbl"><span>તારીખ</span><input id="inDate" type="text" inputmode="numeric" class="field" /></label>
@@ -562,6 +573,12 @@
           </div>
           <div class="chips" style="margin-top:8px;padding-bottom:2px;" role="group" aria-label="સમય પસંદ કરો"><button type="button" class="chip" data-time="45 મિનિટ">45 મિનિટ</button><button type="button" class="chip" data-time="1 કલાક">1 કલાક</button><button type="button" class="chip" data-time="2 કલાક">2 કલાક</button><button type="button" class="chip" data-time="3 કલાક">3 કલાક</button></div>
           <label class="lbl"><span>વધારાની નોંધ (જરૂર હોય તો)</span><input id="inExtraNote" type="text" class="field" /></label>
+            </div>
+            <div id="ed-ins" class="hidden">
+              <div class="row-between"><p class="hint">સૂચના પ્રશ્નો પ્રમાણે જાતે લખાય છે.</p><button id="resetSecBtn" type="button" class="txt-btn">મૂળ સૂચના</button></div>
+              <div id="secEditList"></div>
+            </div>
+            <div id="ed-look" class="hidden">
           <div class="lbl"><span>અક્ષરનું કદ</span><div class="seg"><button data-density="compact" type="button" class="den-btn">Compact</button><button data-density="standard" type="button" class="den-btn">Standard</button><button data-density="large" type="button" class="den-btn">Large</button></div></div>
           <label class="switch" style="margin-top:14px;"><span>આન્સર કી માં સમજૂતી બતાવો</span><input id="inShowExplain" type="checkbox" role="switch" checked /></label>
           <details class="more"><summary>વોટરમાર્ક <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary>
@@ -572,23 +589,16 @@
               <label class="lbl"><span>ઘાટાપણું: <span id="wmReadout" class="num">3.5%</span></span><input id="inWm" type="range" min="0" max="20" step="0.5" value="3.5" /></label>
             </div>
           </details>
+            </div>
+          </div>
         </div>
-      </main>
-
-      <div id="dock" class="dock hidden">
-        <button type="button" id="peekBtn" class="dock-sum" aria-label="પેપર જુઓ"><span class="big num" id="pickedSummary"></span><span class="brk num" id="topScoreboard"></span></button>
-        <button type="button" id="nextBtn" class="btn btn-primary"></button>
+        <div id="pvScroll" class="pv-scroll"><p id="pvHint" class="pv-hint">બદલવા માટે વાદળી ભાગ પર ટેપ કરો</p><div id="pvPages" class="pv-pages"></div></div>
       </div>
-    </div>
-
-    <aside id="printContainer" class="preview density-compact" aria-label="પેપરનો દેખાવ">
-      <div class="pv-bar">
-        <button type="button" id="closePreviewBtn" class="icon-btn only-m" aria-label="પાછા"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg></button>
-        <div class="t" id="pvTitle">પેપર</div>
-        <button type="button" id="zoomToggleBtn" class="icon-btn" aria-label="મોટું કરો" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/></svg></button>
-        <button type="button" id="printBtnPv" class="btn btn-ok only-m" style="min-height:44px;" aria-label="PDF બનાવો. દબાવી રાખો તો જૂના પેપર ખુલશે">PDF</button>
+      <div class="pv-tools" role="group" aria-label="શું બદલવું છે?">
+        <button type="button" data-edit="head"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V9l7-5 7 5v12M10 21v-6h4v6"/></svg>હેડિંગ</button>
+        <button type="button" data-edit="ins"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>સૂચનાઓ</button>
+        <button type="button" data-edit="look"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20 10 5l6 15M6.2 15h7.6M17 9h4M19 7v4"/></svg>દેખાવ</button>
       </div>
-      <div id="pvPages" class="pv-pages"></div>
       <div id="srcSheets"><article class="a4-sheet" id="sheet1">
                 <div class="a4-border-frame">
                   <div class="a4-watermark" id="wm1" style="opacity: 0.035;">શુભમ સ્કૂલ</div>
@@ -785,7 +795,6 @@
     ];
 
     const st = {
-      tab: 'qs',
       view: 'packs',         // 'packs' | 'chapters' | 'detail'
       manifestUrl: './packs-manifest.json',
       manifest: null,        // loaded manifest JSON
@@ -1027,18 +1036,19 @@
     }
 
     const IC = {'chev': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>', 'dl': '<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>', 'bin': '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>', 'tick': '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>', 'pdf': '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>'};
-    const isWide = () => window.matchMedia('(min-width: 1080px)').matches;
+    const isWide = () => window.matchMedia('(min-width: 900px)').matches;
     let __pvTimer = null;
-    const previewVisible = () => isWide() || document.body.classList.contains('show-preview');
+    const previewVisible = () => document.body.classList.contains('show-preview');
     function schedulePreview(now) {
       clearTimeout(__pvTimer);
       if (previewVisible()) __pvTimer = setTimeout(renderPreview, now ? 0 : 220);
     }
     // The preview shows the very pages that go into the PDF
     function renderPreview() {
-      const host = $('pvPages');
+      const host = $('pvPages'), top = $('pvScroll').scrollTop;
+      $('pvHint').classList.toggle('hidden', !allSelectedInSubject().length);
       if (!allSelectedInSubject().length) {
-        host.innerHTML = '<div class="pv-empty"><p class="h2">પેપર હજી ખાલી છે</p><p>ધોરણ અને વિષય ખોલો, પછી ગુણ પસંદ કરી પેપર બનાવો.</p></div>';
+        host.innerHTML = '<div class="pv-empty"><p class="h2">પેપર હજી ખાલી છે</p><p>પાછા જઈ પ્રશ્નો પસંદ કરો.</p></div>';
         $('pvTitle').textContent = 'પેપર';
         return;
       }
@@ -1056,6 +1066,7 @@
       });
       $('pvTitle').textContent = `પેપર, ${pages.length} પેજ`;
       fitPreview();
+      $('pvScroll').scrollTop = top;
     }
     function fitPreview() {
       const avail = $('pvPages').clientWidth - 20;
@@ -1067,12 +1078,38 @@
       });
     }
     function measureHeader() { document.documentElement.style.setProperty('--hdr-h', $('appHeader').offsetHeight + 'px'); }
-    function openPreview() { document.body.classList.add('show-preview'); $('pvPages').textContent = ''; $('printContainer').scrollTop = 0; schedulePreview(true); syncBackGuard(); }
-    function closePreview() { document.body.classList.remove('show-preview'); syncBackGuard(); }
+    function openPreview() {
+      document.body.classList.add('show-preview');
+      $('pvPages').textContent = ''; $('pvScroll').scrollTop = 0;
+      showEditor('head', false); schedulePreview(true); syncBackGuard();
+    }
+    function closePreview() { document.body.classList.remove('show-preview', 'editing'); if (st.view !== 'detail') renderViewState(); syncBackGuard(); }
+    const EDIT_TITLES = { head: 'પેપરનું હેડિંગ', ins: 'Section ની સૂચના', look: 'પેપરનો દેખાવ' };
+    // One panel for everything that is not a question: a sheet on phones, a side panel on wide screens
+    function showEditor(name, open = true) {
+      Object.keys(EDIT_TITLES).forEach(k => $('ed-' + k).classList.toggle('hidden', k !== name));
+      document.querySelectorAll('.edit-tabs [data-edit]').forEach(b => { const on = b.dataset.edit === name; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+      $('editTitle').textContent = EDIT_TITLES[name];
+      document.body.classList.toggle('editing', open);
+      syncBackGuard();
+    }
+    function focusEditor(el) { if (el) { el.focus({ preventScroll: true }); el.scrollIntoView({ block: 'nearest' }); if (el.select && el.tagName === 'INPUT') el.select(); } }
+    // Tap a heading or instruction on the paper itself to change it
+    function editFromPaper(e) {
+      const sec = e.target.closest('.sec-head');
+      if (sec) {
+        const found = SECTIONS.find(x => sec.textContent.trim().startsWith(x.manualTitle ? x.title.trim() : x.name));
+        showEditor('ins'); focusEditor(document.querySelector(`[data-sec-in="${(found || SECTIONS[0]).id}"]`)); return;
+      }
+      if (!e.target.closest('.exam-header') || e.target.closest('.exam-meta > div:first-child')) return;
+      const t = (e.target.closest('.exam-meta > div > div') || e.target).textContent;
+      showEditor('head');
+      focusEditor($(e.target.closest('.exam-note') ? 'inExtraNote' : t.includes('તારીખ') ? 'inDate' : t.includes('સમય') ? 'inTime' : 'inSchool'));
+    }
 
     // Phone back button: go one screen back inside the app instead of leaving it
     let __guard = false, __ignorePop = false;
-    const atRoot = () => st.view === 'packs' && st.tab === 'qs' && (isWide() || !document.body.classList.contains('show-preview')) && $('historyModal').classList.contains('hidden') && $('pdfImportModal').classList.contains('hidden');
+    const atRoot = () => st.view === 'packs' && !previewVisible() && $('historyModal').classList.contains('hidden') && $('pdfImportModal').classList.contains('hidden');
     function syncBackGuard() {
       const root = atRoot();
       if (!root && !__guard) { history.pushState({ adp: 1 }, ''); __guard = true; }
@@ -1080,15 +1117,15 @@
     }
     function closeTopLayer() {
       for (const id of ['historyModal', 'pdfImportModal']) if (!$(id).classList.contains('hidden')) { $(id).classList.add('hidden'); return true; }
-      if (!isWide() && document.body.classList.contains('show-preview')) { document.body.classList.remove('show-preview'); return true; }
+      if (!isWide() && document.body.classList.contains('editing')) { document.body.classList.remove('editing'); return true; }
+      if (previewVisible()) { closePreview(); return true; }
       return false;
     }
     window.addEventListener('popstate', () => {
       if (__ignorePop) { __ignorePop = false; return; }
       __guard = false;
       if (!closeTopLayer()) {
-        if (st.tab !== 'qs') switchTab(st.tab === 'head' ? 'ins' : 'qs');
-        else if (st.view !== 'packs') { st.view = st.view === 'detail' ? 'chapters' : 'packs'; renderViewState(); }
+        if (st.view !== 'packs') { st.view = st.view === 'detail' ? 'chapters' : 'packs'; renderViewState(); }
         resetTopScroll();
       }
       syncBackGuard();
@@ -1273,8 +1310,7 @@
       st.view = 'chapters';
       p._lastUsed = Date.now(); p._lastSub = st.activeSubjectId;
       idbPut(STORE_PACKS, p).catch(() => {});
-      st.tab = 'qs';
-      renderViewState(); switchTab('qs'); commitSelection(); resetTopScroll();
+      renderViewState(); commitSelection(); resetTopScroll();
     }
 
     // ==================== UI RENDERERS ====================
@@ -1311,7 +1347,7 @@
       // Unfinished paper
       const sel = allSelectedInSubject(), p0 = activePack();
       $('resumeWrap').innerHTML = p0 && sel.length ? `<button type="button" id="resumeBtn" class="resume"><span class="sheet-ic num">${sel.reduce((a, q) => a + qMarks(q), 0)}</span><span class="item-txt"><span class="item-name">અધૂરું પેપર</span><span class="item-sub">${esc(p0.stdLabel)} ${esc(activeSubject().name)}, ${sel.length} પ્રશ્ન</span></span><span class="go">ચાલુ રાખો</span></button>` : '';
-      if ($('resumeBtn')) $('resumeBtn').addEventListener('click', () => { st.view = 'chapters'; renderViewState(); switchTab('qs'); resetTopScroll(); });
+      if ($('resumeBtn')) $('resumeBtn').addEventListener('click', () => { st.view = 'chapters'; renderViewState(); resetTopScroll(); });
 
       // Downloaded packs always come first
       $('mineWrap').innerHTML = mine.length ? `<div class="row-between" style="margin-top:14px;"><h2 class="h2">ફોનમાં સાચવેલા</h2><button type="button" id="manageBtn" class="txt-btn">${st.manage ? 'થઈ ગયું' : 'હટાવો'}</button></div><div class="list" style="margin-top:0;">${mine.map(id => {
@@ -1393,13 +1429,12 @@
       syncChrome();
     }
     function syncChrome() {
-      const home = st.view === 'packs' && st.tab === 'qs';
-      $('appStepTabs').classList.toggle('hidden', home);
+      const home = st.view === 'packs', n = allSelectedInSubject().length;
+      const showDock = st.view === 'detail' || (!home && n > 0);
       $('openPdfScanBtn').classList.toggle('hidden', home);
-      const showDock = !home && (st.tab !== 'qs' || allSelectedInSubject().length > 0);
       $('dock').classList.toggle('hidden', !showDock);
       document.body.classList.toggle('has-dock', showDock);
-      $('nextBtn').textContent = st.tab === 'qs' ? 'આગળ વધો' : st.tab === 'ins' ? 'હેડિંગ લખો' : (isWide() ? 'PDF બનાવો' : 'પેપર જુઓ');
+      $('makeBtn').disabled = !n;
       syncBottomDock(); measureHeader(); syncBackGuard();
     }
 
@@ -1409,7 +1444,7 @@
       $('pickedSummary').innerHTML = selected.length ? `${totalM} ગુણ, ${selected.length} પ્રશ્ન` : 'હજી કોઈ પ્રશ્ન નથી';
       $('topScoreboard').innerHTML = selected.length
         ? ALL_CATS.map(c => [c, selected.filter(q => q.cat === c).length]).filter(x => x[1]).map(([c, n]) => `<span>${CAT_SHORT[c]} ${n}</span>`).join('')
-        : 'ગુણ પસંદ કરી પેપર બનાવો';
+        : 'પ્રશ્ન પર ટેપ કરી ઉમેરો';
       $('shufflePaperBtn').classList.toggle('hidden', !selected.length);
       syncAutoPaperBar(); syncChrome();
     }
@@ -1425,19 +1460,6 @@
       document.querySelectorAll('[data-brush]').forEach(b => { const on = Number(b.dataset.brush) === st.brushMarks; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
       $('qSearchWrap').classList.toggle('hidden', !st.searchOpen);
       $('qSearchToggle').setAttribute('aria-expanded', st.searchOpen);
-    }
-
-    function switchTab(name) {
-      st.tab = name;
-      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
-      $('tab-' + name).classList.remove('hidden');
-      document.querySelectorAll('.step').forEach(b => {
-        const on = b.dataset.tab === name;
-        b.classList.toggle('active', on);
-        if (on) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
-      });
-      if (name === 'qs' && st.view === 'chapters') renderSubjectsAndChapters();
-      syncChrome();
     }
 
     function renderSectionStrip() {
@@ -1695,13 +1717,15 @@
     }
 
     // ==================== EVENT BINDINGS ====================
-    document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { switchTab(b.dataset.tab); resetTopScroll(); }));
-    $('nextBtn').addEventListener('click', () => {
-      if (st.tab === 'qs' && !allSelectedInSubject().length) { showPdfToast('પહેલા પ્રશ્નો પસંદ કરો અથવા પેપર બનાવો.', null, false, 3500); return; }
-      if (st.tab === 'head') { if (isWide()) generateDirectPdf(); else openPreview(); return; }
-      switchTab(st.tab === 'qs' ? 'ins' : 'head'); resetTopScroll();
-    });
-    $('peekBtn').addEventListener('click', () => { if (!isWide()) openPreview(); });
+    $('makeBtn').addEventListener('click', openPreview);
+    document.querySelectorAll('[data-edit]').forEach(b => b.addEventListener('click', () => { showEditor(b.dataset.edit); if (!isWide() && b.dataset.edit !== 'ins') $('pvScroll').scrollTop = 0; }));
+    $('editDone').addEventListener('click', () => { document.activeElement?.blur(); document.body.classList.remove('editing'); syncBackGuard(); });
+    $('pvPages').addEventListener('click', editFromPaper);
+    // keep the editing sheet above the on-screen keyboard
+    if (window.visualViewport) {
+      const kb = () => document.documentElement.style.setProperty('--kb', (previewVisible() && !isWide() ? Math.max(0, window.innerHeight - visualViewport.height - visualViewport.offsetTop) : 0) + 'px');
+      visualViewport.addEventListener('resize', kb); visualViewport.addEventListener('scroll', kb);
+    }
     $('closePreviewBtn').addEventListener('click', closePreview);
     $('openHistBtn').addEventListener('click', () => openHistoryModal());
     $('checkUpdatesBtn').addEventListener('click', () => loadManifest(true));
@@ -1885,7 +1909,7 @@
       st.autoSec = true;
       commitSelection();
       renderSubjectsAndChapters();
-      if (!isWide()) openPreview();
+      openPreview();
       const nQs = activePlan.reduce((a, sp) => a + sp.items.length, 0);
       showPdfToast(curTotal === target ? `${target} ગુણનું પેપર તૈયાર છે.` : `આટલા પ્રકરણમાં ${nQs} જ પ્રશ્ન છે, એટલે ${curTotal} ગુણનું પેપર બન્યું.`, null, false, curTotal === target ? 2600 : 7000);
     }
@@ -2129,8 +2153,9 @@
             if (applyPaperSnapshot(item.snapshot)) {
               st.view = st.activePackId ? 'chapters' : 'packs';
               $('historyModal').classList.add('hidden');
+              document.body.classList.remove('show-preview', 'editing');
               rebuildAutoSections();
-              renderViewState(); switchTab('qs'); commitSelection(); resetTopScroll();
+              renderViewState(); commitSelection(); resetTopScroll();
               scheduleSaveDraft();
               showPdfToast('જૂનું પેપર ખૂલી ગયું.', null, false, 4000);
             }
@@ -2615,7 +2640,6 @@
       });
     }
     bindPdfButton($('printBtn'));
-    bindPdfButton($('printBtnPv'));
     const toggleTheme = () => { st.dark = !st.dark; try { localStorage.setItem('adp-theme', st.dark ? 'dark' : 'light'); } catch (_) {} applyThemeUI(); };
     $('themeBtn').addEventListener('click', toggleTheme);
 
@@ -2935,7 +2959,7 @@
       st.view = 'detail';
       $('pdfImportModal').classList.add('hidden');
       st.qFilter = picked[0].cat;
-      renderViewState(); switchTab('qs'); commitSelection(); resetTopScroll();
+      renderViewState(); commitSelection(); resetTopScroll();
       showPdfToast(`${picked.length} પ્રશ્ન પ્રકરણ ${Array.from(chSet).sort((a, b) => a - b).join(', ')} માં ઉમેરાયા.`, null, false, 5000);
     }
 
@@ -3054,7 +3078,7 @@
       } catch (_) {}
 
       window.__draftReady = true;
-      switchTab('qs'); renderViewState(); commitSelection();
+      renderViewState(); commitSelection();
       await loadManifest(false);
     }
     boot();
