@@ -9,3 +9,10 @@ Done so far: Std 11 and 12 Physics (826 new questions each, 29-12-2026).
 - Std 12 Physics ch 1 second top-up: +86 questions for topics found in the teacher's own Drive material that the pack lacked, own wording and numbers (pack 2.2.0).
 - Figures: figures.py draws q.fig (question, setup only) and q.figA (answer, forces/fields) as SVG for Std 12 Physics ch 1. Run it after merge.py (pack 2.3.0).
 - MCQ bank: every MCQ needs exam (board/gujcet/jee/neet) and level (easy/medium/hard). tag_mcq.py fills the missing ones; CI refuses untagged MCQs.
+
+## રકમ બદલતાં આપોઆપ ગણતરી (`public/calc.js`)
+
+એપમાં પ્રશ્ન સુધારતી વખતે રકમ બદલીએ તો `calc.js` લખેલા ઉકેલને વાંચીને જવાબ, વિકલ્પ, સમજૂતી અને આકૃતિની રકમ ફરી ગણે છે. તે ત્યારે જ ચાલે જ્યારે ઉકેલની દરેક સંખ્યા પ્રશ્નની રકમ કે સૂત્ર સાથે જોડી શકાય, નહીં તો જવાબ જાતે લખવાનું કહે છે. નવા દાખલા લખતી વખતે:
+
+- `સૂત્ર = રકમ મૂકેલી ગણતરી = જવાબ` આખી સાંકળ લખવી, વચ્ચેનું પગલું મોઢે ગણીને છોડવું નહીં.
+- `આપેલ માહિતી` માં `m = 2 kg` જેવું નામ સાથે લખવું અને સૂત્રમાં એ જ નામ વાપરવું.

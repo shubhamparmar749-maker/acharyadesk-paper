@@ -128,6 +128,7 @@ jobs:
             execSync('node --check /tmp/acharya_inline_check.js', { stdio: 'inherit' });
             checked++;
           }
+          execSync('node --check public/calc.js', { stdio: 'inherit' });
           if (checked === 0) throw new Error('No inline script checked!');
 
           console.log(`ALL CI CHECKS PASSED: ${cat.packs.length} packs, ${totalQs} unique questions, 0 external URLs, ${checked} inline script(s) syntax-OK.`);

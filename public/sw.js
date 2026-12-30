@@ -1,9 +1,10 @@
-const SHELL_CACHE = 'acharyadesk-paper-shell-v8.7';
+const SHELL_CACHE = 'acharyadesk-paper-shell-v8.8';
 // Scanner files (13 MB) are kept only after the teacher first uses the PDF scanner, and survive app updates
 const OCR_CACHE = 'acharyadesk-paper-ocr-v1';
 const SHELL_FILES = [
   './',
   './index.html',
+  './calc.js',
   './manifest.json',
   './packs-manifest.json',
   './icons/icon-192.png',

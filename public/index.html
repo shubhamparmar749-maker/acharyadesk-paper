@@ -172,6 +172,15 @@
     .stepper b { width: 34px; text-align: center; font-size: 18px; }
     .field { width: 100%; min-height: 50px; padding: 11px 14px; border: 1.5px solid var(--line-2); border-radius: 13px; background: var(--surface); font-size: 16px; line-height: 1.5; }
     .field:focus { outline: none; border-color: var(--link); box-shadow: 0 0 0 3px var(--ok-soft); }
+    .calc { padding: 12px 14px 14px; margin-bottom: 14px; border: 1.5px solid var(--line-2); border-radius: 15px; }
+    .calc-g { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    .calc-g label { display: block; min-width: 0; } .calc-g label > span:first-child { display: block; font-size: 13px; line-height: 1.5; color: var(--muted); margin-bottom: 3px; }
+    .calc-i { display: flex; align-items: center; gap: 7px; min-height: 48px; padding: 0 11px; border: 1.5px solid var(--line-2); border-radius: 12px; background: var(--surface); }
+    .calc-i:focus-within { border-color: var(--link); box-shadow: 0 0 0 3px var(--ok-soft); }
+    .calc-i input { flex: 1; min-width: 0; width: 100%; min-height: 45px; border: 0; background: none; color: var(--ink); font-size: 17px; font-weight: 600; outline: none; }
+    .calc-i b { font-size: 13px; font-weight: 500; color: var(--muted); white-space: nowrap; max-width: 60%; overflow-x: clip; }
+    .calc-g .by { border-style: dashed; }
+    .calc-m { padding: 10px 14px; margin-bottom: 14px; border-radius: 12px; font-size: 14.5px; line-height: 1.6; background: var(--ok-soft); color: var(--ink); } .calc-m.no { background: none; border: 1.5px solid var(--danger); }
     textarea.field { display: block; resize: vertical; min-height: 80px; }
     .lbl { display: block; margin-top: 14px; } .lbl > span { display: block; margin-bottom: 5px; font-size: 15px; font-weight: 600; } .lbl > span.between { display: flex; }
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -656,9 +665,12 @@
         <button id="mqDel" type="button" class="link-btn hidden" style="color:var(--danger);margin-top:8px">આ MCQ કાઢી નાખો</button>
       </div>
       <div id="sh-edit" class="hidden">
+        <div id="edCalc" class="calc hidden"><p class="t2">રકમ બદલો</p><p class="hint">રકમ બદલશો એટલે જવાબ, વિકલ્પ અને ગણતરી આપોઆપ ફરી બનશે.</p><div id="edNums" class="calc-g"></div></div>
+        <p id="edMsg" class="calc-m hidden" role="status" aria-live="polite"></p>
         <p id="edMath" class="hint" style="margin-bottom:6px">[[ ]] વચ્ચેનું લખાણ ગણિતનું સૂત્ર છે. એના કૌંસ એમ જ રાખજો.</p>
         <label class="lbl" style="margin-top:0"><span>પ્રશ્ન</span><textarea id="edQ" rows="3" class="field"></textarea></label>
         <div id="edOpts"></div>
+        <button id="edFill" type="button" class="link-btn hidden">સાચા જવાબ પરથી બાકીના ત્રણ વિકલ્પ બનાવો</button>
         <div id="edTf" class="seg hidden" style="margin-top:14px"><button type="button" data-tf="ખરું">ખરું</button><button type="button" data-tf="ખોટું">ખોટું</button></div>
         <label id="edAnsWrap" class="lbl"><span>જવાબ</span><textarea id="edAns" rows="4" class="field"></textarea></label>
         <label class="lbl"><span>સમજૂતી</span><textarea id="edExp" rows="3" class="field"></textarea></label>
@@ -706,6 +718,7 @@
 
   <div id="pdfToast" role="status" aria-live="polite" class="toast hidden"><span id="pdfToastMsg"></span><a id="pdfToastOpen" href="#" target="_blank" rel="noopener" class="hidden">ખોલો</a><button id="pdfToastHist" type="button" class="hidden">જૂના પેપર</button><button id="pdfToastClose" type="button" aria-label="બંધ કરો" style="color:#C7D3CD;">✕</button></div>
 
+  <script src="./calc.js"></script>
   <script>
     const CAT_LABELS = { mcq: 'MCQ', fib: 'ખાલી જગ્યા', tf: 'ખરા-ખોટા', theory: 'થીયરી', sum: 'દાખલા' };
     const CAT_SHORT = { mcq: 'MCQ', fib: 'ખા.જ.', tf: 'ખ.ખો.', theory: 'થીયરી', sum: 'દાખલા' };
@@ -1353,19 +1366,77 @@
     }
     function removeQ() { const q = qById(st.selQ); if (!q) return; pushUndo(); q.assignedSec = null; st.selQ = null; commitSelection(); renderQCard(); showPdfToast('પ્રશ્ન કાઢ્યો. પાછો લાવવા ઉપરનું તીર દબાવો.', null, false, 3000); }
 
+    const optBody = o => o.replace(/^\s*\([A-D]\)\s*/, '');
+    // the untouched question the working starts from: the pack's own text while only its numbers were changed
+    function calcBase(q) {
+      const o = q._orig; if (o && Calc.skel(o.q) === Calc.skel(q.q)) return { cat: q.cat, q: o.q, ans: o.ans, exp: o.exp || '', ...(o.opts ? { opts: o.opts } : {}), ...(o.fig ? { fig: o.fig } : {}), ...(o.figA ? { figA: o.figA } : {}) };
+      return { cat: q.cat, q: q.q, ans: q.ans, exp: q.exp || '', ...(q.opts ? { opts: q.opts } : {}), ...(q.fig ? { fig: q.fig } : {}), ...(q.figA ? { figA: q.figA } : {}) };
+    }
+    function edOptRows(opts, ans) {
+      $('edOpts').innerHTML = opts ? `<p class="t2" style="margin-top:14px">વિકલ્પ (સાચા જવાબ સામે ટીક કરો)</p>` + opts.map((o, i) => `<div class="ocr-q-item" style="border:0;padding:5px 0"><input type="radio" class="check" name="edRight" value="${i}" ${o === ans ? 'checked' : ''} aria-label="${'ABCD'[i]} સાચો જવાબ"><input class="field" data-opt="${i}" value="${esc(optBody(o))}" aria-label="વિકલ્પ ${'ABCD'[i]}"></div>`).join('') : '';
+    }
     function openEdit() {
       const q = qById(st.selQ); if (!q) return;
       $('edQ').value = q.q; $('edAns').value = q.ans; $('edExp').value = q.exp || '';
-      const strip = o => o.replace(/^\s*\([A-D]\)\s*/, '');
-      $('edOpts').innerHTML = q.opts ? `<p class="t2" style="margin-top:14px">વિકલ્પ (સાચા જવાબ સામે ટીક કરો)</p>` + q.opts.map((o, i) => `<div class="ocr-q-item" style="border:0;padding:5px 0"><input type="radio" class="check" name="edRight" value="${i}" ${o === q.ans ? 'checked' : ''} aria-label="${'ABCD'[i]} સાચો જવાબ"><input class="field" data-opt="${i}" value="${esc(strip(o))}" aria-label="વિકલ્પ ${'ABCD'[i]}"></div>`).join('') : '';
+      edOptRows(q.opts, q.ans);
       $('edAnsWrap').classList.toggle('hidden', !!q.opts || q.cat === 'tf'); $('edTf').classList.toggle('hidden', q.cat !== 'tf'); press('[data-tf]', 'tf', q.ans);
       $('edMath').classList.toggle('hidden', !/\[\[/.test(q.q + q.ans + q.exp + (q.opts || []).join('')));
-      $('edReset').classList.toggle('hidden', !q._orig);
+      $('edReset').classList.toggle('hidden', !q._orig); $('edFill').classList.add('hidden'); edSay(''); $('edNums').textContent = '';
+      st.ed = null;
+      if (['mcq', 'fib', 'sum'].includes(q.cat)) try {
+        const base = calcBase(q), ok = Calc.check(base), now = Calc.givens(q.q);
+        st.ed = { base, ok, start: q.q, fig: null, stale: false };
+        const list = ok.filter(g => !g.fixed && g.v !== 0 && now[g.i]);
+        const auto = list.filter(g => g.ok).length;
+        if (auto) $('edNums').innerHTML = list.map((g, k) => { const n = now[g.i], t = n.tok, man = t.man !== undefined ? (t.man || '1') : t.raw.replace(/,/g, ''); const exp = t.man !== undefined ? `×10<sup>${t.e < 0 ? '−' : ''}${Math.abs(t.e)}</sup> ` : ''; const nm = (g.name || '').replace(/\[\[sub\|([^\]]*)\]\]/g, '<sub>$1</sub>'); const u = g.u.replace(/(-?\d+)/g, '<sup>$1</sup>').replace(/-/g, '−'); return `<label><span>${nm ? nm : `રકમ ${k + 1}`}${g.ok ? '' : ' · જવાબ જાતે'}</span><span class="calc-i ${g.ok ? '' : 'by'}"><input inputmode="decimal" autocomplete="off" data-num="${g.i}" data-e="${t.man !== undefined ? t.e : 0}" value="${esc(man)}"><b>${exp}${u}</b></span></label>`; }).join('');
+        $('edCalc').classList.toggle('hidden', !auto);
+      } catch (_) { st.ed = null; }
+      if (!st.ed) $('edCalc').classList.add('hidden');
       openSheet('edit');
+    }
+    function edSay(t, no) { $('edMsg').textContent = t; $('edMsg').classList.toggle('hidden', !t); $('edMsg').classList.toggle('no', !!no); }
+    const CALC_WHY = { value: 'આ રકમથી શક્ય જવાબ મળતો નથી. બીજી રકમ લખો.', const: 'આ ભૌતિક અચળાંક છે. તેને બદલ્યા વગર બીજી રકમ બદલો.' };
+    // new numbers -> answer, options and working
+    function edRecalc(vals) {
+      const e = st.ed, b = e.base; const r = Calc.recalc(b, vals);
+      e.stale = false; e.fig = null; $('edFill').classList.add('hidden');
+      if (r.fail) {
+        e.stale = true;
+        $('edAns').value = b.ans; $('edExp').value = b.exp; if (b.opts) edOptRows(b.opts, b.ans);
+        const f = Calc.figures(b, vals); e.fig = f;
+        const by = !CALC_WHY[r.fail]; edSay(CALC_WHY[r.fail] || (b.opts ? 'આ રકમ માટે ગણતરી આપોઆપ થઈ શકતી નથી. સાચા વિકલ્પમાં નવો જવાબ લખો, પછી નીચેનું બટન દબાવો.' : 'આ રકમ માટે ગણતરી આપોઆપ થઈ શકતી નથી. નીચે જવાબ જાતે સુધારો.'), true);
+        $('edFill').classList.toggle('hidden', !(by && b.opts)); return;
+      }
+      const n = r.same ? b : { ...b, ...r };
+      $('edAns').value = n.ans; $('edExp').value = n.exp || ''; if (n.opts) edOptRows(n.opts, n.ans);
+      e.fig = { fig: n.fig, figA: n.figA };
+      const lost = (b.fig && !n.fig) || (b.figA && !n.figA);
+      edSay(r.same ? '' : `ગણતરી ફરી થઈ ગઈ.${n.opts ? ' નવો જવાબ: ' + plainMath(n.ans) + '.' : ''} સાચવતાં પહેલાં એક વાર જોઈ લો.${lost ? ' આકૃતિની રકમ નક્કી ન થઈ, તેથી આકૃતિ કાઢી નાખી છે.' : ''}`);
+    }
+    const plainMath = s => { let t = s; for (let i = 0; i < 6; i++) t = t.replace(/\[\[f\|((?:(?!\[\[|\]\]).)*)\|((?:(?!\[\[|\]\]).)*)\]\]/g, '$1/$2').replace(/\[\[rt\|((?:(?!\[\[|\]\]).)*)\]\]/g, '√($1)').replace(/\[\[sup\|([−\-]?\d+)\]\]/g, (m, d) => d.replace(/[−-]/, '⁻').replace(/\d/g, x => '⁰¹²³⁴⁵⁶⁷⁸⁹'[x])).replace(/\[\[(?:sup|sub|vec|bar)\|((?:(?!\[\[|\]\]).)*)\]\]/g, '$1'); return t; };
+    function edNumInput() {
+      const e = st.ed; if (!e) return; const G = Calc.givens(e.base.q), cur = Calc.givens($('edQ').value), vals = G.map((g, i) => cur.length === G.length ? cur[i].v : g.v);
+      for (const x of document.querySelectorAll('[data-num]')) {
+        const t = x.value.trim().replace(/[૦-૯]/g, d => '૦૧૨૩૪૫૬૭૮૯'.indexOf(d)).replace(',', '.');
+        if (!/^\d+(\.\d+)?$|^\.\d+$/.test(t) || !Number(t)) { e.stale = true; edSay('રકમ અંકમાં લખો, શૂન્ય સિવાય.', true); return; }
+        const v = Number(Number(t) + 'e' + x.dataset.e); vals[+x.dataset.num] = v;
+      }
+      $('edQ').value = Calc.setGivens(e.base.q, vals); edRecalc(Calc.givens($('edQ').value).map(g => g.v));
+    }
+    function edTextInput() { // numbers changed inside the question text itself
+      const e = st.ed, t = $('edQ').value; if (!e || Calc.skel(t) !== Calc.skel(e.base.q)) return;
+      const g = Calc.givens(t); document.querySelectorAll('[data-num]').forEach(x => { const k = g[+x.dataset.num], m = k.tok; x.dataset.e = m.man !== undefined ? m.e : 0; x.value = m.man !== undefined ? (m.man || '1') : m.raw.replace(/,/g, ''); });
+      edRecalc(g.map(x => x.v));
+    }
+    function edFill() {
+      const q = qById(st.selQ), i = Number(document.querySelector('[name=edRight]:checked')?.value || 0), v = document.querySelector(`[data-opt="${i}"]`).value.trim();
+      const b = st.ed ? st.ed.base : q; const o = v && Calc.options({ opts: b.opts, ans: b.opts[i] }, `(${'ABCD'[i]}) ${v}`);
+      if (!o) { toast('સાચા જવાબમાં જૂના જવાબ જેવી જ રીતે અંક અને એકમ લખો.', 3500); return; }
+      edOptRows(o, o[i]); if (st.ed) st.ed.stale = false; edSay('બાકીના ત્રણ વિકલ્પ બની ગયા. સમજૂતી પણ નવી રકમ પ્રમાણે સુધારી લો.');
     }
     async function saveEdit(reset) {
       const q = qById(st.selQ); if (!q) return;
-      if (reset) { Object.assign(q, q._orig); delete q._orig; }
+      if (reset) { delete q.fig; delete q.figA; Object.assign(q, q._orig); delete q._orig; }
       else {
         const nq = { q: $('edQ').value.trim(), exp: $('edExp').value.trim() };
         if (q.opts) {
@@ -1374,8 +1445,10 @@
           if ([...document.querySelectorAll('[data-opt]')].some(e => !e.value.trim())) { toast('ચારેય વિકલ્પ લખો.'); return; }
         } else nq.ans = q.cat === 'tf' ? (document.querySelector('[data-tf][aria-pressed=true]')?.dataset.tf || q.ans) : $('edAns').value.trim();
         if (!nq.q || !nq.ans) { toast('પ્રશ્ન અને જવાબ બંને લખો.'); return; }
-        if (!q._orig) q._orig = { q: q.q, ans: q.ans, exp: q.exp, ...(q.opts ? { opts: q.opts } : {}) };
+        if (st.ed && st.ed.stale && nq.ans === st.ed.base.ans && !confirm('રકમ બદલાઈ છે પણ જવાબ જૂનો જ છે. તોપણ સાચવવું છે?')) return;
+        if (!q._orig) q._orig = { q: q.q, ans: q.ans, exp: q.exp, ...(q.opts ? { opts: q.opts } : {}), ...(q.fig ? { fig: q.fig } : {}), ...(q.figA ? { figA: q.figA } : {}) };
         Object.assign(q, nq);
+        if (st.ed && st.ed.fig) ['fig', 'figA'].forEach(k => { if (st.ed.fig[k]) q[k] = st.ed.fig[k]; else delete q[k]; });
       }
       idbPut(STORE_PACKS, activePack()).catch(() => {});
       closeSheet(); commitSelection(); renderQCard(); toast(reset ? 'મૂળ પ્રશ્ન પાછો આવ્યો.' : 'સુધારો સચવાઈ ગયો.', 2500);
@@ -1578,7 +1651,7 @@
     delegate('tools', '[data-tool]', b => { if (b.dataset.tool === 'add') openPicker(false); else { openSheet(b.dataset.tool); if (b.dataset.tool !== 'ins') $('pvScroll').scrollTop = 0; } });
     on('qcardClose', 'click', () => selectQ(null)); on('swapBtn', 'click', swapQ); on('removeBtn', 'click', removeQ); on('editBtn', 'click', openEdit);
     on('qcardMarks', 'change', e => { const q = qById(st.selQ); if (q) { pushUndo(); q.customMarks = Number(e.target.value); commitSelection(); } });
-    on('saveEditBtn', 'click', () => saveEdit(false)); on('edReset', 'click', () => saveEdit(true));
+    on('saveEditBtn', 'click', () => saveEdit(false)); on('edReset', 'click', () => saveEdit(true)); on('edFill', 'click', edFill); on('edQ', 'input', edTextInput); $('edNums').addEventListener('input', edNumInput);
     delegate('edTf', '[data-tf]', b => press('[data-tf]', 'tf', b.dataset.tf));
 
     on('inSchool', 'input', e => { st.school = e.target.value; renderPaper(); });
@@ -1722,7 +1795,7 @@
           }
         }
         // questions the teacher corrected stay corrected
-        (prev ? prev.questions : []).filter(q => q._orig).forEach(q => { const n = (data.questions || []).find(x => x.id === q.id && x.cat === q.cat); if (n) { n._orig = { q: n.q, ans: n.ans, exp: n.exp, ...(n.opts ? { opts: n.opts } : {}) }; n.q = q.q; n.ans = q.ans; n.exp = q.exp; if (q.opts) n.opts = q.opts; } });
+        (prev ? prev.questions : []).filter(q => q._orig).forEach(q => { const n = (data.questions || []).find(x => x.id === q.id && x.cat === q.cat); if (n) { n._orig = { q: n.q, ans: n.ans, exp: n.exp, ...(n.opts ? { opts: n.opts } : {}), ...(n.fig ? { fig: n.fig } : {}), ...(n.figA ? { figA: n.figA } : {}) }; if ('fig' in q._orig || 'figA' in q._orig) ['fig', 'figA'].forEach(k => { if (q[k]) n[k] = q[k]; else delete n[k]; }); n.q = q.q; n.ans = q.ans; n.exp = q.exp; if (q.opts) n.opts = q.opts; } });
         (prev ? prev.questions : []).filter(q => q._tag && q.source !== 'pdf-ocr').forEach(q => { const n = (data.questions || []).find(x => x.id === q.id); if (n) { n.exam = q.exam; n.level = q.level; n._tag = 1; } });
         const newIds = new Set((data.questions || []).map(q => q.id));
         const seenOcrIds = new Set(ocrQs.map(q => q.id));
