@@ -4,7 +4,7 @@ import json,re,sys,collections,difflib
 NEED={'mcq1':25,'fib1':8,'tf1':8,'m2':8,'m3':6,'m4':4}
 draft=json.load(open(sys.argv[1])); old=json.load(open(sys.argv[2])); bad=[]
 def e(i,m): bad.append(f'{i}: {m}')
-TOK=re.compile(r'\[\[(f|sup|sub|rt|vec|bar)\|((?:(?!\[\[|\]\]).)*)\]\]',re.S)
+TOK=re.compile(r'\[\[(f|sup|sub|rt|vec|lin|bar)\|((?:(?!\[\[|\]\]).)*)\]\]',re.S)
 def tokens(i,s):
     t=s
     while True:
@@ -26,7 +26,7 @@ for q in draft:
     i=q.get('id','?')
     if i in ids: e(i,'duplicate id')
     ids.add(i)
-    if set(q)-{'id','subject','ch','cat','defaultMarks','q','opts','ans','exp','exam','level'}: e(i,'extra keys')
+    if set(q)-{'id','subject','ch','cat','defaultMarks','q','opts','ans','exp','exam','level','fig','figA'}: e(i,'extra keys')
     for k in ('q','ans','exp'):
         if not str(q.get(k,'')).strip(): e(i,'empty '+k)
         else: tokens(i,q[k])
@@ -50,7 +50,7 @@ for q in draft:
     if c=='fib' and q['q'].count('__________')!=1: e(i,'needs exactly one __________')
     if c=='tf' and q['ans'] not in('ખરું','ખોટું'): e(i,'tf ans')
     if c=='sum' and not all(w in q['ans'] for w in('આપેલ માહિતી:','સૂત્ર:','ગણતરી:','જવાબ:')): e(i,'sum needs the 4 labelled parts')
-    if re.search(r'આકૃતિ(માં| મુજબ| પરથી)',q['q']): e(i,'depends on a figure')
+    if not q.get('fig') and re.search(r'આકૃતિ(માં| મુજબ| પરથી)',q['q']): e(i,'depends on a figure')
     n=norm(q['q'])
     for s,j in stems.items():
         if s==n or (abs(len(s)-len(n))<0.12*len(n)+2 and c not in('sum',) and difflib.SequenceMatcher(None,s,n,autojunk=False).quick_ratio()>.95 and difflib.SequenceMatcher(None,s,n,autojunk=False).ratio()>.93): e(i,'near duplicate of '+j)

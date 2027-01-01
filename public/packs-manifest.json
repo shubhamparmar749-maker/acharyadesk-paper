@@ -41,6 +41,22 @@
       "dataUrl": "./packs/std5_8.json"
     },
     {
+      "id": "std7_maths",
+      "version": "1.0.0",
+      "updatedAt": "2027-01-01T12:00:00Z",
+      "title": "ધોરણ 7 — ગણિત",
+      "shortTitle": "Std 7 Maths",
+      "stdLabel": "ધોરણ 7",
+      "subjectsCount": 1,
+      "subjectNames": [
+        "ગણિત"
+      ],
+      "chaptersCount": 1,
+      "questionsCount": 78,
+      "sizeKB": 76,
+      "dataUrl": "./packs/std7_maths.json"
+    },
+    {
       "id": "std10_science",
       "version": "1.1.0",
       "updatedAt": "2026-12-29T16:16:20Z",

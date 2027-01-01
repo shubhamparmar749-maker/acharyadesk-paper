@@ -373,6 +373,9 @@
       font-weight: 700;
       text-align: center;
     }
+    .m-over { display: inline-block; position: relative; line-height: 1.08; padding: 0.3em 0.12em 0; margin: 0 2px; vertical-align: baseline; background: linear-gradient(currentColor, currentColor) 0 0.12em / 100% 1.2px no-repeat; }
+    .m-over::after, .m-over.both::before { content: ''; position: absolute; top: calc(0.12em + 0.6px); right: -0.1em; margin-top: -0.17em; border: 0.17em solid transparent; border-right: 0; border-left: 0.3em solid currentColor; }
+    .m-over.both::before { right: auto; left: -0.1em; border: 0.17em solid transparent; border-left: 0; border-right: 0.3em solid currentColor; }
     .m-bar {
       display: inline-block;
       border-top: 1.15px solid currentColor;
@@ -1026,7 +1029,9 @@
       let s = normalizeMathTokens(esc(raw));
       for (let pass = 0; pass < 8; pass++) {
         const next = s
+          .replace(/\[\[vec\|([A-Z]{2,3})\]\]/g, '<span class="m-over">$1</span>')
           .replace(/\[\[vec\|((?:(?!\[\[|\]\]).)*)\]\]/g, '<span class="m-vec"><span class="v-arr">→</span><span>$1</span></span>')
+          .replace(/\[\[lin\|((?:(?!\[\[|\]\]).)*)\]\]/g, '<span class="m-over both">$1</span>')
           .replace(/\[\[bar\|((?:(?!\[\[|\]\]).)*)\]\]/g, '<span class="m-bar">$1</span>')
           .replace(/\[\[lim\|((?:(?!\[\[|\]\]).)*)\]\]/g, '<span class="m-lim"><span class="lim-op">lim</span><span class="lim-sub">$1</span></span>')
           .replace(/\[\[sup\|((?:(?!\[\[|\]\]).)*)\]\]/g, '<sup class="m-sup">$1</sup>')
@@ -1047,7 +1052,7 @@
       let s = normalizeMathTokens(String(raw));
       for (let pass = 0; pass < 6; pass++) {
         const next = s
-          .replace(/\[\[(?:vec|bar|sup|sub)\|((?:(?!\[\[|\]\]).)*)\]\]/g, '$1')
+          .replace(/\[\[(?:vec|lin|bar|sup|sub)\|((?:(?!\[\[|\]\]).)*)\]\]/g, '$1')
           .replace(/\[\[lim\|((?:(?!\[\[|\]\]).)*)\]\]/g, (_, e) => 'lim' + e)
           .replace(/\[\[f\|((?:(?!\[\[|\]\]).)*)\|((?:(?!\[\[|\]\]).)*)\]\]/g, (_, n, d) => 'x'.repeat(Math.max(n.length, d.length)))
           .replace(/\[\[rt\|((?:(?!\[\[|\]\]).)*)\]\]/g, (_, e) => 'x' + e);
@@ -1118,7 +1123,7 @@
 
     // ==================== HOME ====================
     const STDS = [
-      { id: 'p1', big: '1–4', has: id => id === 'std1_4' }, { id: 'p5', big: '5–8', has: id => id === 'std5_8' }, { id: 's9', big: '9–10', has: id => id === 'std9_10' || id === 'std10_science' },
+      { id: 'p1', big: '1–4', has: id => id === 'std1_4' }, { id: 'p5', big: '5–8', has: id => /^std[5-8]_/.test(id) }, { id: 's9', big: '9–10', has: id => id === 'std9_10' || id === 'std10_science' },
       { id: 's11', big: '11', small: 'સાયન્સ', has: id => id.startsWith('std11_') && id !== 'std11_12_commerce' }, { id: 's12', big: '12', small: 'સાયન્સ', has: id => id.startsWith('std12_') },
       { id: 'com', big: '11–12', small: 'કોમર્સ', has: id => id === 'std11_12_commerce' }, { id: 'cet', big: 'GUJCET / NEET', has: id => id === 'gujcet_neet' }
     ];
@@ -1130,7 +1135,7 @@
         .filter(id => !(id === 'std12_science' && !packMeta(id) && hasMigratedAllStd12Subjects()))
         .filter(id => !(id === 'std11_science' && !packMeta(id) && hasMigratedAllStd11Subjects()));
     }
-    const subjectNamesOf = id => (st.localPacks[id] ? st.localPacks[id].subjects.map(s => s.name) : (packMeta(id)?.subjectNames || [])).map(n => id === 'std10_science' ? `${n} (ધોરણ 10)` : n);
+    const subjectNamesOf = id => (st.localPacks[id] ? st.localPacks[id].subjects.map(s => s.name) : (packMeta(id)?.subjectNames || [])).map(n => id === 'std10_science' ? `${n} (ધોરણ 10)` : /^std[678]_/.test(id) ? `${n} (ધોરણ ${id[3]})` : n);
     function subjectsOfStd() {
       const s = STDS.find(x => x.id === st.std) || STDS[3];
       // subjects already on the phone come first, last used at the top
@@ -1176,7 +1181,7 @@
       press('[data-marks]', 'marks', st.autoPreset);
 
       // miniature sheet with the chosen heading
-      $('mini').innerHTML = `<div class="m-school">${esc(st.school)}</div><div class="m-sub">${esc((lp && lp.stdLabel) || packMeta(st.pickPack)?.stdLabel || '')} ${esc(cur ? cur.name : '')}</div><div class="m-meta"><span>${esc($('chText').textContent)}</span><span class="num">તારીખ : ${esc(st.date)}</span></div>` + '<div class="m-l"></div>'.repeat(14);
+      $('mini').innerHTML = `<div class="m-school">${esc(st.school)}</div><div class="m-sub">${esc((lp && lp.stdLabel) || packMeta(st.pickPack)?.stdLabel || '')} ${esc(cur ? cur.name.replace(/ \(ધોરણ \d+\)$/, '') : '')}</div><div class="m-meta"><span>${esc($('chText').textContent)}</span><span class="num">તારીખ : ${esc(st.date)}</span></div>` + '<div class="m-l"></div>'.repeat(14);
 
       const busy = !!st.downloadingId, go = $('makeBtn');
       go.disabled = busy || !cur || !tot;
@@ -1416,7 +1421,7 @@
       const lost = (b.fig && !n.fig) || (b.figA && !n.figA);
       edSay(r.same ? '' : `ગણતરી ફરી થઈ ગઈ.${n.opts ? ' નવો જવાબ: ' + plainMath(n.ans) + '.' : ''} સાચવતાં પહેલાં એક વાર જોઈ લો.${lost ? ' આકૃતિની રકમ નક્કી ન થઈ, તેથી આકૃતિ કાઢી નાખી છે.' : ''}`);
     }
-    const plainMath = s => { let t = s; for (let i = 0; i < 6; i++) t = t.replace(/\[\[f\|((?:(?!\[\[|\]\]).)*)\|((?:(?!\[\[|\]\]).)*)\]\]/g, '$1/$2').replace(/\[\[rt\|((?:(?!\[\[|\]\]).)*)\]\]/g, '√($1)').replace(/\[\[sup\|([−\-]?\d+)\]\]/g, (m, d) => d.replace(/[−-]/, '⁻').replace(/\d/g, x => '⁰¹²³⁴⁵⁶⁷⁸⁹'[x])).replace(/\[\[(?:sup|sub|vec|bar)\|((?:(?!\[\[|\]\]).)*)\]\]/g, '$1'); return t; };
+    const plainMath = s => { let t = s; for (let i = 0; i < 6; i++) t = t.replace(/\[\[f\|((?:(?!\[\[|\]\]).)*)\|((?:(?!\[\[|\]\]).)*)\]\]/g, '$1/$2').replace(/\[\[rt\|((?:(?!\[\[|\]\]).)*)\]\]/g, '√($1)').replace(/\[\[sup\|([−\-]?\d+)\]\]/g, (m, d) => d.replace(/[−-]/, '⁻').replace(/\d/g, x => '⁰¹²³⁴⁵⁶⁷⁸⁹'[x])).replace(/\[\[(?:sup|sub|vec|lin|bar)\|((?:(?!\[\[|\]\]).)*)\]\]/g, '$1'); return t; };
     function edNumInput() {
       const e = st.ed; if (!e) return; const G = Calc.givens(e.base.q), cur = Calc.givens($('edQ').value), vals = G.map((g, i) => cur.length === G.length ? cur[i].v : g.v);
       for (const x of document.querySelectorAll('[data-num]')) {
